@@ -53,7 +53,8 @@ export default defineConfig({
     logo: { src: "/sig-h-ko.png", alt: "영남대학교" },
     siteTitle: "바이브코딩 실습 가이드",
     nav: buildNav(days),
-    sidebar: buildSidebar(days),
+    // curriculum.yaml에 차시가 없는 참고 페이지는 맨 아래 그룹으로 붙인다
+    sidebar: [...buildSidebar(days), { text: "참고", collapsed: false, items: [{ text: "opencode(한도 소진 시 보조 도구)", link: "/opencode/" }] }],
     outline: { level: [2, 3], label: "이 페이지 내용" },
     docFooter: { prev: "이전", next: "다음" },
     sidebarMenuLabel: "차시 목록",
