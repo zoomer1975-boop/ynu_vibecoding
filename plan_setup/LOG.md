@@ -51,3 +51,6 @@
 - phase-03-task-01 워커를 배정했다.
 - phase-01-task-02 **completed**: 독립 검증 PASS(4/4). 검증자 지적 반영: FR-001의 슬라이드 장 범위는 아직 미충족이라 06-01 수용 기준에 추가했고, 정본 위치는 curriculum.yaml links.slides로 정했다.
 - **phase-01 완료**: 태스크 3/3 completed.
+- phase-02-task-02 구현 결과: lint PASS, unit 9/9. 워커가 남긴 우려(ego `page.press`·`fill` 동작 가정)는 e2e 실행 때 확인한다.
+- vitepress 1.6.4를 설치했다. esbuild의 postinstall 스크립트는 npm이 승인을 요구하지만, 그 상태로도 동작하는 것을 확인했다(transformSync). `npx vitepress --version`을 실행했더니 dev 서버가 떠서 EBUSY로 바로 종료됐다. 남은 프로세스는 없다.
+- phase-06-task-01 워커를 배정했다.
