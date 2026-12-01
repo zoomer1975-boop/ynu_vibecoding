@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두더지 잡기 랭킹</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- config.js가 자리표시 값 그대로면 보이는 안내 띠 -->
+  <p id="config-banner" class="config-banner" hidden>config.js에 Supabase 주소와 공개 키를 넣어 주세요</p>
+
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>두더지 잡기 랭킹</h1>
+        <p class="subtitle">로그인하고 게임을 끝내면 점수가 랭킹에 올라가요.</p>
+      </div>
+      <div class="auth">
+        <span id="user-name" class="user-name" hidden></span>
+        <button id="login-button" type="button" class="secondary" hidden>Google로 로그인</button>
+        <button id="logout-button" type="button" class="secondary" hidden>로그아웃</button>
+      </div>
+    </header>
+
+    <!-- 점수·남은 시간 카드 -->
+    <div class="cards">
+      <div class="card">
+        <p class="card-label">점수</p>
+        <p class="card-value"><span id="score">0</span></p>
+      </div>
+      <div class="card">
+        <p class="card-label">남은 시간</p>
+        <p class="card-value"><span id="time">30</span>초</p>
+      </div>
+    </div>
+    <!-- 구멍 9개는 script.js가 만들어 넣는다 -->
+    <div id="board" class="board"></div>
+    <button type="button" id="start-button" class="btn">게임 시작</button>
+    <!-- 게임이 끝나면 보이는 종료 화면 -->
+    <p id="result" class="result" hidden>게임 끝! 최종 점수: <strong id="final-score">0</strong>점</p>
+    <!-- 저장 안내·결과 문구(비로그인 안내, 저장 성공, 저장 실패) -->
+    <p id="save-message" class="save-message" role="status" hidden></p>
+
+    <!-- 랭킹: 사용자별 최고 점수 상위 10명 -->
+    <section class="ranking" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">랭킹 TOP 10</h2>
+      <ol id="ranking-list" class="ranking-list"></ol>
+      <p id="ranking-message" class="ranking-message">랭킹을 불러오는 중…</p>
+    </section>
+  </main>
+
+  <!-- 순서: 접속 정보 → Supabase 라이브러리(CDN) → 내 코드 -->
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

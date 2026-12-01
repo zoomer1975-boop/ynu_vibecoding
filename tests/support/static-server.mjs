@@ -16,6 +16,11 @@
 //     PATCH   → ?id=eq.N 행의 값을 바꾸고 바뀐 행 배열     DELETE → ?id=eq.N 행을 지우고 지운 행 배열
 //   supabase=fail 모드는 /auth/v1/* 를 뺀 모든 가짜 Supabase 요청에 500을 준다(DB 저장 실패 흉내. 로그인 상태는 유지)
 //   로그인 상태 흉내: 테스트가 localStorage["sb-127-auth-token"]에 세션 JSON을 심는다(tests/e2e/todo-db.ego.mjs 참고)
+// 가짜 Supabase 확장(phase-03-task-03, 두더지 랭킹):
+//   /rest/v1/scores                       메모리 저장소(/__reset 때 비움)
+//     GET  → 행 전체          POST → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
+//     POST를 공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
+//   GET  /rest/v1/leaderboard             scores에서 사용자별 최고 점수 상위 10개 [{ player_name, best_score }], best_score 내림차순
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
@@ -29,6 +34,8 @@ let mode = { config: "original", supabase: "ok" };
 let requests = [];
 let todos = []; // 가짜 Supabase의 todos 테이블(메모리)
 let nextTodoId = 1;
+let scores = []; // 가짜 Supabase의 scores 테이블(메모리)
+let nextScoreId = 1;
 const MOCK_USER = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", email: "student@example.com", user_metadata: { full_name: "김영남" } };
 
 function json(res, status, body) {
@@ -55,6 +62,8 @@ function mockSupabase(req, res, sub, params, body) {
   }
   if (sub.startsWith("/auth/v1/logout")) { res.statusCode = 204; return res.end(); }
   if (mode.supabase === "fail") return json(res, 500, { message: "mock failure" });
+  if (sub === "/rest/v1/scores") return mockScores(req, res, body);
+  if (sub === "/rest/v1/leaderboard") return req.method === "GET" ? json(res, 200, leaderboard()) : json(res, 405, { message: "view is read-only" });
   if (sub !== "/rest/v1/todos") return json(res, 200, []);
   const idMatch = /^eq\.(\d+)$/.exec(params.get("id") || "");
   const targetId = idMatch ? Number(idMatch[1]) : null;
@@ -78,11 +87,32 @@ function mockSupabase(req, res, sub, params, body) {
   return json(res, 200, []);
 }
 
+// scores: 누구나 조회, 로그인한 사람만 추가(수정·삭제 경로는 없음 = 스키마의 정책과 같음)
+function mockScores(req, res, body) {
+  if (req.method === "GET") return json(res, 200, scores);
+  if (req.method !== "POST") return json(res, 405, { message: "not allowed" });
+  if ((req.headers.authorization || "") === "Bearer mock-anon-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "scores"' });
+  const parsed = body ? JSON.parse(body) : null;
+  const added = (Array.isArray(parsed) ? parsed : [parsed]).map((row) => ({ id: nextScoreId++, user_id: MOCK_USER.id, player_name: row.player_name, score: row.score, created_at: new Date().toISOString() }));
+  scores.push(...added);
+  return json(res, 201, added);
+}
+
+// leaderboard 뷰 흉내: (user_id, player_name)별 최고 점수, 내림차순 상위 10
+function leaderboard() {
+  const best = new Map();
+  for (const s of scores) {
+    const key = `${s.user_id}|${s.player_name}`;
+    if (!best.has(key) || best.get(key).best_score < s.score) best.set(key, { player_name: s.player_name, best_score: s.score });
+  }
+  return [...best.values()].sort((a, b) => b.best_score - a.best_score).slice(0, 10);
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   const path = url.pathname;
   if (path === "/__health") return res.end(`ok ${ROOT}`);
-  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; return json(res, 200, mode); }
+  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; scores = []; nextScoreId = 1; return json(res, 200, mode); }
   if (path === "/__mode") {
     for (const k of ["config", "supabase"]) if (url.searchParams.has(k)) mode[k] = url.searchParams.get(k);
     return json(res, 200, mode);
