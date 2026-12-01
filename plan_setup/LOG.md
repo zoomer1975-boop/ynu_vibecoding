@@ -111,3 +111,4 @@
 - phase-04-task-03 **completed**: 독립 검증 PASS(3/3). README의 옛 설명과 화면 번호 주석을 고쳤다.
 - phase-05-task-02 **completed**: 다른 새 세션이 재검증해 PASS(3/3). 이전 FAIL 사유 3건이 모두 해소된 것을 확인했고, 검사가 약해지지 않았는지 변형 입력으로 음성 확인했다.
 - phase-04-task-04 구현 결과: 문서 4종, 앱(문제 10개), quiz_scores와 quiz_leaderboard(security_invoker), 가짜 Supabase 확장. unit 140/140, e2e 23/23(롤링페이퍼·두더지 랭킹 회귀 포함). 독립 검증을 배정했다.
+- phase-04-task-04 **completed**: 독립 검증 PASS(3/3). 이름 사칭과 랭킹 중복 한계, service_role이 RLS를 건너뛴다는 설명을 README에 추가했다. 이로써 **phase-04 6개 태스크가 모두 completed**다.
