@@ -9,7 +9,6 @@
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중
-  - phase-06-task-02: 검증 탭 dd7c392f가 판정 중(PowerPoint)
   - phase-05-task-02·03: 구현 끝(809e4cb). 빌드·lint·unit 통과. 조정자 e2e(docs-site)와 묶음 검증은 ego가 비면 진행
   - phase-03-task-03: 워커 263cf1cd(ego e2e 직접 실행 허용)
   - phase-06-task-03: 워커 1d3dc6cb(PowerPoint 렌더는 다른 렌더와 겹치지 않게 대기·재시도)

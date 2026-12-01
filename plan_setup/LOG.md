@@ -90,3 +90,4 @@
 - phase-03-task-03 워커를 배정했다(06-02 워커 자리).
 - phase-05-task-02·03 구현 결과: 빌드·lint·unit 통과(809e4cb). 05-02는 claude CLI로 플러그인 설치 상태와 idea-brainstorm 로드를 확인했다(haiku 1회). 05-03은 공식 문서로 /rewind·Esc 두 번·Alt+V·/usage를 확인했다. e2e와 독립 검증은 ego가 비면 진행한다.
 - phase-06-task-03·04-01 워커를 배정했다. 무거운 자원(ego, PowerPoint)은 실행기의 포트 확인과 POWERPNT 확인으로 직렬화한다.
+- phase-06-task-02 **completed**: 독립 검증 PASS(4/4). 검증자가 짚은 내용 불일치(노트와 프롬프트, 되돌리기 조건, 설치 순서 등)로 phase-06-task-05를 새로 만들었다. 05-04 가이드 원문이 나온 뒤 맞춘다. 07-02는 06-05에 의존하게 했다.
