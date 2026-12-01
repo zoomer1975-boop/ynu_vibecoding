@@ -126,3 +126,4 @@
 - phase-07-task-02 워커를 배정했다.
 - phase-07-task-02 구현 결과: consistency 검사 6개(일부러 바꾼 사본 10가지로 음성 확인), 전체 게이트(lint PASS, unit 160, slides PASS, e2e 99/99, 시연 데모는 의도된 FAIL, e2e:db는 미실행·통과 아님), docs/UNVERIFIED.md 22항목. 경미 수정: day3 라벨 5장, Swift 사례(Lyft, 2차 자료).
 - 07-02 워커가 계획 누락을 발견했다(가이드 홈이 stub). 완료된 phase-05를 다시 열지 않고 phase-07-task-04로 추가했다. 조정자가 홈 본문(day1 슬라이드 2~6장 내용)과 사이트 전체 stub 검사를 구현했다. 음성 확인(이전 홈에서 FAIL), unit 161, e2e docs-site 27/27.
+- 최종 검증(07-02, 07-04)을 새 검증 탭에 배정했다.
