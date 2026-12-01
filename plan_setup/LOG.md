@@ -108,3 +108,4 @@
 - phase-04-task-06 **completed**: 독립 검증 PASS(3/3). 검증자가 찾은 빈 테스트 파일 빈틈은 gates.mjs에서 막고 음성 확인을 했다.
 - README 표현 보완: 05-mole-ranking(이름 위조와 랭킹 두 줄 가능성), 06-todo-redesign(after는 미리 만든 예시).
 - phase-05-task-04·06-04 워커를 배정했다. 지금 워커는 3개(04-04, 05-04, 06-04)이고, 검증 탭은 2개(05-02 재검증, 04-03)다.
+- phase-04-task-03 **completed**: 독립 검증 PASS(3/3). README의 옛 설명과 화면 번호 주석을 고쳤다.

@@ -67,4 +67,4 @@
 ## 자동 검사(강사용)
 
 - unit: `node --test tests/unit/rolling-paper.test.mjs` — 입력 검사·본문 형태·지우기 버튼 판정·capstone.sql 정책
-- e2e: `node tests/e2e/run-e2e.mjs local rolling-paper` — 가짜 Supabase + 브라우저 안 가짜 messages 테이블로 쓰기·표시·내 것 지우기·실패 문구·390px
+- e2e: `node tests/e2e/run-e2e.mjs local rolling-paper` — 가짜 Supabase 서버(tests/support/static-server.mjs의 messages 테이블·/__seed)로 쓰기·표시·내 것 지우기·실패 문구·390px
