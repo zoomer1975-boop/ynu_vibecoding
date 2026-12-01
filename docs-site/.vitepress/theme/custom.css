@@ -1,0 +1,155 @@
+/* 시안 A(YU 클래식) — docs/DESIGN.md, docs/design/preview/shot-a.png 가이드 화면
+   상단 YU Blue 바 + 흰 칩 위 시그니처, 흰 바탕, 코드 블록 짙은 남색, "막혔나요?"는 연한 하늘 상자 */
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-navy: #10264D;
+
+  --vp-font-family-base: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", ui-monospace, Consolas, "D2Coding", monospace;
+
+  --vp-c-brand-1: var(--yu-blue);
+  --vp-c-brand-2: #0E8FAB;
+  --vp-c-brand-3: var(--yu-blue);
+  --vp-c-brand-soft: rgba(0, 170, 202, 0.14);
+
+  --vp-nav-bg-color: var(--yu-blue);
+  --vp-nav-logo-height: 22px;
+  --vp-sidebar-bg-color: #fff;
+
+  /* 코드 블록 */
+  --vp-code-block-bg: var(--yu-navy);
+  --vp-code-block-color: #E6EDF3;
+  --vp-code-block-divider-color: rgba(255, 255, 255, 0.12);
+  --vp-code-lang-color: rgba(255, 255, 255, 0.6);
+  --vp-code-copy-code-border-color: rgba(255, 255, 255, 0.25);
+  --vp-code-copy-code-bg: #1B3566;
+  --vp-code-copy-code-hover-border-color: var(--yu-sky);
+  --vp-code-copy-code-hover-bg: var(--yu-blue);
+  --vp-code-copy-code-active-text: #fff;
+  --vp-code-copy-copied-text-content: "복사됨";
+
+  /* "막혔나요?" 상자(tip) */
+  --vp-custom-block-tip-border: transparent;
+  --vp-custom-block-tip-text: var(--yu-blue);
+  --vp-custom-block-tip-bg: #E6F6FA;
+  --vp-custom-block-tip-code-bg: rgba(0, 170, 202, 0.16);
+}
+
+/* 상단 바: YU Blue 전체 폭, 흰 글자 */
+.VPNav .VPNavBar,
+.VPNav .VPNavBar.screen-open {
+  background-color: var(--yu-blue) !important;
+  border-bottom: 0;
+}
+.VPNav .VPNavBar .title,
+.VPNav .VPNavBar .content-body {
+  background-color: transparent !important;
+}
+.VPNav .VPNavBar .divider-line {
+  background-color: transparent !important;
+}
+.VPNavBarTitle .title {
+  color: #fff;
+  font-weight: 700;
+  border-bottom: 0 !important;
+}
+/* 로고: 흰 칩 위 시그니처 */
+.VPNavBarTitle .logo {
+  box-sizing: content-box;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+/* 사이트 이름 글자는 넓은 화면에서만. 좁으면 로고만 둔다(검색·일차 탭과 겹침 방지) */
+@media (max-width: 959px) {
+  .VPNavBarTitle .title span {
+    display: none;
+  }
+}
+/* 사이드바 화면: 제목 영역 폭을 내용만큼으로, 검색은 왼쪽으로 늘이지 않고 일차 탭 옆(오른쪽)에 붙인다 */
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .title {
+    width: auto !important;
+  }
+}
+@media (min-width: 768px) {
+  .VPNavBarSearch {
+    flex-grow: 0 !important;
+  }
+}
+
+/* 일차 탭: 흰 글자, 현재 일차는 Sky Blue 알약 */
+.VPNavBarMenu {
+  align-items: center;
+}
+.VPNavBarMenuLink {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.VPNavBarMenuLink:hover {
+  color: #fff !important;
+}
+.VPNavBarMenuLink.active {
+  align-self: center;
+  height: 28px;
+  margin: 0 4px;
+  border-radius: 14px;
+  line-height: 28px;
+  background-color: var(--yu-sky);
+  color: #fff !important;
+  font-weight: 700;
+}
+
+/* 검색 버튼·햄버거 */
+.VPNavBar .DocSearch-Button {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.VPNavBar .DocSearch-Button .DocSearch-Search-Icon,
+.VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder {
+  color: #fff;
+}
+.VPNavBar .DocSearch-Button .DocSearch-Button-Key {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+.VPNavBarHamburger .top,
+.VPNavBarHamburger .middle,
+.VPNavBarHamburger .bottom {
+  background-color: #fff !important;
+}
+
+/* 사이드바: 흰 바탕 + 경계선 */
+@media (min-width: 960px) {
+  .VPSidebar {
+    border-right: 1px solid var(--vp-c-divider);
+  }
+}
+
+/* 코드 블록: 복사 버튼을 항상 보이게(마우스를 올리지 않아도) */
+.vp-doc div[class*="language-"] > button.copy {
+  opacity: 1;
+}
+.vp-doc div[class*="language-"] > span.lang {
+  opacity: 0;
+}
+.vp-doc div[class*="language-"] code {
+  color: var(--vp-code-block-color);
+}
+
+/* "막혔나요?" 상자 */
+.custom-block.tip .custom-block-title {
+  color: var(--yu-blue);
+}
+
+/* 🔒 자물쇠 점검 상자 */
+.custom-block.lock {
+  border: 1px solid var(--yu-blue);
+  border-left-width: 5px;
+  background-color: #F6F2E9;
+  color: var(--vp-c-text-1);
+}
+.custom-block.lock .custom-block-title {
+  color: var(--yu-blue);
+  font-size: 15px;
+}

@@ -1,0 +1,94 @@
+// FR-030·TD-005: 실습 가이드 사이트(VitePress 빌드 결과) — 콘솔 오류 0, 1366px·390px 가로 스크롤 없음,
+// 코드 블록마다 복사 버튼, 사이드바 순서가 curriculum.yaml과 같음.
+//
+// 실행 전 빌드가 필요하다(실행기는 빌드하지 않는다). 정적 서버가 저장소 루트를 서비스하므로 base를 dist 경로로 맞춰 빌드한다.
+//   PowerShell: $env:DOCS_BASE = "/docs-site/.vitepress/dist/"; npx vitepress build docs-site; Remove-Item Env:DOCS_BASE
+//   (Git Bash는 "/..." 환경변수를 Windows 경로로 바꾸므로 MSYS_NO_PATHCONV=1 DOCS_BASE=/docs-site/.vitepress/dist/ npx vitepress build docs-site)
+//   그다음: node tests/e2e/run-e2e.mjs local docs-site
+/* global document, getComputedStyle */
+const { suite } = await import(new URL("./ego-lib.mjs", import.meta.url));
+const { loadDays, buildSidebar } = await import(new URL("../../docs-site/.vitepress/curriculum.mjs", import.meta.url));
+
+const DIST = "/docs-site/.vitepress/dist";
+const PAGES = [
+  { name: "홈", path: `${DIST}/` },
+  { name: "1일차 로또", path: `${DIST}/day1/lotto.html` },
+  { name: "3일차 보안(자물쇠 점검 블록)", path: `${DIST}/day3/supabase-security.html`, minCodeBlocks: 1 },
+];
+const WIDTHS = [1366, 390];
+// 외부 서체 CDN 오류는 네트워크 사정이라 무시
+const pageErrors = async (h) => (await h.errors()).filter((e) => !/cdn\.jsdelivr/.test(e));
+// 본문 코드 블록 수와, 그중 복사 버튼(button.copy)이 있는 수
+const codeBlocks = (page) =>
+  page.evaluate(() => {
+    const blocks = [...document.querySelectorAll('.vp-doc div[class*="language-"]')];
+    return { total: blocks.length, withCopy: blocks.filter((b) => b.querySelector(":scope > button.copy")).length };
+  });
+
+await suite("docs-site", (test) => {
+  test("빌드 결과가 있다(DOCS_BASE 로컬 빌드)", async ({ h, expect }) => {
+    await h.goto(`${DIST}/`);
+    expect.ok(await h.visible(".VPNavBar"), `상단 바가 보여야 합니다. 스펙 상단 주석대로 DOCS_BASE=${DIST}/ 로 빌드했는지 확인하세요`);
+  });
+
+  for (const p of PAGES) {
+    for (const width of WIDTHS) {
+      test(`${p.name} ${width}px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼`, async ({ page, h, expect }) => {
+        await h.setViewport(width);
+        await h.goto(p.path);
+        expect.ok(await h.visible(".vp-doc h1"), "본문 제목이 보여야 합니다");
+        expect.equal(await h.hasHorizontalScroll(), false, `${width}px 가로 스크롤`);
+        const { total, withCopy } = await codeBlocks(page);
+        expect.ok(total >= (p.minCodeBlocks || 0), `코드 블록이 ${p.minCodeBlocks}개 이상이어야 합니다(실제 ${total})`);
+        expect.equal(withCopy, total, "복사 버튼이 있는 코드 블록 수");
+        await h.screenshot(`docs-${p.path.split("/").pop().replace(/\.html$/, "") || "home"}-${width}`);
+        expect.deepEqual(await pageErrors(h), [], "페이지 오류");
+      });
+    }
+  }
+
+  for (const width of [1366, 1280, 1024, 768, 390]) {
+    test(`${width}px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다`, async ({ page, h, expect }) => {
+      await h.setViewport(width);
+      await h.goto(`${DIST}/day3/supabase-security.html`);
+      const boxes = await page.evaluate(() => {
+        const parts = [
+          ["로고", ".VPNavBarTitle .logo"],
+          ["사이트 이름", ".VPNavBarTitle .title > span"],
+          ["검색", ".VPNavBar .DocSearch-Button"],
+          ...[...document.querySelectorAll(".VPNavBar .VPNavBarMenuLink")].map((el, i) => [`탭 ${i + 1}(${el.textContent.trim()})`, el]),
+        ];
+        return parts
+          .map(([name, sel]) => [name, typeof sel === "string" ? document.querySelector(sel) : sel])
+          .filter(([, el]) => el && getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden")
+          .map(([name, el]) => {
+            const r = el.getBoundingClientRect();
+            return { name, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+          })
+          .filter((b) => b.right - b.left > 0 && b.bottom - b.top > 0);
+      });
+      expect.ok(boxes.some((b) => b.name === "로고"), "로고가 보여야 합니다");
+      const overlaps = [];
+      for (let i = 0; i < boxes.length; i++)
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i], b = boxes[j];
+          if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) overlaps.push(`${a.name} ↔ ${b.name}`);
+        }
+      await h.screenshot(`docs-navbar-${width}`);
+      expect.deepEqual(overlaps, [], `겹침(보이는 요소: ${boxes.map((b) => b.name).join(", ")})`);
+    });
+  }
+
+  test("사이드바 일차·차시 순서가 curriculum.yaml과 같다", async ({ page, h, expect }) => {
+    await h.setViewport(1366);
+    await h.goto(`${DIST}/day1/lotto.html`);
+    const shown = await page.evaluate(() =>
+      [...document.querySelectorAll(".VPSidebar .VPSidebarItem.level-0")].map((g) => ({
+        text: g.querySelector(":scope > .item .text")?.textContent.trim(),
+        items: [...g.querySelectorAll(".VPSidebarItem.level-1 .text")].map((t) => t.textContent.trim()),
+      })),
+    );
+    const expected = buildSidebar(loadDays()).map((g) => ({ text: g.text, items: g.items.map((i) => i.text) }));
+    expect.deepEqual(shown, expected, "사이드바");
+  });
+});
