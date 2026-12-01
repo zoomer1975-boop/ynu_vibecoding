@@ -84,7 +84,13 @@
 ## TD-010 AI 디자인 도구: Claude Design — 확정 (사용자, 2026-12-01)
 - **선택:** 4일차 AI 디자인 실습은 Claude Design으로 To-Do 앱 리디자인 시안을 만들고, 그 결과를 Claude Code로 앱에 적용한다. Google Stitch 등 외부 도구는 쓰지 않는다.
 - **근거:** 사용자 결정. 수강생에게 지급하는 Claude Pro 계정 하나로 해결되어 추가 가입이 필요 없다.
-- **사실 확인 필요(OQ-104):** Pro 요금제에서 Claude Design을 쓸 수 있는지, 사용량이 Claude Code와 어떻게 공유되는지, 디자인 결과를 Claude Code로 넘기는 방법을 공식 문서로 확인한다. 리허설 때 Pro 계정으로 To-Do 리디자인 1회를 해 본다.
+- **사실 확인(OQ-104, 공식 문서 확인 2026-12-01, 지원 문서 최종 수정 2026-10-30):**
+  1. **Pro에서 사용 가능 — 확인.** "Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default." 출처: https://support.claude.com/en/articles/14604416-get-started-with-claude-design , https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans
+  2. **사용량 공유 — 확인.** 별도 한도가 없고 Claude Code·채팅과 같은 한도를 쓴다. "Design activity draws from the same pool as the rest of your work with Claude, including Claude Code, so there's no separate Claude Design allowance to track." 예전에는 주간 별도 한도가 있었으나 지금은 공유 한도로 합쳐졌다. 출처: https://support.claude.com/en/articles/14604416-get-started-with-claude-design , https://claude.com/product/design
+  3. **결과를 코드로 넘기는 방법 — 확인.** 프로젝트 오른쪽 위 "Export" 버튼에서 "Download as .zip", "Export as standalone HTML"(그 밖에 PDF·PPTX·Google Slides)을 고를 수 있고, "Handoff to Claude Code" 아래 "Send to local coding agent"·"Send to Claude Code Web"이 있다. Claude Code 쪽에서는 `/design`으로 디자인을 코드베이스에 가져온다("From Claude Code, use /design to import a design into your codebase."). 출처: https://support.claude.com/en/articles/14604416-get-started-with-claude-design , https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans
+  - **미확인:** `/design` 명령에 별도 설정이 필요한지는 공식 문서에 없다. Pro 한도 안에서 리디자인 1회가 얼마를 쓰는지도 문서에 없다(OQ-004 리허설에서 잰다).
+  - **가이드 반영 사항:** 단독 사이트 claude.ai/design은 2026-12-14에 닫힌다("The standalone version at claude.ai/design closes on December 14, 2026."). 그 뒤에는 일반 대화, Artifacts 탭의 Design 템플릿, Claude Code에서 쓴다. 따라서 06-todo-redesign 가이드는 claude.ai/design 주소가 아니라 대화·Artifacts 탭 경로로 쓴다. 출처: https://support.claude.com/en/articles/14604416-get-started-with-claude-design
+  - 리허설 때 Pro 계정으로 To-Do 리디자인과 Claude Code 넘기기를 1회 해 보고 화면 경로를 가이드에 맞춘다.
 
 ## TD-011 검증 도구 — 확정 (세부 구성은 Harness에서)
 - **lint:** 예제 JS는 ESLint, HTML은 html-validate. 프로젝트 로컬 npm으로 설치한다.
@@ -101,6 +107,6 @@
 | OQ-101 | 해소 | 수강생 각자 계정으로 설정·로그인 (TD-003) | FR-014~017, FR-041 | 사용자 결정(2026-12-01) |
 | OQ-102 | 해소 | 제작 PC에 Pretendard 설치 완료. 강의 PC는 체크리스트로 | FR-040 | 사용자 승인(2026-12-01) |
 | OQ-103 | 해소 | Supabase 가입·Google OAuth 모두 카드·결제 계정 불필요 | 무료 조건 | 사용자 확인(2026-12-01) |
-| OQ-104 | 사실 확인 | Pro에서 Claude Design 사용 가능 여부, Claude Code와의 사용량 공유, 결과 넘기는 방법 | FR-018 | 공식 문서 확인 + 리허설 1회 |
+| OQ-104 | 해소(문서) | Pro 사용 가능 — 확인 / 사용량은 Claude Code·채팅과 공유(별도 한도 없음) — 확인 / Export(.zip·standalone HTML)와 "Handoff to Claude Code", Claude Code `/design` — 확인 (https://support.claude.com/en/articles/14604416-get-started-with-claude-design). `/design` 별도 설정 필요 여부 — 미확인. claude.ai/design 단독 사이트는 2026-12-14 종료 | FR-018 | 공식 문서 확인 완료(2026-12-01). 화면 경로는 리허설 1회로 맞춤 |
 | OQ-105 | 사실 확인 | opencode 무료 모델 목록과 조건 변동 | NFR-005 | 2026-12-15 무렵 재확인 |
 | OQ-004 | 실험 | (PRD에서 이어짐) Pro 한도가 하루 실습을 감당하는지 | NFR-005 | 리허설 측정 |

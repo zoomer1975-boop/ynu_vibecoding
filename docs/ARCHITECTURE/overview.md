@@ -225,7 +225,7 @@ RLS를 강의 산출물 전체에 반복해서 드러낸다.
 - 휴대폰에서 GitHub Pages 열기
 - 실습 소요 시간(리허설)
 - Pro 한도(OQ-004)
-- Claude Design 사용 가능 여부(OQ-104)
+- Claude Design 실제 사용 흐름과 1회 사용량(OQ-104는 문서로 해소, 화면 경로는 리허설로 확인)
 
 ## 9. 충돌과 미결
 
@@ -239,7 +239,7 @@ RLS를 강의 산출물 전체에 반복해서 드러낸다.
 **잠정·차단**
 - DB 관련 검증과 GitHub Pages 배포는 강사 Supabase 프로젝트, `.env.local`, push 승인이 있어야 한다. 그 전까지는 로컬 검증까지만 완료로 본다.
 - 하네스 시연 앱의 문서는 플러그인을 실제로 실행해서 만든다. 실행할 때 Pro 사용량을 쓴다.
-- Claude Design 사용법(OQ-104)이 확인되기 전까지 06-todo-redesign의 가이드 절차는 잠정이다. 결과물(before/after 코드)은 Claude Design 없이도 만들 수 있다.
+- Claude Design 사용법(OQ-104)은 공식 문서로 확인되어(TRD TD-010) 06-todo-redesign의 가이드 절차는 더 이상 잠정이 아니다. Pro에서 쓸 수 있고, 사용량은 Claude Code와 공유하며, Export(.zip·HTML) 또는 "Handoff to Claude Code"·`/design`으로 코드에 넘긴다. 단독 사이트 claude.ai/design은 2026-12-14에 닫히므로 가이드는 대화·Artifacts 탭 경로로 쓴다. 메뉴 이름과 화면 경로는 리허설 1회로 맞춘다. 결과물(before/after 코드)은 Claude Design 없이도 만들 수 있다.
 - 강사 Supabase 무료 프로젝트 2개의 용도:
   - ① `vibe-course`: 3일차 예제 검증 + 수강생 예비 프로젝트 + 반 전체 랭킹 시연
   - ② `vibe-capstone`: 완성본 예시 2개
