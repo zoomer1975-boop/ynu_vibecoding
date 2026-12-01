@@ -54,3 +54,10 @@
 - phase-02-task-02 구현 결과: lint PASS, unit 9/9. 워커가 남긴 우려(ego `page.press`·`fill` 동작 가정)는 e2e 실행 때 확인한다.
 - vitepress 1.6.4를 설치했다. esbuild의 postinstall 스크립트는 npm이 승인을 요구하지만, 그 상태로도 동작하는 것을 확인했다(transformSync). `npx vitepress --version`을 실행했더니 dev 서버가 떠서 EBUSY로 바로 종료됐다. 남은 프로세스는 없다.
 - phase-06-task-01 워커를 배정했다.
+- phase-02-task-01 독립 검증 **FAIL**: 4개 체크포인트에서 favicon.ico 404 콘솔 오류가 났다. 하네스 ERROR_HOOK이 브라우저 네트워크 로그를 보지 못했다.
+  - 분석·전략: e2e가 CDP Log.entryAdded를 받도록 고쳤다(egoAutomated.disable). favicon은 브라우저가 출처별로 한 번만 요청해 e2e로 재현이 흔들리므로, lint 규칙(예제 index.html에 `<link rel="icon">` 필수)으로 막았다. 확장 프로그램(chrome-extension://) 로그는 제외했다. smoke에 fetch 404 수집 확인 항목을 넣었다.
+  - 12개 예제 index.html과 preview.html에 `<link rel="icon" href="data:,">`를 넣었다(커밋 01cb2ec).
+- 전체 e2e: 처음 돌렸을 때 todo 7건 실패(확장 프로그램 로그), mole 3건 실패(선택자). 하네스를 고친 뒤 smoke 6/6, todo 7/7 PASS. mole은 워커에게 돌려보냈다.
+- 루트에 생긴 `.vitepress/`는 실수로 띄운 dev 서버 캐시라 지웠다.
+- phase-03-task-01 구현 결과: unit 9/9, lint PASS, rls-check는 .env.local이 없어 종료 코드 3. 독립 검증을 배정했다.
+- phase-05-task-01 워커를 배정했다.
