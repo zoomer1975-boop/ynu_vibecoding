@@ -8,11 +8,11 @@
 - 마지막 검증: 계획 파일 28개의 YAML 필수 키, id와 파일명 일치, 의존 대상 존재, 순환·역방향 phase 의존 0건 (2026-12-01)
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
-- 진행 중 (기준 커밋 a4b3525)
-  - phase-06-task-02: 워커 f6232745
-  - phase-05-task-02: 워커 9dfd75a9. 범위는 docs-site/setup·opencode·plugin, config.mjs 최소 변경, claude -p 확인 1~2회
-  - phase-05-task-03: 워커 fdbfb667. 범위는 docs-site/prompting
-- 다음 배정: phase-03-task-03(워커 3개가 모두 차 있어 자리가 나면 바로 배정)
+- 진행 중
+  - phase-06-task-02: 구현 끝(3eec34e). 검증 탭 dd7c392f가 판정 중(PowerPoint)
+  - phase-05-task-02: 워커 9dfd75a9
+  - phase-05-task-03: 워커 fdbfb667(빌드 재시도 중이라고 보고함)
+  - phase-03-task-03: 워커 263cf1cd. 범위는 examples/05-mole-ranking, static-server 가짜 Supabase 확장(scores·leaderboard), e2e 직접 실행 허용
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
