@@ -78,3 +78,4 @@
 - phase-05-task-01 게이트: run-lint가 docs-site를 제품 대상으로 세도록 고쳐 lint PASS. unit 6/6, e2e 8/8. 조정자가 캡처를 확인하다 1366px 상단 바에서 검색 버튼과 사이트 이름이 겹치는 것을 발견했다. 자동 검사로는 잡히지 않은 시각 결함이라 워커에게 수정과 겹침 e2e 추가를 돌려보냈다.
 - phase-06-task-01 **completed**: 독립 검증 PASS(3/3). 메타 표시의 글자 크기 예외를 DESIGN에 명시했다. slides/out/sample.pptx는 다시 빌드할 때마다 바뀌어 추적을 해제했다(일차별 덱만 추적).
 - phase-03-task-05 구현 결과: lint PASS, unit 66/66(대상 파일 25/25), rls-check 종료 코드 3. 독립 검증을 배정했다.
+- phase-06-task-02 워커를 배정했다. curriculum.yaml 수정은 1~2일차 links.slides만 허용했다.
