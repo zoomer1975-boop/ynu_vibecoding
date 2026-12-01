@@ -1,0 +1,493 @@
+# 1일차 덱: 시작과 첫 웹앱. 빌드: .venv\Scripts\python.exe slides/build_slides.py day1
+# 차시 순서·시간은 curriculum/curriculum.yaml을 따른다. 장 범위를 바꾸면 curriculum.yaml links.slides도 고친다.
+day: 1
+footer: DAY 1
+slides:
+  - layout: title
+    day_label: DAY 1
+    title: "AI와 함께 만드는\n첫 번째 웹앱"
+    subtitle: 1일차 · 시작과 첫 웹앱
+    notes: |
+      인사하고 오늘 목표를 한 문장으로 말한다: "오늘 집에 갈 때 내가 만든 웹앱 두 개를 들고 간다."
+      코딩을 한 번도 안 해 봤어도 괜찮다는 점을 먼저 강조한다.
+      가이드 사이트 주소를 칠판(또는 채팅)에 띄워 두고 북마크하게 한다.
+
+  # ---------- d1-s1 오리엔테이션 ----------
+  - layout: section
+    session: d1-s1
+    notes: |
+      첫 30분은 손을 쓰지 않고 듣는 시간이라고 알려 준다.
+      학습 목표 두 개를 소리 내어 읽고, 끝날 때 "바이브코딩이 뭔지 한 문장으로 말해 보기"를 할 거라고 예고한다.
+
+  - layout: bullets
+    title: 바이브코딩이란?
+    footer: 개념
+    message: 코드를 직접 쓰는 대신, 만들고 싶은 것을 말로 설명해요
+    bullets:
+      - AI(Claude Code)가 내 말을 듣고 코드를 써 줘요
+      - 우리는 결과를 보고 고쳐 달라고 다시 말해요
+      - 코딩을 몰라도 오늘 바로 시작할 수 있어요
+    notes: |
+      바이브코딩은 "느낌(vibe)대로 말하면 AI가 코드를 쓰는 방식"이라고 쉽게 풀어 준다.
+      다만 결과를 확인하는 사람은 우리라는 점을 짚는다. 5일 내내 "만들었으면 직접 눌러 확인"이 기본이다.
+
+  - layout: bullets
+    title: 5일 내내 반복할 3단계
+    footer: 개념
+    message: 말하기 → 확인하기 → 다시 말하기
+    bullets:
+      - 원하는 것을 구체적으로 말해요
+      - 브라우저에서 직접 눌러 보고 확인해요
+      - 이상하면 무엇이 이상한지 다시 말해요
+    notes: |
+      손가락으로 세 단계를 세며 설명한다. 오늘 로또와 To-Do 실습이 모두 이 순서로 진행된다.
+      "다시 말하기"는 실패가 아니라 정상 흐름이라고 꼭 말해 준다.
+
+  - layout: bullets
+    title: 5일 로드맵
+    footer: 개념
+    message: 5일 뒤에는 팀 서비스를 직접 기획하고 발표해요
+    bullets:
+      - "1~2일차: 로또·To-Do·두더지 잡기를 만들고 인터넷에 올려요"
+      - "3일차: 로그인과 데이터베이스로 랭킹과 저장을 붙여요"
+      - "4~5일차: AI 디자인과 스킬, 팀 기획부터 발표까지"
+    notes: |
+      전체 그림을 먼저 보여 준다. 앞의 사흘은 따라 만들기, 뒤의 이틀은 팀이 직접 정한 것을 만든다.
+      오늘 만드는 To-Do와 2일차 두더지 잡기가 3일차에 다시 쓰인다는 점을 알려 준다.
+
+  - layout: bullets
+    title: 막혀도 괜찮아요
+    footer: 수업 방식
+    message: 단계마다 완성 코드(체크포인트)가 준비되어 있어요
+    bullets:
+      - 가이드 사이트 링크 하나에 5일치 실습이 다 있어요
+      - 막히면 체크포인트 폴더를 복사해 다음 단계로 합류해요
+      - 이상하면 바로 손을 들어 알려 주세요
+    notes: |
+      가이드 사이트를 열어 사이드바에서 1일차 로또 페이지를 잠깐 보여 준다(시연).
+      체크포인트는 "뒤처지지 않게 해 주는 안전망"이라고 설명한다. 실제 합류 방법은 로또 실습에서 보여 준다.
+
+  # ---------- d1-s2 환경 세팅 ----------
+  - layout: section
+    session: d1-s2
+    notes: |
+      90분 동안 설치와 로그인을 끝낸다. 설치는 사람마다 속도가 달라서, 먼저 끝난 사람은 옆 사람을 돕게 한다.
+      가이드의 환경 세팅 페이지(/setup/)를 열어 두고 같은 순서로 진행한다.
+
+  - layout: bullets
+    title: 오늘 설치할 4가지
+    footer: 환경 세팅
+    message: 가이드의 환경 세팅 페이지를 따라 순서대로 설치해요
+    bullets:
+      - "VS Code: 코드를 보고 고치는 편집기(+ Live Server 확장)"
+      - "Git: 작업 기록을 저장 · Node.js LTS: 개발 도구 실행기"
+      - "Claude Code CLI: 터미널에서 일하는 AI 코딩 도우미"
+    notes: |
+      네 가지가 각각 무슨 역할인지 한 줄씩만 설명한다. 자세한 사용법은 쓰면서 익힌다.
+      강사 화면에서 VS Code 설치 화면을 함께 띄우고, 설치 옵션은 기본값 그대로 "다음"을 누르게 한다.
+      Git은 2일차 실습에 꼭 필요하니 건너뛰지 않게 한다.
+
+  - layout: code
+    title: Claude Code 설치
+    footer: 환경 세팅
+    caption: PowerShell을 열고 아래 명령을 붙여 넣어요
+    code: |
+      # PowerShell에서 실행 (관리자 권한 필요 없음)
+      irm https://claude.ai/install.ps1 | iex
+
+      # 새 PowerShell 창을 열고 확인: 버전 번호가 나오면 성공
+      claude --version
+    notes: |
+      시작 메뉴에서 PowerShell을 여는 것부터 시연한다. 명령은 가이드에서 복사 버튼으로 복사하게 한다.
+      설치 직후 claude 명령을 못 찾는다고 나오면 PowerShell 창을 닫고 새로 열면 된다고 알려 준다.
+      버전 번호가 나온 사람은 손을 들게 해서 진행 상황을 확인한다.
+
+  - layout: bullets
+    title: Claude Code 로그인
+    footer: 환경 세팅
+    message: 처음 실행하면 브라우저가 열리고 Claude 계정으로 로그인해요
+    bullets:
+      - 터미널에 claude 를 입력하고 엔터
+      - 브라우저에서 Pro 계정으로 로그인하고 허용
+      - 터미널로 돌아와 입력창이 보이면 준비 끝
+    notes: |
+      강사 화면에서 로그인 과정을 처음부터 끝까지 한 번 보여 준다.
+      브라우저가 자동으로 안 열리면 터미널에 나온 주소를 복사해 브라우저에 붙여 넣게 한다.
+      계정 비밀번호나 인증 코드는 화면 공유나 채팅에 올리지 않도록 주의시킨다.
+
+  - layout: code
+    title: 터미널 기초 명령
+    footer: 환경 세팅
+    caption: 폴더 이동, 목록 보기, 실행, 멈추기만 알면 돼요
+    code: |
+      # 지금 폴더의 파일 목록 보기
+      ls
+      # 폴더 만들고 그 안으로 들어가기
+      mkdir my-lotto
+      cd my-lotto
+      # 한 칸 위 폴더로 나가기
+      cd ..
+      # 실행 중인 프로그램 멈추기: Ctrl + C
+    notes: |
+      PowerShell에서 한 줄씩 직접 쳐 보게 한다. cd는 "폴더 안으로 들어가기", cd ..은 "한 칸 위로"라고 비유한다.
+      Ctrl + C는 복사가 아니라 "멈춤"이라는 점이 헷갈리니 강조한다. Claude Code를 끝낼 때도 Ctrl + C를 두 번 누른다.
+
+  - layout: bullets
+    title: VS Code에서 시작하기
+    footer: 환경 세팅
+    message: 작업 폴더를 VS Code로 열고, 그 안의 터미널을 써요
+    bullets:
+      - 파일 → 폴더 열기로 작업 폴더(my-lotto)를 열어요
+      - "보기 → 터미널(Ctrl + `)로 터미널을 열어요"
+      - 터미널에 claude 를 입력해 시작해요
+    notes: |
+      앞으로 모든 실습은 이 모양(왼쪽 파일 목록, 아래 터미널)으로 진행한다고 알려 준다.
+      강사 화면에서 my-lotto 폴더를 열고 터미널에서 claude를 실행하는 모습을 시연한다.
+      Claude Code는 지금 열린 폴더 안에서만 파일을 만든다는 점을 짚는다.
+
+  - layout: practice
+    title: 직접 해 봐요 — 첫 요청
+    footer: 실습
+    prompt: hello.html 파일에 "안녕하세요, 바이브코딩!"이라는 큰 제목을 보여 줘
+    checkpoint: 없음(설치 확인용 연습)
+    guide: /setup/
+    notes: |
+      Claude Code가 파일을 만들어도 되는지 물으면 허용하는 방법을 보여 준다.
+      만들어진 hello.html을 탐색기에서 더블클릭해 브라우저로 열게 한다. 제목이 보이면 설치가 모두 끝난 것이다.
+
+  - layout: bullets
+    title: 한도에 대비한 보조 도구
+    footer: 환경 세팅
+    message: opencode는 한도가 찼을 때만 이어 쓰는 보조 도구예요
+    bullets:
+      - 기본 도구는 언제나 Claude Code예요
+      - 설치와 사용법은 가이드 환경 세팅 페이지에 있어요
+      - 무료 모델 조건이 자주 바뀌니 강사 안내를 따라요
+    notes: |
+      opencode는 Claude Code 사용량 한도에 걸렸을 때 잠깐 이어 쓰는 대안이라고만 소개한다.
+      무료 모델 목록과 조건이 자주 바뀌므로 수업 당일 가이드에 적힌 방법을 기준으로 한다.
+      한도에 걸리지 않은 사람은 지금 설치하지 않아도 된다.
+
+  - layout: bullets
+    title: 설치 확인 체크리스트
+    footer: 환경 세팅
+    message: 세 가지가 모두 되면 다음 차시로 넘어가요
+    bullets:
+      - VS Code가 열리고 아래쪽에 터미널이 보여요
+      - git --version, node --version 에 번호가 나와요
+      - claude 를 입력하면 입력창이 나오고 hello.html이 열려요
+    notes: |
+      한 명씩 손을 들어 확인한다. 안 된 사람은 옆 사람과 짝을 지어 도와주게 한다.
+      끝까지 설치가 안 되는 사람은 쉬는 동안 강사가 따로 봐 준다고 안내한다.
+
+  # ---------- d1-s3 프롬프트·AI 디버깅 ----------
+  - layout: section
+    session: d1-s3
+    notes: |
+      이제부터는 "AI와 대화하는 법"이다. 좋은 요청, 오류 넘기기, 되돌리기, 한도 확인 네 가지를 배운다.
+      오늘 오후 실습에서 바로 쓰니 메모해 두라고 한다.
+
+  - layout: code
+    title: 나쁜 요청 vs 좋은 요청
+    footer: 프롬프트
+    caption: 같은 로또인데, 요청이 구체적일수록 결과가 좋아져요
+    code: |
+      # 나쁜 예
+      로또 만들어 줘
+
+      # 좋은 예
+      index.html, style.css, script.js 세 파일로
+      로또 추첨기를 만들어 줘. "번호 뽑기" 버튼을 누르면
+      1~45 중 겹치지 않는 숫자 6개를 작은 수부터 보여 줘.
+      코드에는 한국어 주석을 달아 줘.
+    notes: |
+      두 요청을 강사 화면에서 실제로 Claude Code에 넣어 비교 시연한다(시간이 부족하면 나쁜 예만).
+      나쁜 예는 결과가 매번 달라지고, 좋은 예는 우리가 확인할 기준이 분명하다는 점을 짚는다.
+
+  - layout: bullets
+    title: 좋은 요청의 3요소
+    footer: 프롬프트
+    message: 무엇을, 어떻게, 확인할 기준까지 말해요
+    bullets:
+      - "무엇을: 만들 것과 파일 이름"
+      - "어떻게: 버튼·색·순서 같은 구체적인 모습"
+      - "기준: '겹치지 않게'처럼 맞는지 볼 수 있는 조건"
+    notes: |
+      앞 장의 좋은 예에서 세 요소를 하나씩 찾아보게 한다.
+      특히 "기준"이 있어야 결과가 맞는지 우리가 판단할 수 있다고 강조한다. 3일차 "어떻게 검증할까?"로 이어지는 생각이다.
+
+  - layout: bullets
+    title: 오류는 AI에게 그대로 넘겨요
+    footer: AI 디버깅
+    message: 빨간 오류 문장이나 화면 캡처를 주고 고쳐 달라고 해요
+    bullets:
+      - "F12 → Console 탭에서 빨간 글씨를 복사해 붙여 넣어요"
+      - 화면이 이상하면 캡처 파일을 터미널 창에 끌어다 놓아요
+      - "'무엇을 했더니 무엇이 됐다'를 함께 적어요"
+    notes: |
+      일부러 고장 낸 페이지를 열어 F12 → Console의 빨간 오류를 보여 준다(시연).
+      오류 문장을 그대로 복사해 "이 오류를 고쳐 줘"라고 넣으면 대부분 해결된다.
+      "안 돼요"보다 "버튼을 눌렀는데 아무 일도 안 일어나요"가 훨씬 빨리 고쳐진다고 말한다.
+
+  - layout: warning
+    title: 되돌리기와 사용량 한도
+    footer: 주의
+    mark: "⏳"
+    message: 망가지면 되돌리고, 한도는 시간이 지나면 다시 채워져요
+    bullets:
+      - "Esc 두 번(또는 /rewind): 이전 요청 시점으로 되돌리기"
+      - "/usage 로 지금까지 쓴 사용량을 확인해요"
+      - 한도에 걸리면 체크포인트나 opencode로 이어 가요
+    notes: |
+      Claude Code에서 Esc를 두 번 눌러 이전 요청으로 돌아가는 모습을 시연한다.
+      사용량은 5시간 단위 한도와 주간 한도가 있고 채팅·데스크톱 앱과 함께 쓴다고 알려 준다. 정확한 수치는 공개되지 않았다.
+      한도에 걸려도 당황하지 말고 체크포인트 폴더로 합류하면 된다.
+
+  # ---------- d1-s4 웹 기초 ----------
+  - layout: section
+    session: d1-s4
+    notes: |
+      실습 전에 웹페이지가 무엇으로 이루어지는지 30분 동안 간단히 본다.
+      오늘은 이름만 익히고, 2일차에 직접 만든 코드를 읽으며 자세히 본다고 말한다.
+
+  - layout: bullets
+    title: 웹페이지는 세 파일
+    footer: 웹 기초
+    message: HTML은 내용, CSS는 모양, JS는 동작이에요
+    bullets:
+      - "index.html: 제목·버튼·글자 같은 내용"
+      - "style.css: 색·크기·배치 같은 모양"
+      - "script.js: 버튼을 누르면 일어나는 동작"
+    notes: |
+      집에 비유한다: HTML은 뼈대와 가구, CSS는 벽지와 색, JS는 전등 스위치.
+      오늘 만드는 로또와 To-Do도 모두 이 세 파일로 되어 있다.
+
+  - layout: code
+    title: 세 파일을 한눈에
+    footer: 웹 기초
+    caption: 같은 버튼을 세 파일이 나눠서 맡아요
+    code: |
+      <!-- index.html: 내용 -->
+      <button id="draw-button">번호 뽑기</button>
+
+      /* style.css: 모양 */
+      button { background: #153974; color: white; }
+
+      // script.js: 동작
+      drawButton.addEventListener("click", drawLotto);
+    notes: |
+      코드를 외우게 하지 않는다. "버튼 하나도 내용·모양·동작이 따로 있다"는 것만 보여 준다.
+      주석 표시가 파일마다 다르다(<!-- -->, /* */, //)는 정도만 짚고 넘어간다.
+
+  - layout: bullets
+    title: 만든 파일 열어 보기
+    footer: 웹 기초
+    message: index.html을 더블클릭하면 브라우저에서 열려요
+    bullets:
+      - 파일을 고친 뒤에는 꼭 새로고침(F5)해요
+      - VS Code의 Live Server로 열면 저장할 때 자동 새로고침
+      - F12를 누르면 개발자 도구(Console)가 열려요
+    notes: |
+      아까 만든 hello.html을 더블클릭으로 열고, 글자를 고친 뒤 새로고침하는 과정을 시연한다.
+      VS Code에서 index.html을 오른쪽 클릭 → Open with Live Server도 보여 준다.
+
+  # ---------- d1-s5 로또 ----------
+  - layout: section
+    session: d1-s5
+    notes: |
+      로또 차시는 1시간이다. 목표 두 개를 읽고, 끝날 때 직접 확인할 것은 "번호가 겹치지 않는가"라고 미리 말해 둔다.
+      가이드 /day1/lotto 페이지를 열게 한다. 프롬프트는 거기서 복사한다.
+
+  - layout: bullets
+    title: 로또 추첨기, 4단계로 키워요
+    footer: 실습
+    message: 단계마다 완성 코드가 체크포인트 폴더에 있어요
+    bullets:
+      - "STEP 1 숫자 6개 → STEP 2 겹치지 않게, 작은 수부터"
+      - STEP 3 색깔 공과 최근 추첨 기록 5회
+      - "완성: 학교 디자인, 휴대폰 폭에서도 깔끔하게"
+    notes: |
+      전체 흐름을 먼저 보여 준다. 한 번에 다 만들지 않고 조금씩 키우는 게 요령이다.
+      빈 폴더 my-lotto를 만들고 VS Code로 연 뒤 Claude Code를 실행한 상태에서 시작한다.
+
+  - layout: practice
+    title: STEP 1 — 숫자 6개 뽑기
+    footer: 실습
+    prompt: 'index.html, style.css, script.js 세 파일로 "로또 추첨기" 웹페이지를 만들어 줘. "번호 뽑기" 버튼을 누르면 1부터 45 사이의 숫자 6개를 보여 줘. 코드에는 한국어 주석을 달아 줘.'
+    checkpoint: examples/01-lotto/step-1
+    guide: /day1/lotto
+    notes: |
+      프롬프트를 가이드에서 복사해 그대로 넣게 한다. 만들어지면 index.html을 브라우저로 열어 버튼을 눌러 본다.
+      여러 번 누르면 같은 숫자가 두 번 나올 때가 있다. 일부러 남겨 둔 문제이고 STEP 2에서 고친다.
+      15분 안에 화면이 안 나오면 step-1 폴더를 복사해 합류하게 한다.
+
+  - layout: practice
+    title: STEP 2 — 겹치지 않게
+    footer: 실습
+    prompt: 숫자가 가끔 겹쳐서 나와. 1~45 중 겹치지 않는 숫자 6개를 뽑아서 작은 수부터 큰 수 순서로 보여 줘. 뽑는 부분은 drawLotto() 함수로 따로 만들어 줘.
+    checkpoint: examples/01-lotto/step-2
+    guide: /day1/lotto
+    notes: |
+      "무엇이 이상한지"를 먼저 말하고 원하는 결과를 말하는 좋은 요청의 예라고 짚는다.
+      스무 번쯤 눌러 겹치는 숫자가 없는지, 항상 작은 수부터 나오는지 직접 확인하게 한다.
+
+  - layout: practice
+    title: STEP 3 — 색깔 공과 기록
+    footer: 실습
+    prompt: 번호를 동그란 공 모양으로 바꿔 줘. 번호대마다 색을 다르게 해 줘(1~10, 11~20, 21~30, 31~40, 41~45). 아래에 최근 추첨 기록을 5회까지, 최근 것이 맨 위에 오게 보여 줘.
+    checkpoint: examples/01-lotto/step-3
+    guide: /day1/lotto
+    notes: |
+      여섯 번 이상 눌러서 기록이 5줄로 유지되는지 확인하게 한다.
+      색이 마음에 안 들면 원하는 색을 말로 다시 요청해 보라고 권한다.
+
+  - layout: practice
+    title: 완성 — 학교 디자인 입히기
+    footer: 실습
+    prompt: 디자인을 정리해 줘. 흰 바탕에 제목과 버튼은 남색(#153974), 맨 위에 하늘색(#00AACA) 띠, 글꼴은 Pretendard로. 휴대폰 폭(390px)에서도 가로 스크롤이 생기지 않게 해 줘.
+    checkpoint: examples/01-lotto/final
+    guide: /day1/lotto
+    notes: |
+      F12 → 왼쪽 위 휴대폰 아이콘으로 390px 폭 화면을 보는 법을 시연한다.
+      가이드에는 기록 지우기 버튼까지 넣은 긴 프롬프트가 있다. 시간이 남는 사람은 그것도 해 보게 한다.
+
+  - layout: image
+    title: 이렇게 나오면 성공
+    footer: 실습
+    image: slides/assets/lotto-final-390.png
+    caption: 번호 6개가 겹치지 않고 작은 수부터, 기록은 5줄까지
+    notes: |
+      완성본을 휴대폰 폭(390px)으로 연 실제 화면이다. 수강생 화면과 비교해 다른 점을 말해 보게 한다.
+      색이나 문구가 달라도 기능이 같으면 성공이다.
+
+  - layout: bullets
+    title: 막혔을 때 — 로또
+    footer: 실습
+    message: F12 Console의 빨간 오류를 복사해 "이 오류를 고쳐 줘"
+    bullets:
+      - "버튼이 반응 없음: 저장했는지, 새로고침했는지부터"
+      - "숫자가 겹침: STEP 1이면 정상, STEP 2에서 고쳐요"
+      - 꼬였으면 앞 단계 체크포인트 폴더를 복사해 이어 해요
+    notes: |
+      체크포인트로 합류하는 법을 직접 시연한다: step-1 폴더의 세 파일을 내 폴더에 복사해 덮어쓰고 STEP 2 프롬프트를 넣는다.
+      Cannot read properties of null 오류는 HTML의 id와 script.js의 id가 다를 때 자주 나온다고 알려 준다.
+
+  # ---------- d1-s6 To-Do ----------
+  - layout: section
+    session: d1-s6
+    notes: |
+      두 번째 앱이다. 로또보다 길지만 흐름은 같다. 빈 폴더 my-todo를 새로 만들고 시작한다.
+      목표 두 번째 "빈 칸이면 추가되지 않게 고쳐 달라고 요청하기"가 오늘 핵심이라고 짚는다.
+
+  - layout: bullets
+    title: To-Do 앱, 4단계로 키워요
+    footer: 실습
+    message: 할 일을 추가하고, 체크하고, 지우는 앱이에요
+    bullets:
+      - "STEP 1 목록에 보이기 → STEP 2 빈 입력 막기"
+      - STEP 3 완료 체크와 삭제, 마지막에 디자인 다듬기
+      - 새로고침하면 목록이 사라지는 게 정상(3일차에 저장)
+    notes: |
+      새로고침하면 사라지는 건 버그가 아니라 아직 저장을 안 만든 것이라고 미리 말해 둔다.
+      3일차에 같은 앱을 데이터베이스에 저장하도록 키운다.
+
+  - layout: practice
+    title: STEP 1 — 입력하고 목록에 보이기
+    footer: 실습
+    prompt: 할 일 목록 웹페이지를 만들어 줘. index.html, style.css, script.js 세 파일로 나눠 줘. 입력창과 [추가] 버튼이 있고, 누르면 입력한 글자가 아래 목록에 한 줄씩 쌓이게 해 줘.
+    checkpoint: examples/02-todo/step-1
+    guide: /day1/todo
+    notes: |
+      "우유 사기"를 적고 추가해 보게 한다. 입력창이 비워지는지도 확인한다.
+      아무것도 안 적고 추가를 눌러 빈 줄이 생기는 것을 직접 보게 한다. STEP 2에서 고칠 문제다.
+
+  - layout: practice
+    title: STEP 2 — 빈 입력 막기
+    footer: 실습
+    prompt: 입력이 비어 있거나 공백만 있으면 추가되지 않게 해 줘. 검사는 isValidTodo(text) 함수로 따로 만들어 줘. 엔터키로도 추가되게 하고, 한글 입력 때 두 번 추가되지 않게 해 줘.
+    checkpoint: examples/02-todo/step-2
+    guide: /day1/todo
+    notes: |
+      빈 칸, 스페이스만, 앞뒤 공백이 있는 글자 세 가지를 넣어 보게 한다.
+      한글을 적고 엔터를 한 번 눌렀을 때 정확히 한 줄만 추가되는지 꼭 확인한다.
+
+  - layout: practice
+    title: STEP 3 — 완료 체크와 삭제
+    footer: 실습
+    prompt: 할 일마다 왼쪽에 체크박스, 오른쪽에 [삭제] 버튼을 달아 줘. 체크하면 글자에 취소선이 생기고, [삭제]를 누르면 그 줄이 사라지게 해 줘.
+    checkpoint: examples/02-todo/step-3
+    guide: /day1/todo
+    notes: |
+      체크를 다시 누르면 취소선이 풀리는지, 삭제가 그 줄만 지우는지 확인하게 한다.
+      할 일을 세 개쯤 넣고 가운데 것을 지워 보는 게 좋은 확인 방법이다.
+
+  - layout: practice
+    title: 완성 — 디자인 다듬기
+    footer: 실습
+    prompt: 디자인을 다듬어 줘. 제목과 버튼은 남색(#153974), 위쪽에 하늘색(#00AACA) 띠, 글꼴은 Pretendard. "남은 할 일 N개"를 보여 주고, 휴대폰 폭(390px)에서도 가로 스크롤이 없게 해 줘.
+    checkpoint: examples/02-todo/final
+    guide: /day1/todo
+    notes: |
+      띄어쓰기 없는 아주 긴 글자를 넣어 보고 화면이 옆으로 밀리지 않는지 확인하게 한다.
+      할 일을 체크하면 "남은 할 일" 숫자가 줄어드는지도 본다.
+
+  - layout: image
+    title: 이렇게 나오면 성공
+    footer: 실습
+    image: slides/assets/todo-final-390.png
+    caption: 긴 글자도 줄이 바뀌고, 남은 할 일 개수가 보여요
+    notes: |
+      완성본을 휴대폰 폭(390px)으로 연 실제 화면이다. 입력이 비어 있으면 추가 버튼이 회색으로 꺼진다는 점도 짚는다.
+      긴 글자가 다음 줄로 넘어가는 것을 손가락으로 가리키며 보여 준다.
+
+  - layout: bullets
+    title: 막혔을 때 — To-Do
+    footer: 실습
+    message: 증상을 그대로 말하면 AI가 원인을 찾아요
+    bullets:
+      - "한글 엔터에 두 번 추가: 'isComposing이면 무시해 줘'"
+      - "공백만 넣었는데 추가됨: '앞뒤 공백을 trim으로 떼 줘'"
+      - "휴대폰 폭에서 밀림: '입력창에 min-width: 0을 줘'"
+    notes: |
+      세 가지 모두 실제로 자주 나오는 문제다. 따옴표 안 문장을 그대로 Claude Code에 넣으면 된다.
+      그래도 꼬이면 지금 단계의 체크포인트 폴더를 통째로 복사해 덮어쓰고 다음 단계부터 이어 한다.
+
+  # ---------- d1-s7 정리 ----------
+  - layout: section
+    session: d1-s7
+    notes: |
+      오늘 만든 것을 돌아보고 막혔던 점을 나누는 시간이다.
+      아직 못 끝낸 사람은 체크포인트로 합류하는 법을 이 시간에 다시 확인한다.
+
+  - layout: image
+    title: 오늘 만든 두 앱
+    footer: 정리
+    image: slides/assets/day1-apps.png
+    caption: 로또 추첨기와 To-Do 앱, 모두 말로 만들었어요
+    notes: |
+      왼쪽은 로또, 오른쪽은 To-Do 완성 화면이다. 두세 명에게 자기 화면을 보여 달라고 해서 함께 박수를 친다.
+      오늘 아침에는 설치도 안 되어 있었다는 점을 떠올리게 한다.
+
+  - layout: bullets
+    title: 오늘 배운 것
+    footer: 정리
+    message: 말하기 → 확인하기 → 다시 말하기
+    bullets:
+      - 구체적으로 요청할수록 결과가 좋아져요
+      - 오류는 복사해서 AI에게 그대로 넘겨요
+      - 막히면 체크포인트 폴더로 합류해요
+    notes: |
+      오늘 가장 많이 막혔던 곳이 어디였는지 몇 명에게 물어본다.
+      나온 이야기 중 내일 다시 다룰 것을 메모해 둔다.
+
+  - layout: bullets
+    title: 내일 미리 보기
+    footer: 정리
+    message: 오늘 만든 코드를 읽고, 게임을 만들어 인터넷에 올려요
+    bullets:
+      - 로또·To-Do 코드에서 HTML·CSS·JS 찾기
+      - 두더지 잡기 게임 만들기
+      - GitHub Pages로 배포해 휴대폰으로 열기
+    notes: |
+      오늘 만든 my-lotto, my-todo 폴더를 지우지 말라고 당부한다. 내일 이 코드를 읽는다.
+      GitHub 계정이 없는 사람은 미리 만들어 오면 내일 시간이 절약된다고 알려 준다.

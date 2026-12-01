@@ -114,7 +114,8 @@ test("curriculum.md에 모든 차시가 PRD 순서·시간으로 나온다", () 
 
 test("curriculum.md에 시각 표기와 쉬는 시간이 없다", () => {
   const md = readFileSync(MD_PATH, "utf8");
-  assert.doesNotMatch(md, /\d{1,2}:\d{2}/, "09:00 같은 시각");
+  // 슬라이드 장 범위(links.slides "day1:16-20")는 시각이 아니므로 dayN: 뒤 숫자는 뺀다
+  assert.doesNotMatch(md, /(?<!day)\d{1,2}:\d{2}/, "09:00 같은 시각");
   assert.doesNotMatch(md, /\d\s*시(?!간)/, "9시 같은 시각");
   assert.doesNotMatch(md, /\d\s*분/, "30분 같은 시각");
   assert.doesNotMatch(md, /쉬는 시간|휴식|점심/, "쉬는 시간");

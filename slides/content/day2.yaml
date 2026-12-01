@@ -1,0 +1,472 @@
+# 2일차 덱: 코드 읽기, 게임 만들기, 배포. 빌드: .venv\Scripts\python.exe slides/build_slides.py day2
+# 차시 순서·시간은 curriculum/curriculum.yaml을 따른다. 장 범위를 바꾸면 curriculum.yaml links.slides도 고친다.
+# code 장의 코드는 examples/01-lotto·02-todo·03-mole final/의 실제 코드에서 발췌했다(줄 길이 때문에 일부 주석은 줄였다).
+day: 2
+footer: DAY 2
+slides:
+  - layout: title
+    day_label: DAY 2
+    title: "읽고, 만들고,\n올리기"
+    subtitle: 2일차 · 코드 읽기, 게임 만들기, 배포
+    notes: |
+      어제 만든 두 앱을 떠올리게 하고 오늘 목표를 말한다: "내가 만든 게임을 휴대폰으로 열어 본다."
+      오전에는 어제 만든 코드를 읽고, 오후에는 게임을 만들어 인터넷에 올린다고 하루 흐름을 알려 준다.
+
+  # ---------- d2-s1 HTML/CSS/JS 설명 ----------
+  - layout: section
+    session: d2-s1
+    notes: |
+      어제는 AI가 만든 코드를 열어 보지 않았다. 오늘은 그 코드를 직접 읽어 본다.
+      외우는 시간이 아니라 "어디를 고치면 되는지 찾는 눈"을 기르는 시간이라고 말한다.
+
+  - layout: bullets
+    title: 어제 만든 코드 열어 보기
+    footer: 코드 읽기
+    message: 어제 만든 로또 폴더를 VS Code로 열어요
+    bullets:
+      - "index.html: 내용(뼈대)"
+      - "style.css: 모양(색·크기·배치)"
+      - "script.js: 동작(버튼을 누르면?)"
+    notes: |
+      my-lotto 폴더를 VS Code로 열게 한다. 폴더가 없거나 꼬였으면 examples/01-lotto/final 폴더를 연다.
+      왼쪽 파일 목록에서 세 파일을 하나씩 눌러 열어 보게 한다.
+
+  - layout: code
+    title: "HTML: 화면의 뼈대"
+    footer: 코드 읽기
+    caption: 태그로 제목, 결과 칸, 버튼을 만들어요
+    code: |
+      <h1>로또 추첨기</h1>
+      <div id="numbers" class="numbers">
+        <p class="placeholder">아직 뽑은 번호가 없어요</p>
+      </div>
+      <button type="button" id="draw-button" class="btn">번호 뽑기</button>
+      <script src="script.js"></script>
+    notes: |
+      로또 final/index.html에서 가져온 부분이다. 열고 닫는 태그(<h1> … </h1>) 사이에 화면에 보이는 글자가 들어간다.
+      맨 아래 script 줄이 script.js를 불러온다. 이 줄이 없으면 버튼이 동작하지 않는다.
+
+  - layout: bullets
+    title: id와 class는 이름표
+    footer: 코드 읽기
+    message: 태그에 이름표를 붙여야 CSS와 JS가 찾을 수 있어요
+    bullets:
+      - "id: JS가 찾을 때 쓰는 이름(draw-button)"
+      - "class: CSS가 모양을 입힐 때 쓰는 이름(btn)"
+      - 화면 글자를 바꾸려면 HTML의 글자만 고쳐요
+    notes: |
+      앞 장 코드에서 id="draw-button"과 class="btn"을 손가락으로 가리킨다.
+      어제 "Cannot read properties of null" 오류가 났던 사람은 이 id 이름이 서로 달랐던 것이라고 연결해 준다.
+
+  - layout: code
+    title: "CSS: 모양 입히기"
+    footer: 코드 읽기
+    caption: "선택자 { 속성: 값; } 모양으로 써요"
+    code: |
+      .btn {
+        margin-top: 20px;
+        background: var(--yu-blue);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        padding: 12px 32px;
+        font: 700 16px var(--font);
+        cursor: pointer;
+      }
+    notes: |
+      로또 final/style.css의 버튼 부분이다. .btn은 "class가 btn인 것"을 뜻한다.
+      background는 바탕색, color는 글자색, padding은 안쪽 여백이라고 한 줄씩 짚는다.
+      var(--yu-blue)가 무엇인지는 다음 장에서 본다.
+
+  - layout: code
+    title: 색은 맨 위에 모여 있어요
+    footer: 코드 읽기
+    caption: 여기 색 하나를 바꾸면 그 색을 쓰는 곳이 모두 바뀌어요
+    code: |
+      :root {
+        --yu-blue: #153974;
+        --yu-sky: #00AACA;
+        --yu-beige: #EAE3D2;
+        --yu-gray: #9D9D9C;
+        --text: #1B2433;
+        --surface: #F7F4EC;
+      }
+    notes: |
+      style.css 맨 위의 색 목록(CSS 변수)이다. 실제 파일에는 몇 줄이 더 있다.
+      강사 화면에서 --yu-blue 값을 다른 색으로 바꾸고 새로고침해 제목과 버튼 색이 한꺼번에 바뀌는 것을 시연한다.
+
+  - layout: code
+    title: "JS: 버튼을 누르면?"
+    footer: 코드 읽기
+    caption: 찾고 → 클릭을 기다리고 → 뽑아서 화면에 그려요
+    code: |
+      // HTML에서 id가 draw-button인 버튼을 찾는다
+      const drawButton = document.getElementById('draw-button');
+
+      // 버튼을 클릭하면 아래 일을 한다
+      drawButton.addEventListener('click', () => {
+        const numbers = drawLotto();
+        numbersBox.innerHTML = ''; // 이전 결과 지우기
+        // … 공 모양으로 화면에 그리고 기록에 추가
+      });
+    notes: |
+      로또 final/script.js의 화면 연결 부분을 줄여서 보여 준다.
+      getElementById의 'draw-button'이 HTML의 id와 똑같아야 한다는 점을 다시 짚는다.
+      addEventListener는 "이 일이 생기면 이걸 해 줘"라는 약속이라고 비유한다.
+
+  - layout: code
+    title: 겹치지 않는 비밀, Set
+    footer: 코드 읽기
+    caption: Set은 같은 값을 두 번 담지 않는 상자예요
+    code: |
+      function drawLotto() {
+        const picked = new Set(); // 같은 값을 두 번 담지 않는다
+        // 6개가 모일 때까지 계속 뽑는다
+        while (picked.size < 6) {
+          picked.add(randomNumber());
+        }
+        // 숫자 크기순 정렬 (a - b가 없으면 10이 9보다 앞에 온다)
+        return [...picked].sort((a, b) => a - b);
+      }
+    notes: |
+      어제 STEP 2에서 "겹치지 않게" 요청했을 때 AI가 만든 핵심 코드다.
+      while은 "조건이 맞는 동안 반복", sort((a, b) => a - b)는 "숫자 크기순 정렬"이라고만 설명한다.
+      정렬에서 a - b를 지우면 어떻게 되는지 강사 화면에서 바꿔 보여 줘도 좋다.
+
+  - layout: code
+    title: "To-Do: 빈 칸을 막는 한 줄"
+    footer: 코드 읽기
+    caption: trim()이 앞뒤 공백을 떼어 내요
+    code: |
+      // 공백만 있는 입력은 할 일로 인정하지 않는다
+      function isValidTodo(text) {
+        return typeof text === "string" && text.trim().length > 0;
+      }
+
+      // 한글 조합 중에 누른 엔터는 건너뛴다(두 번 추가 방지)
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.isComposing) submitTodo();
+      });
+    notes: |
+      To-Do final/script.js에서 가져왔다. 어제 STEP 2에서 요청한 "빈 입력 막기"가 이 함수 하나다.
+      &&는 "그리고", !는 "아니다"라고 읽으면 된다. 한글 엔터 문제를 겪은 사람이 있으면 아래 줄과 연결해 준다.
+
+  - layout: bullets
+    title: 어디를 고치면 될까?
+    footer: 코드 읽기
+    message: 바꾸고 싶은 것에 따라 고칠 파일이 정해져요
+    bullets:
+      - 글자를 바꾸려면 → index.html
+      - 색·크기·간격을 바꾸려면 → style.css
+      - 버튼 동작을 바꾸려면 → script.js
+    notes: |
+      퀴즈처럼 진행한다: "버튼 글자를 바꾸려면?", "공 색을 바꾸려면?", "6개 대신 7개 뽑으려면?" 하고 묻는다.
+      답이 나오면 해당 파일에서 그 줄을 같이 찾아본다.
+
+  - layout: practice
+    title: 직접 해 봐요 — 코드 고치기
+    footer: 실습
+    prompt: 로또 추첨기의 "번호 뽑기" 버튼 글자를 "행운 번호 뽑기"로, 버튼 색을 하늘색(#00AACA)으로 바꿔 줘. 어느 파일의 몇 번째 줄을 고쳤는지도 알려 줘.
+    checkpoint: examples/01-lotto/final
+    guide: /day2/html-css-js
+    notes: |
+      먼저 10분 동안 AI 없이 VS Code에서 직접 찾아 고쳐 보게 한다. 그다음 프롬프트를 넣어 AI가 고친 곳과 비교한다.
+      AI가 알려 준 줄 번호를 VS Code에서 따라가 보는 연습이 핵심이다.
+
+  - layout: bullets
+    title: 개발자 도구로 들여다보기
+    footer: 코드 읽기
+    message: F12 → Elements 탭에서 화면과 코드를 짝지어 봐요
+    bullets:
+      - 왼쪽 위 화살표를 누르고 화면의 버튼을 클릭해요
+      - 오른쪽 Styles에 그 버튼의 CSS가 보여요
+      - 여기서 바꾼 값은 새로고침하면 사라져요(연습용)
+    notes: |
+      강사 화면에서 F12 → Elements를 열고 화살표로 버튼을 골라 Styles에서 background 값을 바꿔 보는 것을 시연한다.
+      마음에 드는 값을 찾으면 그 값을 AI에게 알려 주거나 style.css에 옮겨 적으면 된다.
+
+  # ---------- d2-s2 두더지 잡기 ----------
+  - layout: section
+    session: d2-s2
+    notes: |
+      오늘의 메인 실습이다. 2시간 동안 게임을 만들고 응용까지 해 본다.
+      이 게임은 3일차에 로그인과 랭킹을 붙여 다시 쓴다. 빈 폴더 my-mole을 만들고 시작한다.
+
+  - layout: bullets
+    title: 두더지 잡기, 4단계로
+    footer: 실습
+    message: 30초 동안 튀어나오는 두더지를 클릭해 점수를 얻어요
+    bullets:
+      - "STEP 1 구멍 9개와 두더지 → STEP 2 30초 타이머"
+      - STEP 3 같은 칸 금지, 맞힌 그림, 점수 애니메이션
+      - "완성: 학교 디자인, 그다음 나만의 응용"
+    notes: |
+      로또·To-Do와 같은 방식으로 조금씩 키운다고 말한다.
+      단계마다 체크포인트 폴더가 있으니 막히면 바로 합류하면 된다.
+
+  - layout: bullets
+    title: 시작 전 준비
+    footer: 실습
+    message: 체크포인트 final/의 images/ 폴더를 내 폴더에 복사해요
+    bullets:
+      - "그림 세 장: mole.png · mole-hit.png · hole.png"
+      - 그림 없이 이모지로 해도 괜찮아요
+      - 남이 만든 게임 캐릭터 그림은 쓰지 않아요(저작권)
+    notes: |
+      examples/03-mole/final/images 폴더를 my-mole 폴더 안에 복사하는 것을 시연한다.
+      이 그림들은 이 강의용으로 새로 만든 것이다. 저작권 이야기는 짧게 하되 꼭 짚는다.
+
+  - layout: practice
+    title: STEP 1 — 구멍 9개와 두더지
+    footer: 실습
+    prompt: 'index.html, style.css, script.js로 "두더지 잡기" 게임을 만들어 줘. 구멍 9개를 3x3으로 놓고(images/hole.png), 1초마다 무작위 구멍에 두더지(images/mole.png)가 나오게 해 줘. 클릭하면 점수 1점.'
+    checkpoint: examples/03-mole/step-1
+    guide: /day2/mole
+    notes: |
+      가이드의 프롬프트를 복사해 넣게 한다(가이드에는 한국어 주석 요청까지 들어 있다).
+      게임이 끝나지 않고, 가끔 같은 구멍에 연달아 나오는 것은 일부러 남겨 둔 문제다. STEP 2·3에서 고친다.
+
+  - layout: practice
+    title: STEP 2 — 30초 타이머
+    footer: 실습
+    prompt: '게임 시작 버튼을 누르면 30초 동안만 진행되고 남은 시간을 보여 줘. 0초가 되면 "게임 끝! 최종 점수: N점"을 보여 주고 끝난 뒤 클릭은 무시해 줘. 다시 시작 버튼을 누르면 처음으로 되돌려 줘.'
+    checkpoint: examples/03-mole/step-2
+    guide: /day2/mole
+    notes: |
+      끝난 뒤 구멍을 눌러도 점수가 그대로인지, 다시 시작하면 점수 0·30초로 돌아오는지 확인하게 한다.
+      다시 시작했을 때 시간이 두 배로 빨리 줄면 "막혔을 때" 장의 문장을 그대로 요청한다.
+
+  - layout: practice
+    title: STEP 3 — 같은 칸 금지
+    footer: 실습
+    prompt: 두더지가 가끔 같은 구멍에 연달아 나와. 바로 전 구멍은 빼고 고르는 nextMolePosition(prev, count) 함수를 만들어 줘. 두더지를 맞히면 그림을 images/mole-hit.png로 바꾸고, 점수가 살짝 커지는 효과도 넣어 줘.
+    checkpoint: examples/03-mole/step-3
+    guide: /day2/mole
+    notes: |
+      두더지가 매번 다른 구멍으로 옮겨 다니는지 1분 정도 지켜보게 한다.
+      같은 두더지를 여러 번 눌러도 점수가 한 번만 오르는지도 확인한다.
+
+  - layout: practice
+    title: 완성 — 학교 디자인 입히기
+    footer: 실습
+    prompt: 디자인을 정리해 줘. 제목과 버튼은 남색(#153974), 맨 위에 하늘색(#00AACA) 띠, 점수와 남은 시간은 베이지 카드 두 개로. 휴대폰 폭(390px)에서도 가로 스크롤이 없게 하고, 게임 중에는 시작 버튼을 잠가 줘.
+    checkpoint: examples/03-mole/final
+    guide: /day2/mole
+    notes: |
+      F12의 휴대폰 화면 보기로 390px 폭에서 구멍이 작아질 뿐 옆으로 밀리지 않는지 확인하게 한다.
+      게임 중에 시작 버튼이 회색으로 잠기는지도 본다.
+
+  - layout: image
+    title: 이렇게 나오면 성공
+    footer: 실습
+    image: slides/assets/mole-play-end.png
+    caption: 게임 중(왼쪽)과 끝난 뒤(오른쪽), 끝나면 클릭해도 점수 그대로
+    notes: |
+      완성본을 휴대폰 폭(390px)으로 연 실제 화면이다. 왼쪽은 게임 중이라 시작 버튼이 잠겨 있다.
+      오른쪽은 시간이 끝난 화면이다. 종료 문구와 "다시 시작" 버튼을 가리키며 설명한다.
+
+  - layout: code
+    title: 게임에는 상태가 있어요
+    footer: 코드 읽기
+    caption: "ready(시작 전) → playing(게임 중) → ended(끝)"
+    code: |
+      // 두더지를 클릭했을 때
+      function hitMole(game, position) {
+        // 끝난 뒤(ended)에는 클릭 무시
+        if (game.status !== "playing") return game;
+        if (position !== game.molePosition || game.isHit) return game;
+        return { ...game, score: game.score + 1, isHit: true };
+      }
+    notes: |
+      두더지 final/script.js의 hitMole 함수다. 첫 if 한 줄이 "끝난 뒤 클릭 무시"를 맡는다.
+      두 번째 if는 다른 칸을 눌렀거나 이미 맞힌 두더지면 점수를 주지 않는다는 뜻이다.
+      STEP 2에서 "상태 세 가지로 관리해 줘"라고 요청한 이유가 여기 있다.
+
+  - layout: bullets
+    title: 나만의 응용 하나 고르기
+    footer: 실습
+    message: 원하는 변화를 말로 요청해 보세요
+    bullets:
+      - "캐릭터 바꾸기: 좋아하는 동물 이모지나 직접 그린 그림"
+      - "속도 올리기: 10초 남으면 0.5초마다 옮겨 다니게"
+      - "함정 넣기: 폭탄을 누르면 2점 깎이게"
+    notes: |
+      하나만 골라서 Claude Code에 요청하게 한다. 효과음처럼 다른 아이디어도 좋다.
+      응용 전에 지금 상태를 폴더째 복사해 두면 망가져도 돌아올 수 있다. 다음 차시 Git이 이 일을 더 편하게 해 준다.
+
+  - layout: bullets
+    title: 막혔을 때 — 두더지
+    footer: 실습
+    message: 증상을 그대로 말하면 AI가 원인을 찾아요
+    bullets:
+      - "시간이 두 배로 빨라짐: 'clearInterval로 이전 타이머를 멈춰 줘'"
+      - "끝났는데 점수가 오름: 'ended 상태에선 클릭을 무시해 줘'"
+      - "그림이 깨짐: images/ 폴더가 index.html 옆에 있는지 확인"
+    notes: |
+      첫 번째는 다시 시작할 때 타이머가 두 개 돌아서 생긴다. 실제로 자주 나오는 문제다.
+      그래도 꼬이면 앞 단계 체크포인트 폴더의 파일과 images 폴더를 복사해 덮어쓰고 이어 한다.
+
+  # ---------- d2-s3 Git/GitHub ----------
+  - layout: section
+    session: d2-s3
+    notes: |
+      방금 만든 게임을 안전하게 저장하고 인터넷에 올릴 준비를 한다.
+      GitHub 계정이 없는 사람은 지금 github.com에서 가입하게 한다(5분).
+
+  - layout: bullets
+    title: Git은 저장 버튼 + 기록장
+    footer: Git
+    message: 커밋은 지금 상태를 사진 찍듯 저장하는 거예요
+    bullets:
+      - 언제든 예전 사진(커밋)으로 돌아갈 수 있어요
+      - GitHub는 그 기록을 인터넷에 보관하는 곳이에요
+      - 배포도 GitHub에서 바로 이어져요
+    notes: |
+      게임 세이브 포인트에 비유한다. 커밋을 자주 해 두면 응용하다 망가져도 돌아올 수 있다.
+      Git은 내 컴퓨터의 기록장, GitHub는 그 기록장을 올려 두는 인터넷 창고라고 구분해 준다.
+
+  - layout: practice
+    title: 직접 해 봐요 — 커밋하고 올리기
+    footer: 실습
+    prompt: 이 폴더를 Git 저장소로 만들고 지금 상태를 "두더지 잡기 완성"이라는 메시지로 커밋해 줘. 그다음 GitHub에 mole-game 공개 저장소를 만들어 올리는 방법을 한 단계씩 알려 줘.
+    checkpoint: 없음(내 my-mole 폴더 사용)
+    guide: /day2/git-github
+    notes: |
+      처음 커밋할 때 이름과 이메일을 설정하라는 메시지가 나오면 그 문장을 그대로 Claude Code에 넘기게 한다.
+      GitHub 저장소는 웹에서 New repository로 만들고, 이름 mole-game, Public으로 고르는 것을 강사 화면에서 시연한다.
+      처음 push할 때 브라우저로 GitHub 로그인 창이 뜨면 로그인하면 된다.
+
+  - layout: code
+    title: AI가 실행하는 Git 명령
+    footer: Git
+    caption: 외울 필요는 없어요. 무엇을 하는지만 알아 두세요
+    code: |
+      # 처음 한 번: 이 폴더를 Git 저장소로
+      git init
+      # 바뀐 파일 모두 담고 → 사진 찍기(커밋)
+      git add .
+      git commit -m "두더지 잡기 완성"
+      # GitHub 저장소와 연결하고 올리기
+      git branch -M main
+      git remote add origin https://github.com/<아이디>/mole-game.git
+      git push -u origin main
+    notes: |
+      Claude Code가 명령을 실행해도 되는지 물을 때 이 명령들이 보인다. 무엇을 하는 명령인지 알고 허용하자는 취지다.
+      <아이디> 자리에는 각자의 GitHub 아이디가 들어간다. 다음부터는 add, commit, push 세 개만 반복하면 된다.
+
+  - layout: warning
+    title: 망가졌을 때 되돌리기
+    footer: 주의
+    mark: "↩"
+    message: 커밋해 둔 시점으로는 언제든 돌아갈 수 있어요
+    bullets:
+      - "Claude Code에 '마지막 커밋 상태로 되돌려 줘'라고 말해요"
+      - git log --oneline 으로 저장 기록을 볼 수 있어요
+      - 자주 커밋할수록 돌아갈 곳이 많아져요
+    notes: |
+      강사 화면에서 게임 코드를 일부러 망가뜨리고 "마지막 커밋 상태로 되돌려 줘"로 복구하는 것을 시연한다.
+      되돌리면 커밋하지 않은 변경은 사라진다는 점을 꼭 알려 준다. 그래서 잘 될 때마다 커밋한다.
+
+  # ---------- d2-s4 배포 ----------
+  - layout: section
+    session: d2-s4
+    notes: |
+      이제 내 게임을 인터넷 주소로 연다. 이 차시가 끝나면 휴대폰으로 내 게임을 할 수 있다.
+      앞 차시에서 GitHub에 올리지 못한 사람은 먼저 올리고 시작한다.
+
+  - layout: bullets
+    title: 배포 = 인터넷에 올리기
+    footer: 배포
+    message: GitHub Pages가 내 저장소를 웹사이트로 만들어 줘요
+    bullets:
+      - 무료이고, 따로 가입할 곳이 없어요
+      - "주소: https://<아이디>.github.io/<저장소>/"
+      - 저장소가 공개(Public)여야 해요
+    notes: |
+      주소 모양을 칠판에 적어 둔다. 예를 들어 아이디가 hong이면 https://hong.github.io/mole-game/ 이다.
+      주소 끝에 저장소 이름이 붙는다는 점은 3일차 로그인 설정 때 다시 중요해진다.
+
+  - layout: bullets
+    title: Pages 켜기 3단계
+    footer: 배포
+    message: GitHub 저장소 화면에서 설정만 바꾸면 돼요
+    bullets:
+      - "저장소 위쪽 Settings → 왼쪽 메뉴 Pages"
+      - Branch를 main, 폴더를 / (root)로 고르고 Save
+      - 1~2분 뒤 위쪽에 나오는 주소를 눌러요
+    notes: |
+      강사 화면에서 mole-game 저장소의 Settings → Pages를 열어 그대로 시연한다.
+      Source가 "Deploy from a branch"인지 확인한다. 주소가 바로 안 나오면 잠시 기다렸다가 새로고침한다.
+
+  - layout: practice
+    title: 직접 해 봐요 — 배포 점검
+    footer: 실습
+    prompt: GitHub Pages로 mole-game 저장소를 배포하려고 해. index.html이 저장소 맨 위에 있는지 확인하고, 배포 주소에서 그림이 깨지지 않도록 파일 경로를 점검해 줘.
+    checkpoint: 없음(내 mole-game 저장소 사용)
+    guide: /day2/deploy
+    notes: |
+      Pages를 켜기 전에 이 요청으로 점검을 받으면 실수가 줄어든다.
+      AI가 파일을 고쳤다면 다시 커밋하고 push해야 배포 주소에 반영된다는 점을 알려 준다.
+
+  - layout: bullets
+    title: 휴대폰으로 열어 보기
+    footer: 배포
+    message: 배포 주소를 휴대폰 브라우저에서 열어요
+    bullets:
+      - 메신저로 나에게 주소를 보내 휴대폰에서 눌러요
+      - 옆으로 밀리지 않고 두더지를 누를 수 있으면 성공
+      - 옆 사람 주소로 서로의 게임을 해 봐요
+    notes: |
+      모두 휴대폰을 꺼내 자기 게임을 열게 한다. 열리면 손을 들어 확인한다.
+      옆 사람과 주소를 바꿔 점수 겨루기를 하면 분위기가 좋아진다.
+
+  - layout: image
+    title: 휴대폰 폭에서도 깔끔하게
+    footer: 배포
+    image: slides/assets/mole-final-390-playing.png
+    caption: 390px 폭에서 가로 스크롤 없이 보이면 성공
+    notes: |
+      완성본을 휴대폰 폭(390px)으로 연 실제 화면이다. 각자 휴대폰 화면과 비교해 보게 한다.
+      글자가 너무 작거나 옆으로 밀리면 그 화면을 캡처해 AI에게 넘기고 고쳐 달라고 하면 된다.
+
+  - layout: bullets
+    title: 막혔을 때 — 배포
+    footer: 배포
+    message: 404가 나오면 1~2분 기다린 뒤 주소부터 확인해요
+    bullets:
+      - index.html이 저장소 맨 위(root)에 있어야 해요
+      - 고친 내용이 안 보이면 커밋하고 push했는지 확인
+      - 그림이 깨지면 파일 이름의 대소문자를 확인해요
+    notes: |
+      배포 주소는 파일 이름의 대소문자를 구분한다. 내 컴퓨터에서는 되는데 배포 주소에서만 그림이 깨지면 이것부터 본다.
+      강사 계정 배포 주소를 띄워 두고, 막힌 사람은 저장소 화면을 보여 달라고 해서 같이 확인한다.
+
+  # ---------- d2-s5 정리 ----------
+  - layout: section
+    session: d2-s5
+    notes: |
+      15분 동안 오늘을 정리한다. 배포 주소를 아직 못 연 사람이 있는지 먼저 확인한다.
+
+  - layout: bullets
+    title: 오늘 만든 것
+    footer: 정리
+    message: 게임을 만들고, 기록하고, 인터넷에 올렸어요
+    bullets:
+      - 코드에서 HTML·CSS·JS를 찾아 고쳐 봤어요
+      - 두더지 잡기를 만들고 나만의 응용을 넣었어요
+      - 배포 주소를 휴대폰으로 열어 봤어요
+    notes: |
+      오늘 가장 어려웠던 것을 두세 명에게 물어본다.
+      배포 주소를 메모장이나 메신저에 꼭 남겨 두라고 한다. 내일 쓴다.
+
+  - layout: bullets
+    title: 내일 미리 보기
+    footer: 정리
+    message: 로그인과 데이터베이스로 게임 랭킹을 만들어요
+    bullets:
+      - Supabase로 데이터 저장하기
+      - Google 계정으로 로그인하기
+      - 오늘 만든 두더지 잡기에 랭킹 붙이기
+    notes: |
+      내일은 오늘 만든 게임에 로그인과 점수 저장을 붙인다. my-mole 폴더와 mole-game 저장소를 그대로 두라고 당부한다.
+      데이터베이스를 다룰 때는 보안(자물쇠)이 가장 중요하다고 예고한다.

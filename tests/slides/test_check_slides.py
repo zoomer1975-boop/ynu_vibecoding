@@ -2,6 +2,7 @@
 
 실행: .venv\\Scripts\\python.exe -m unittest discover -s tests/slides -v
 """
+import copy
 import pathlib
 import sys
 import tempfile
@@ -85,6 +86,32 @@ class CheckSlidesTest(unittest.TestCase):
             L.section_slide(prs, sid, s["title"], s["hours"], s["goals"], "노트", "DAY 1")
         problems = check_slides.check_deck(self.save(prs, "day1.pptx"), SESSIONS)
         self.assertTrue(any("차시 순서가 curriculum과 다릅니다" in p for p in problems), problems)
+
+    def day1_sections_deck(self):
+        """표지 1장 + 1일차 차시마다 section 1장(차시 k의 범위는 k+1장 하나)."""
+        prs = L.new_presentation()
+        L.title_slide(prs, "제목", "부제", "노트")
+        for sid in [k for k, s in SESSIONS.items() if s["day"] == 1]:
+            s = SESSIONS[sid]
+            L.section_slide(prs, sid, s["title"], s["hours"], s["goals"], "노트", "DAY 1")
+        return prs
+
+    def test_day_deck_links_match_passes(self):
+        sessions = copy.deepcopy(SESSIONS)
+        for k, sid in enumerate([k for k, s in sessions.items() if s["day"] == 1], 2):
+            sessions[sid]["links"]["slides"] = f"day1:{k}-{k}"
+        self.assertEqual(check_slides.check_deck(self.save(self.day1_sections_deck(), "day1.pptx"), sessions), [])
+
+    def test_day_deck_links_mismatch_fails(self):
+        sessions = copy.deepcopy(SESSIONS)
+        for k, sid in enumerate([k for k, s in sessions.items() if s["day"] == 1], 2):
+            sessions[sid]["links"]["slides"] = f"day1:{k}-{k}"
+        sessions["d1-s7"]["links"]["slides"] = "day1"  # 장 범위 없음
+        sessions["d1-s3"]["links"]["slides"] = "day1:4-5"  # 실제는 4-4
+        problems = check_slides.check_deck(self.save(self.day1_sections_deck(), "day1.pptx"), sessions)
+        self.assertTrue(any("d1-s7 links.slides 'day1' ≠ 실제 장 범위 'day1:8-8'" in p for p in problems), problems)
+        self.assertTrue(any("d1-s3 links.slides 'day1:4-5' ≠ 실제 장 범위 'day1:4-4'" in p for p in problems), problems)
+        self.assertEqual(len([p for p in problems if "links.slides" in p]), 2, problems)
 
 
 class BuildSlidesTest(unittest.TestCase):

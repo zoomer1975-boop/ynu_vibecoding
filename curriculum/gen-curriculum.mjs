@@ -13,7 +13,11 @@ const sum = (sessions) => Math.round(sessions.reduce((a, s) => a + s.hours, 0) *
 
 function linkCell({ slides, guide, examples }) {
   const parts = [];
-  if (slides) parts.push(`슬라이드 \`${slides}.pptx\``);
+  if (slides) {
+    // "day1:2-6" → 슬라이드 `day1.pptx` 2-6장 (덱 이름만 있으면 덱만 표시)
+    const [deck, range] = String(slides).split(":");
+    parts.push(range ? `슬라이드 \`${deck}.pptx\` ${range}장` : `슬라이드 \`${deck}.pptx\``);
+  }
   if (guide) parts.push(`가이드 \`${guide}\``);
   for (const e of examples ?? []) parts.push(`예제 \`${e}\``);
   return parts.length ? parts.join("<br>") : "-";

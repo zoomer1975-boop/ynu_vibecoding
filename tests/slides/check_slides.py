@@ -3,6 +3,8 @@
 사용: python tests/slides/check_slides.py                → slides/out/day*.pptx
       python tests/slides/check_slides.py --deck sample  → slides/out/sample.pptx (여러 번 줄 수 있음, 경로도 됨)
 검사: 장 수 1 이상 · 발표자 노트 빈 장 0 · 글자 크기(본문 24pt, 코드 18pt 이상) · section 장 차시 순서·시간이 curriculum.yaml과 일치
+      · dayN 덱: curriculum.yaml links.slides("dayN:<시작>-<끝>")가 실제 장 범위와 일치
+        (시작 = 그 차시 section 장, 끝 = 다음 section 장 바로 앞, 마지막 차시는 덱 끝)
 글자 크기 역할은 도형 이름 접두어로 정한다(slides/layouts.py): code-* 18pt · meta-*/logo-* 제외 · 그 밖 24pt.
 종료 코드: 0 통과 · 1 문제 · 3 검사 대상 없음(통과 아님)
 """
@@ -78,6 +80,7 @@ def check_deck(path, sessions):
         if sec:
             sections.append((i, sec))
     problems += check_sections(path, sections, sessions)
+    problems += check_links(path, sections, len(prs.slides), sessions)
     return problems
 
 
@@ -105,6 +108,21 @@ def check_sections(path, sections, sessions):
         keys = [(sessions[s]["day"], sessions[s]["order"]) for s in ids]
         if keys != sorted(keys) or len(set(ids)) != len(ids):
             problems.append(f"{path.name}: section 장 차시 순서가 curriculum 순서가 아닙니다: {ids}")
+    return problems
+
+
+def check_links(path, sections, n_slides, sessions):
+    """dayN 덱의 차시별 장 범위를 curriculum.yaml links.slides(정본)와 맞춘다."""
+    if not re.fullmatch(r"day\d+", path.stem):
+        return []
+    problems = []
+    starts = [(i, sec["id"]) for i, sec in sections if sec.get("id") in sessions]
+    for k, (i, sid) in enumerate(starts):
+        end = starts[k + 1][0] - 1 if k + 1 < len(starts) else n_slides
+        want = f"{path.stem}:{i}-{end}"
+        got = (sessions[sid].get("links") or {}).get("slides")
+        if got != want:
+            problems.append(f"{path.name} {i}장: {sid} links.slides '{got}' ≠ 실제 장 범위 '{want}' — curriculum.yaml을 고치세요")
     return problems
 
 
