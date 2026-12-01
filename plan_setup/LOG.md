@@ -32,3 +32,11 @@
 - 사용자 결정(전부 추천안): 실행 환경 Paseo 탭, 코드 작업 워커 3개·무거운 작업 1개, 검증 모델 Sonnet 5.5, 세션이 끊겨도 자동 재시작 없음. PRD §6에 기록했다.
 - 워커 경로 시험: Paseo Claude 탭(Sonnet 5.5, auto)이 권한 요청 없이 unit 7/0, ego e2e 5/0을 실행했다. 시험 탭은 보관 처리했다.
 - 워커가 `git status`에서 docs/PRD.md 변경을 보고했다. 원인은 조정자의 파이썬 편집이 줄 끝을 CRLF로 바꾼 것이었다. 저장소 전체를 LF로 통일하고 `.gitattributes`를 추가했다.
+
+## 2026-12-01 Loop 시작
+- 사용자가 "루프 시작"과 함께 GitHub 주소를 줬다. 원격 저장소는 비어 있었다(ls-remote 결과 없음). 이것을 push 승인으로 보고 origin을 등록한 뒤 main을 push했다.
+  - GitHub Pages 설정(Settings > Pages)은 이 PC에 gh CLI가 없어 직접 바꿀 수 없다. 강사 작업으로 남긴다.
+- phase-01-task-01은 남은 범위가 공유 파일뿐이라 조정자가 직접 구현했다. `examples/_tokens.css`를 만들었다.
+  - lint 결과: ESLint 도구 코드 11개, 오류 0건. 제품 파일이 아직 없어 종료 코드 3(NO_PRODUCT_TARGETS)이 나왔고, 이 태스크에서는 해당 없음으로 본다.
+  - 독립 검증 탭을 띄웠다.
+- phase-01-task-03 워커를 배정했다.
