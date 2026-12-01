@@ -49,3 +49,5 @@
 - phase-02-task-03 워커와 두더지 이미지 탭(Codex)을 배정했다.
 - phase-02-task-01 구현 결과: 조정자가 다시 돌린 게이트 lint PASS, unit 3/3, e2e 5/5(증거 evidence/phase-02-task-01). 390px 캡처가 시안 A와 맞는 것을 눈으로 확인했다. 독립 검증을 배정했다.
 - phase-03-task-01 워커를 배정했다.
+- phase-01-task-02 **completed**: 독립 검증 PASS(4/4). 검증자 지적 반영: FR-001의 슬라이드 장 범위는 아직 미충족이라 06-01 수용 기준에 추가했고, 정본 위치는 curriculum.yaml links.slides로 정했다.
+- **phase-01 완료**: 태스크 3/3 completed.

@@ -7,6 +7,7 @@ acceptance_criteria:
   - "샘플 content로 7개 레이아웃이 모두 생성되고 PowerPoint PNG 렌더링에서 글자 넘침이 없다(캡처 확인)"
   - "notes가 빈 장이 있으면 빌드가 실패한다 (unit)"
   - "본문 24pt·코드 18pt 미만이면 검사가 실패한다 (unit)"
+  - "curriculum/curriculum.yaml의 모든 차시 links.slides에 덱 이름과 장 범위가 채워지고(정본 위치는 curriculum.yaml, 상단 주석도 맞춤) 실제 pptx 장 번호와 일치한다 (unit) — FR-001 잔여"
 verification: [lint, unit, e2e, task_validation]
 ---
 
