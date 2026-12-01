@@ -12,7 +12,7 @@
   - phase-03-task-02: 워커 7dcd31d7 재개. e2e는 조정자 허가 후("e2e 준비됨" 보고)
   - phase-03-task-05: 구현 끝(4dc88b3). 검증 탭 f24d1351 판정 중
   - phase-06-task-02: 워커 f6232745. 범위는 slides/content/day1·2, slides/assets, curriculum.yaml 1~2일차 links.slides(이 태스크에 한해), tests/slides
-  - phase-05-task-01: 게이트 lint PASS, unit 6/6, e2e 8/8. 그러나 1366px 캡처에서 검색 버튼이 사이트 이름과 겹침 → 워커 70ca7081에게 수정과 겹침 검사 추가를 돌려보냄(e2e 직접 실행 허용)
+  - phase-05-task-01: 겹침 수정 후 e2e 13/13(0c1353f). 검증 탭이 ego로 판정 중. 이 동안 03-02 워커는 e2e를 돌리지 않음
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-04-task-02, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)

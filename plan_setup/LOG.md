@@ -79,3 +79,4 @@
 - phase-06-task-01 **completed**: 독립 검증 PASS(3/3). 메타 표시의 글자 크기 예외를 DESIGN에 명시했다. slides/out/sample.pptx는 다시 빌드할 때마다 바뀌어 추적을 해제했다(일차별 덱만 추적).
 - phase-03-task-05 구현 결과: lint PASS, unit 66/66(대상 파일 25/25), rls-check 종료 코드 3. 독립 검증을 배정했다.
 - phase-06-task-02 워커를 배정했다. curriculum.yaml 수정은 1~2일차 links.slides만 허용했다.
+- phase-05-task-01: 워커가 상단 바 겹침을 고치고(960px 이상 제목 폭 자동, 959px 이하 이름 숨김) 5개 폭의 겹침 e2e를 추가했다. e2e 13/13. 조정자가 1366 캡처로 겹침 해소를 눈으로 확인했다. 검색 버튼의 "Ctrl" 글자가 흐린 것은 경미한 사항으로 남긴다. 독립 검증을 배정했다.

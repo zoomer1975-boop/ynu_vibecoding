@@ -1,0 +1,90 @@
+{
+  "project": "local",
+  "base": "http://127.0.0.1:4173",
+  "specs": [
+    "docs-site.ego.mjs"
+  ],
+  "pass": 13,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "suite": "docs-site",
+      "title": "빌드 결과가 있다(DOCS_BASE 로컬 빌드)",
+      "status": "pass",
+      "ms": 1839
+    },
+    {
+      "suite": "docs-site",
+      "title": "홈 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1476
+    },
+    {
+      "suite": "docs-site",
+      "title": "홈 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1588
+    },
+    {
+      "suite": "docs-site",
+      "title": "1일차 로또 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1868
+    },
+    {
+      "suite": "docs-site",
+      "title": "1일차 로또 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1473
+    },
+    {
+      "suite": "docs-site",
+      "title": "3일차 보안(자물쇠 점검 블록) 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1779
+    },
+    {
+      "suite": "docs-site",
+      "title": "3일차 보안(자물쇠 점검 블록) 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1395
+    },
+    {
+      "suite": "docs-site",
+      "title": "1366px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1496
+    },
+    {
+      "suite": "docs-site",
+      "title": "1280px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1400
+    },
+    {
+      "suite": "docs-site",
+      "title": "1024px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1293
+    },
+    {
+      "suite": "docs-site",
+      "title": "768px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1347
+    },
+    {
+      "suite": "docs-site",
+      "title": "390px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1397
+    },
+    {
+      "suite": "docs-site",
+      "title": "사이드바 일차·차시 순서가 curriculum.yaml과 같다",
+      "status": "pass",
+      "ms": 1531
+    }
+  ]
+}
