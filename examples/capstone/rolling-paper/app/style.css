@@ -1,0 +1,313 @@
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 디자인 시안 A: 흰 바탕, YU Blue 제목·버튼, 위쪽 Sky Blue 띠 + 쪽지 4색(글자는 모두 --text라 대비 충분) */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  border-top: 6px solid var(--yu-sky);
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+/* config.js가 자리표시 값일 때 맨 위에 뜨는 안내 띠 */
+.config-banner {
+  margin: 0;
+  padding: 12px 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--yu-beige);
+  border-bottom: 2px solid var(--yu-blue);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 700;
+  color: var(--yu-blue);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--yu-blue);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: var(--yu-blue);
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  padding: 12px 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+
+.primary:disabled {
+  background: var(--yu-gray);
+  cursor: not-allowed;
+}
+
+.secondary {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  color: var(--yu-blue);
+  background: var(--bg);
+  border: 1px solid var(--yu-blue);
+  border-radius: var(--radius);
+}
+
+.secondary:hover {
+  color: #FFFFFF;
+  background: var(--yu-blue);
+}
+
+.login-card,
+.write-card {
+  padding: 24px 16px;
+  background: var(--surface);
+  border: 1px solid var(--yu-beige);
+  border-radius: var(--radius);
+}
+
+.login-card {
+  text-align: center;
+}
+
+.login-card p {
+  margin: 0 0 16px;
+}
+
+/* 쪽지 쓰기 */
+.write-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.write-card > label {
+  font-weight: 700;
+}
+
+.count {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.write-card input[type="text"],
+.write-card textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--yu-gray);
+  border-radius: var(--radius);
+  resize: vertical;
+}
+
+.write-card input:focus-visible,
+.write-card textarea:focus-visible {
+  outline: 2px solid var(--yu-sky);
+  border-color: var(--yu-sky);
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.colors legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+}
+
+/* 색 견본: 라디오를 고르면 테두리가 YU Blue로 */
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.swatch:has(input:checked) {
+  border-color: var(--yu-blue);
+  font-weight: 700;
+}
+
+.swatch input {
+  margin: 0;
+  accent-color: var(--yu-blue);
+}
+
+/* 쪽지 벽 */
+.wall-title {
+  margin-top: 32px;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  font-size: 14px;
+  text-align: center;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border-radius: 999px;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(21, 57, 116, 0.15);
+}
+
+/* 쪽지 4색: 연한 바탕 + 진한 글자(--text) */
+.note-yellow { background: #FFF3B0; }
+.note-pink { background: #FFDCE3; }
+.note-sky { background: #D2F1F7; }
+.note-mint { background: #D5F2E1; }
+
+.note:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.note:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+/* 띄어쓰기 없는 긴 글자도 줄바꿈해서 가로로 넘치지 않게 한다 */
+.note-text {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note-author {
+  font-weight: 700;
+  color: var(--yu-blue);
+  overflow-wrap: anywhere;
+}
+
+.note-delete {
+  padding: 4px 10px;
+  font-size: 14px;
+  color: var(--danger);
+  background: var(--bg);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}
+
+.note-delete:hover {
+  color: #FFFFFF;
+  background: var(--danger);
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.error {
+  margin: 16px 0 0;
+  padding: 12px;
+  color: var(--danger);
+  background: #FDF2F1;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}

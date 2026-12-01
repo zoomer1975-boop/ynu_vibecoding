@@ -21,6 +21,15 @@
 //     GET  → 행 전체          POST → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
 //     POST를 공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
 //   GET  /rest/v1/leaderboard             scores에서 사용자별 최고 점수 상위 10개 [{ player_name, best_score }], best_score 내림차순
+// 가짜 Supabase 확장(phase-04-task-03, 종합 제작 롤링페이퍼):
+//   /rest/v1/messages                     메모리 저장소(/__reset 때 비움)
+//     GET    → 행 전체, created_at 내림차순(같으면 id 내림차순)
+//     POST   → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
+//              공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
+//     DELETE → ?id=eq.N 행 중 user_id가 MOCK_USER.id인 것만 지우고 지운 행 배열(남의 행은 그대로, 200 [] = RLS "본인 삭제" 흉내)
+//   GET /__seed?table=messages&user_id=…&author_name=…&content=…&color=…
+//                                         테스트 전용: 다른 사람 쪽지를 미리 심는다(요청 기록에는 남기지 않음). 심은 행을 돌려준다
+//                                         user_id 기본값은 다른 사용자(OTHER_USER_ID), color 기본값 yellow
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
@@ -36,6 +45,9 @@ let todos = []; // 가짜 Supabase의 todos 테이블(메모리)
 let nextTodoId = 1;
 let scores = []; // 가짜 Supabase의 scores 테이블(메모리)
 let nextScoreId = 1;
+let messages = []; // 가짜 Supabase의 messages 테이블(메모리)
+let nextMessageId = 1;
+const OTHER_USER_ID = "00000000-0000-4000-8000-000000000002";
 const MOCK_USER = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", email: "student@example.com", user_metadata: { full_name: "김영남" } };
 
 function json(res, status, body) {
@@ -63,6 +75,7 @@ function mockSupabase(req, res, sub, params, body) {
   if (sub.startsWith("/auth/v1/logout")) { res.statusCode = 204; return res.end(); }
   if (mode.supabase === "fail") return json(res, 500, { message: "mock failure" });
   if (sub === "/rest/v1/scores") return mockScores(req, res, body);
+  if (sub === "/rest/v1/messages") return mockMessages(req, res, params, body);
   if (sub === "/rest/v1/leaderboard") return req.method === "GET" ? json(res, 200, leaderboard()) : json(res, 405, { message: "view is read-only" });
   if (sub !== "/rest/v1/todos") return json(res, 200, []);
   const idMatch = /^eq\.(\d+)$/.exec(params.get("id") || "");
@@ -98,6 +111,29 @@ function mockScores(req, res, body) {
   return json(res, 201, added);
 }
 
+// messages: 로그인한 사람 조회, 본인으로만 추가, 본인 것만 삭제(수정 경로 없음 = capstone.sql의 정책과 같음)
+function addMessage(row, userId) {
+  const added = { id: nextMessageId++, user_id: userId, author_name: row.author_name, content: row.content, color: row.color ?? "yellow", created_at: new Date().toISOString() };
+  messages.push(added);
+  return added;
+}
+
+function mockMessages(req, res, params, body) {
+  if (req.method === "GET") return json(res, 200, [...messages].sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id));
+  if (req.method === "POST") {
+    if ((req.headers.authorization || "") === "Bearer mock-anon-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "messages"' });
+    const parsed = body ? JSON.parse(body) : null;
+    return json(res, 201, (Array.isArray(parsed) ? parsed : [parsed]).map((row) => addMessage(row, MOCK_USER.id)));
+  }
+  if (req.method === "DELETE") {
+    const idMatch = /^eq\.(\d+)$/.exec(params.get("id") || "");
+    const removed = messages.filter((m) => idMatch && m.id === Number(idMatch[1]) && m.user_id === MOCK_USER.id);
+    messages = messages.filter((m) => !removed.includes(m));
+    return json(res, 200, removed);
+  }
+  return json(res, 405, { message: "not allowed" });
+}
+
 // leaderboard 뷰 흉내: (user_id, player_name)별 최고 점수, 내림차순 상위 10
 function leaderboard() {
   const best = new Map();
@@ -112,7 +148,12 @@ createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   const path = url.pathname;
   if (path === "/__health") return res.end(`ok ${ROOT}`);
-  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; scores = []; nextScoreId = 1; return json(res, 200, mode); }
+  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; scores = []; nextScoreId = 1; messages = []; nextMessageId = 1; return json(res, 200, mode); }
+  if (path === "/__seed") {
+    if (url.searchParams.get("table") !== "messages") return json(res, 400, { message: "table=messages만 지원" });
+    const q = Object.fromEntries(url.searchParams);
+    return json(res, 200, addMessage(q, q.user_id || OTHER_USER_ID));
+  }
   if (path === "/__mode") {
     for (const k of ["config", "supabase"]) if (url.searchParams.has(k)) mode[k] = url.searchParams.get(k);
     return json(res, 200, mode);
