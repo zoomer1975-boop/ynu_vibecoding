@@ -1,0 +1,218 @@
+{
+  "project": "local",
+  "base": "http://127.0.0.1:4173",
+  "specs": [
+    "docs-site.ego.mjs",
+    "harness-smoke.ego.mjs",
+    "todo-db.ego.mjs"
+  ],
+  "pass": 34,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "suite": "docs-site",
+      "title": "빌드 결과가 있다(DOCS_BASE 로컬 빌드)",
+      "status": "pass",
+      "ms": 1728
+    },
+    {
+      "suite": "docs-site",
+      "title": "홈 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1226
+    },
+    {
+      "suite": "docs-site",
+      "title": "홈 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1322
+    },
+    {
+      "suite": "docs-site",
+      "title": "1일차 로또 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1351
+    },
+    {
+      "suite": "docs-site",
+      "title": "1일차 로또 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1252
+    },
+    {
+      "suite": "docs-site",
+      "title": "3일차 보안(자물쇠 점검 블록) 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1464
+    },
+    {
+      "suite": "docs-site",
+      "title": "3일차 보안(자물쇠 점검 블록) 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼",
+      "status": "pass",
+      "ms": 1272
+    },
+    {
+      "suite": "docs-site",
+      "title": "1366px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1349
+    },
+    {
+      "suite": "docs-site",
+      "title": "1280px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1315
+    },
+    {
+      "suite": "docs-site",
+      "title": "1024px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1262
+    },
+    {
+      "suite": "docs-site",
+      "title": "768px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1420
+    },
+    {
+      "suite": "docs-site",
+      "title": "390px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다",
+      "status": "pass",
+      "ms": 1311
+    },
+    {
+      "suite": "docs-site",
+      "title": "사이드바 일차·차시 순서가 curriculum.yaml과 같다",
+      "status": "pass",
+      "ms": 1345
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "정적 서버가 저장소 파일을 http로 서비스하고 ego lite가 화면을 그린다",
+      "status": "pass",
+      "ms": 1609
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "오류 수집기가 스크립트 오류와 없는 파일을 잡는다",
+      "status": "pass",
+      "ms": 1162
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "브라우저 로그 오류(네트워크 404 등)도 잡는다",
+      "status": "pass",
+      "ms": 1470
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "390px 폭에서 가로 넘침을 감지한다",
+      "status": "pass",
+      "ms": 1979
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "가짜 Supabase 모드: config.js 교체와 요청 기록·실패 응답",
+      "status": "pass",
+      "ms": 1223
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "정적 서버는 .env.local을 내주지 않는다",
+      "status": "pass",
+      "ms": 448
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-1: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다",
+      "status": "pass",
+      "ms": 2166
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-2: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다",
+      "status": "pass",
+      "ms": 1679
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-3: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다",
+      "status": "pass",
+      "ms": 1731
+    },
+    {
+      "suite": "todo-db",
+      "title": "final: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다",
+      "status": "pass",
+      "ms": 1699
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-1: 접속 정보가 있으면 안내 띠 없이 연결 준비 완료를 보인다",
+      "status": "pass",
+      "ms": 1332
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-2: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보인다",
+      "status": "pass",
+      "ms": 1148
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-3: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보인다",
+      "status": "pass",
+      "ms": 1199
+    },
+    {
+      "suite": "todo-db",
+      "title": "final: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보인다",
+      "status": "pass",
+      "ms": 1177
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-2: 로그인 버튼은 provider=google, redirect_to=현재 주소로 이동한다",
+      "status": "pass",
+      "ms": 1534
+    },
+    {
+      "suite": "todo-db",
+      "title": "final: 로그인 버튼은 provider=google, redirect_to=현재 주소로 이동한다",
+      "status": "pass",
+      "ms": 1530
+    },
+    {
+      "suite": "todo-db",
+      "title": "step-3: 로그인하면 이름이 보이고, 추가한 할 일이 DB에 저장돼 새로고침 뒤에도 남는다",
+      "status": "pass",
+      "ms": 1958
+    },
+    {
+      "suite": "todo-db",
+      "title": "final: 로그인 상태에서 불러오기·추가·완료·삭제가 기대한 DB 요청을 보내고, 로그아웃하면 로그인 화면으로",
+      "status": "pass",
+      "ms": 1967
+    },
+    {
+      "suite": "todo-db",
+      "title": "final: Supabase 요청이 실패하면 불러오기·저장 오류 문구가 보인다",
+      "status": "pass",
+      "ms": 1629
+    },
+    {
+      "suite": "todo-db",
+      "title": "final: 390px 폭에서 로그아웃·로그인 화면 모두 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 2007
+    },
+    {
+      "suite": "todo-db",
+      "title": "자리표시 화면 390px도 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 1201
+    }
+  ]
+}

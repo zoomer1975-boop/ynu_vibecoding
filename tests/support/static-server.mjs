@@ -6,7 +6,16 @@
 //   GET /__mode?supabase=ok|fail          가짜 Supabase 응답을 정상 / 500 오류로
 //   GET /__requests                       가짜 Supabase가 받은 요청 목록(JSON)
 //   GET /__reset                          모드와 요청 기록 초기화
-//   /__mock-supabase/*                    가짜 Supabase(기본 응답: 200 []). 상세 응답은 예제 태스크에서 확장
+//   /__mock-supabase/*                    가짜 Supabase(아래 경로 외 기본 응답: 200 []). 모든 요청을 /__requests에 기록한다.
+// 가짜 Supabase 확장(phase-03-task-02, supabase-js v2가 실제로 부르는 경로만 흉내):
+//   GET  /auth/v1/authorize?provider=…    로그인 이동 대상. 실제 Google로 나가지 않고 "가짜 로그인 화면" HTML(200)을 돌려준다
+//   GET  /auth/v1/user                    Authorization: Bearer가 있으면 가짜 사용자(MOCK_USER), 없으면 401
+//   POST /auth/v1/logout                  204(세션 정리는 브라우저 쪽 supabase-js가 한다)
+//   /rest/v1/todos                        메모리 저장소(/__reset 때 비움). user_id는 MOCK_USER.id로 채운다
+//     GET     → 행 전체(created_at·id 순)        POST   → 본문(객체 또는 배열)을 추가하고 추가된 행 배열
+//     PATCH   → ?id=eq.N 행의 값을 바꾸고 바뀐 행 배열     DELETE → ?id=eq.N 행을 지우고 지운 행 배열
+//   supabase=fail 모드는 /auth/v1/* 를 뺀 모든 가짜 Supabase 요청에 500을 준다(DB 저장 실패 흉내. 로그인 상태는 유지)
+//   로그인 상태 흉내: 테스트가 localStorage["sb-127-auth-token"]에 세션 JSON을 심는다(tests/e2e/todo-db.ego.mjs 참고)
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
@@ -18,6 +27,9 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 
 let mode = { config: "original", supabase: "ok" };
 let requests = [];
+let todos = []; // 가짜 Supabase의 todos 테이블(메모리)
+let nextTodoId = 1;
+const MOCK_USER = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", email: "student@example.com", user_metadata: { full_name: "김영남" } };
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -32,11 +44,45 @@ async function readBody(req) {
   return Buffer.concat(chunks).toString("utf8");
 }
 
+// 가짜 Supabase 응답(경로 목록은 파일 상단 주석)
+function mockSupabase(req, res, sub, params, body) {
+  if (sub === "/auth/v1/authorize") {
+    res.setHeader("content-type", TYPES[".html"]);
+    return res.end(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>가짜 로그인</title></head><body><p id="mock-authorize">가짜 로그인 화면(provider=${params.get("provider") === "google" ? "google" : "기타"})</p></body></html>`);
+  }
+  if (sub === "/auth/v1/user") {
+    return /^Bearer .+/.test(req.headers.authorization || "") ? json(res, 200, MOCK_USER) : json(res, 401, { message: "no session" });
+  }
+  if (sub.startsWith("/auth/v1/logout")) { res.statusCode = 204; return res.end(); }
+  if (mode.supabase === "fail") return json(res, 500, { message: "mock failure" });
+  if (sub !== "/rest/v1/todos") return json(res, 200, []);
+  const idMatch = /^eq\.(\d+)$/.exec(params.get("id") || "");
+  const targetId = idMatch ? Number(idMatch[1]) : null;
+  const parsed = body ? JSON.parse(body) : null;
+  if (req.method === "GET") return json(res, 200, todos);
+  if (req.method === "POST") {
+    const added = (Array.isArray(parsed) ? parsed : [parsed]).map((row) => ({ id: nextTodoId++, user_id: MOCK_USER.id, content: row.content, done: row.done ?? false, created_at: new Date().toISOString() }));
+    todos.push(...added);
+    return json(res, 201, added);
+  }
+  if (req.method === "PATCH") {
+    const changed = todos.filter((t) => t.id === targetId);
+    for (const t of changed) Object.assign(t, parsed);
+    return json(res, 200, changed);
+  }
+  if (req.method === "DELETE") {
+    const removed = todos.filter((t) => t.id === targetId);
+    todos = todos.filter((t) => t.id !== targetId);
+    return json(res, 200, removed);
+  }
+  return json(res, 200, []);
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   const path = url.pathname;
   if (path === "/__health") return res.end(`ok ${ROOT}`);
-  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; return json(res, 200, mode); }
+  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; return json(res, 200, mode); }
   if (path === "/__mode") {
     for (const k of ["config", "supabase"]) if (url.searchParams.has(k)) mode[k] = url.searchParams.get(k);
     return json(res, 200, mode);
@@ -47,8 +93,10 @@ createServer(async (req, res) => {
       res.writeHead(204, { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" });
       return res.end();
     }
-    requests.push({ method: req.method, path: path.slice("/__mock-supabase".length), query: url.search, body: await readBody(req) });
-    return mode.supabase === "fail" ? json(res, 500, { message: "mock failure" }) : json(res, 200, []);
+    const sub = path.slice("/__mock-supabase".length);
+    const body = await readBody(req);
+    requests.push({ method: req.method, path: sub, query: url.search, body });
+    return mockSupabase(req, res, sub, url.searchParams, body);
   }
   if (mode.config === "mock" && path.endsWith("/config.js")) {
     res.setHeader("content-type", TYPES[".js"]);

@@ -96,7 +96,8 @@
   margin: 0 4px;
   border-radius: 14px;
   line-height: 28px;
-  background-color: var(--yu-sky);
+  /* 흰 글자와 대비 4.5:1 이상이 되도록 Sky Blue를 짙게 한 색(#007A92, 대비 약 5.1:1). #00AACA는 2.76:1이라 기준 미달(05-01 검증 참고) */
+  background-color: #007A92;
   color: #fff !important;
   font-weight: 700;
 }
