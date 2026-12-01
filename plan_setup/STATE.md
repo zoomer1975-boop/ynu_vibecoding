@@ -11,7 +11,7 @@
 - 진행 중
   - 묶음 검증 60cf66ea: 03-03·04-01·05-02·05-03(기준 커밋 460f027, ego)
   - phase-04-task-03: 워커 d63b96bb가 가짜 messages 테이블을 static-server로 옮기는 중(브라우저 주입 방식은 검증력이 약해 돌려보냄)
-  - phase-04-task-06: 워커 d08afb6f(하네스 시연)
+  - phase-04-task-06: 구현 끝(a2815fe). 검증 탭 배정(Node 전용 e2e라 ego 안 씀)
   - phase-07-task-01: 구현 끝(61558dc). 검증 탭 배정
 - 대기: 05-04(03-03 완료 후), 04-04(04-03이 capstone.sql·서버를 정리한 뒤), 05-05(04-01 완료 후), 06-04(04-06 완료 후), 06-05(05-04 후), 07-02, 07-03(12/15 무렵)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
