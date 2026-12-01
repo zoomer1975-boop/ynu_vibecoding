@@ -94,7 +94,9 @@ for (const f of skills) problems.push(...checkSkill(readFileSync(f, "utf8"), rel
 counts.secretScan = texts.length;
 for (const f of texts) problems.push(...checkSecrets(readFileSync(f, "utf8"), rel(f)).map((x) => `[secret] ${x}`));
 
-const productTargets = productJs.length + html.length + sqls.length + skills.length + styles.length;
+// 가이드 사이트(docs-site)의 설정·스크립트도 제품 산출물이다(FR-030)
+const docsSiteJs = toolJs.filter((p) => /^docs-site\//.test(rel(p))).length;
+const productTargets = productJs.length + html.length + sqls.length + skills.length + styles.length + docsSiteJs;
 console.log(`[lint] 범위: ${scopes.length ? scopes.join(", ") : "저장소 전체"}`);
 console.log(`[lint] 대상 수: ${JSON.stringify(counts)}${demoSkipped ? ` (시연 전용 SQL 예외 ${demoSkipped})` : ""}`);
 if (problems.length) {

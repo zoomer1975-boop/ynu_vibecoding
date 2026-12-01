@@ -8,12 +8,12 @@
 - 마지막 검증: 계획 파일 28개의 YAML 필수 키, id와 파일명 일치, 의존 대상 존재, 순환·역방향 phase 의존 0건 (2026-12-01)
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
-- 진행 중 (기준 커밋 e742153)
-  - phase-06-task-01: 구현 끝(e742153). sample 7장 렌더 확인, 검사기 음성 11건 OK. 검증은 ego 검증이 끝난 뒤 배정(PowerPoint도 무거운 작업)
-  - phase-05-task-01: 워커 70ca7081
-  - phase-04-task-02: 구현 끝(e980244). 검증 탭 배정됨
-  - phase-03-task-05: 워커 4f10c088. 범위는 rls-sql.mjs·run-lint.mjs(이 태스크에 한해 허용), fixtures, selftest, supabase/rls-check.mjs, supabase-sql.test, database.md 예외 문장
-- 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-04-task-05
+- 진행 중 (19:43 한도 해제 뒤 재개)
+  - phase-03-task-02: 워커 7dcd31d7 재개. e2e는 조정자 허가 후("e2e 준비됨" 보고)
+  - phase-03-task-05: 워커 4f10c088 재개. run-lint의 docsSiteJs 줄(조정자 수정)은 유지하라고 알림
+  - phase-05-task-01: 게이트 lint PASS, unit 6/6, e2e 8/8. 그러나 1366px 캡처에서 검색 버튼이 사이트 이름과 겹침 → 워커 70ca7081에게 수정과 겹침 검사 추가를 돌려보냄(e2e 직접 실행 허용)
+  - phase-06-task-01: 검증 탭 5259c6f2 재개(PowerPoint)
+- 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-04-task-02, phase-04-task-05
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
 - 다음 행동: 워커 결과를 회수해 게이트를 다시 돌리고 검증 탭을 띄운다. 자리가 나면 02-02, 02-03, 03-01 순서로 배정한다
