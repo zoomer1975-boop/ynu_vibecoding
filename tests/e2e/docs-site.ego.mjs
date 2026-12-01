@@ -1,5 +1,5 @@
 // FR-030·TD-005: 실습 가이드 사이트(VitePress 빌드 결과) — 콘솔 오류 0, 1366px·390px 가로 스크롤 없음,
-// 코드 블록마다 복사 버튼, 사이드바 순서가 curriculum.yaml과 같음.
+// 코드 블록마다 복사 버튼, 사이드바 순서가 curriculum.yaml과 같음. 1~3일차 실습 페이지의 캡처 이미지 로드 실패 0.
 //
 // 실행 전 빌드가 필요하다(실행기는 빌드하지 않는다). 정적 서버가 저장소 루트를 서비스하므로 base를 dist 경로로 맞춰 빌드한다.
 //   PowerShell: $env:DOCS_BASE = "/docs-site/.vitepress/dist/"; npx vitepress build docs-site; Remove-Item Env:DOCS_BASE
@@ -16,6 +16,20 @@ const PAGES = [
   { name: "3일차 보안(자물쇠 점검 블록)", path: `${DIST}/day3/supabase-security.html`, minCodeBlocks: 1 },
 ];
 const WIDTHS = [1366, 390];
+// phase-05-task-04: 1~3일차 실습 페이지 — 기대 결과 캡처가 모두 로드되고, "막혔나요?" 상자 2개 이상
+const PRACTICE_PAGES = [
+  { name: "1일차 로또", path: `${DIST}/day1/lotto.html`, minImages: 4 },
+  { name: "2일차 두더지 잡기", path: `${DIST}/day2/mole.html`, minImages: 5 },
+  { name: "3일차 Google OAuth", path: `${DIST}/day3/google-oauth.html`, minImages: 4 },
+  { name: "3일차 To-Do DB(자물쇠 점검 블록)", path: `${DIST}/day3/todo-db.html`, minImages: 3, lock: true },
+];
+// 본문 이미지가 다 로드될 때까지 기다린 뒤 깨진 이미지(naturalWidth 0) 목록을 돌려준다
+const docImages = (page) =>
+  page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll(".vp-doc img")];
+    await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.addEventListener("load", r); i.addEventListener("error", r); }))));
+    return { total: imgs.length, broken: imgs.filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.getAttribute("src")) };
+  });
 // 외부 서체 CDN 오류는 네트워크 사정이라 무시
 const pageErrors = async (h) => (await h.errors()).filter((e) => !/cdn\.jsdelivr/.test(e));
 // 본문 코드 블록 수와, 그중 복사 버튼(button.copy)이 있는 수
@@ -42,6 +56,27 @@ await suite("docs-site", (test) => {
         expect.ok(total >= (p.minCodeBlocks || 0), `코드 블록이 ${p.minCodeBlocks}개 이상이어야 합니다(실제 ${total})`);
         expect.equal(withCopy, total, "복사 버튼이 있는 코드 블록 수");
         await h.screenshot(`docs-${p.path.split("/").pop().replace(/\.html$/, "") || "home"}-${width}`);
+        expect.deepEqual(await pageErrors(h), [], "페이지 오류");
+      });
+    }
+  }
+
+  for (const p of PRACTICE_PAGES) {
+    for (const width of WIDTHS) {
+      test(`${p.name} ${width}px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상`, async ({ page, h, expect }) => {
+        await h.setViewport(width);
+        await h.goto(p.path);
+        expect.ok(await h.visible(".vp-doc h1"), "본문 제목이 보여야 합니다");
+        const { total, broken } = await docImages(page);
+        expect.ok(total >= p.minImages, `캡처 이미지가 ${p.minImages}개 이상이어야 합니다(실제 ${total})`);
+        expect.deepEqual(broken, [], "로드되지 않은 이미지");
+        expect.equal(await h.hasHorizontalScroll(), false, `${width}px 가로 스크롤`);
+        const stuck = await page.evaluate(() => [...document.querySelectorAll(".vp-doc .custom-block.tip .custom-block-title")].filter((t) => t.textContent.trim().startsWith("막혔나요?")).length);
+        expect.ok(stuck >= 2, `막혔나요 상자 2개 이상(실제 ${stuck})`);
+        const { total: blocks, withCopy } = await codeBlocks(page);
+        expect.equal(withCopy, blocks, "복사 버튼이 있는 코드 블록 수");
+        if (p.lock) expect.ok(await h.visible(".vp-doc .custom-block.lock"), "자물쇠 점검 블록이 보여야 합니다");
+        await h.screenshot(`docs-${p.path.split("/").pop().replace(/\.html$/, "")}-images-${width}`);
         expect.deepEqual(await pageErrors(h), [], "페이지 오류");
       });
     }
