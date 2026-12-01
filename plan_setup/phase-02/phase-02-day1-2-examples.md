@@ -6,6 +6,6 @@
 
 | 태스크 | 내용 | 상태 | 선행 |
 |---|---|---|---|
-| [phase-02-task-01](phase-02-tasks/phase-02-task-01.md) | 로또 추첨기 예제 | pending | phase-01-task-01 |
-| [phase-02-task-02](phase-02-tasks/phase-02-task-02.md) | To-Do 앱(정적) 예제 | pending | phase-01-task-01 |
-| [phase-02-task-03](phase-02-tasks/phase-02-task-03.md) | 두더지 잡기 예제와 캐릭터 이미지 | pending | phase-01-task-01 |
+| [phase-02-task-01](phase-02-tasks/phase-02-task-01.md) | 로또 추첨기 예제 | completed | phase-01-task-01 |
+| [phase-02-task-02](phase-02-tasks/phase-02-task-02.md) | To-Do 앱(정적) 예제 | completed | phase-01-task-01 |
+| [phase-02-task-03](phase-02-tasks/phase-02-task-03.md) | 두더지 잡기 예제와 캐릭터 이미지 | completed | phase-01-task-01 |
