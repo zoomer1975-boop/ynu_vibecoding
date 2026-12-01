@@ -23,6 +23,12 @@ const PRACTICE_PAGES = [
   { name: "3일차 Google OAuth", path: `${DIST}/day3/google-oauth.html`, minImages: 4 },
   { name: "3일차 To-Do DB(자물쇠 점검 블록)", path: `${DIST}/day3/todo-db.html`, minImages: 3, lock: true },
 ];
+// phase-05-task-05: 4~5일차 대표 페이지 — AI 디자인 전/후 캡처, 스킬 예시 2종 코드 포함, 종합 제작 구현(자물쇠 점검 블록)
+const DAY45_PAGES = [
+  { name: "4일차 AI 디자인", path: `${DIST}/day4/ai-design.html`, minImages: 6, minCodeBlocks: 5 },
+  { name: "4일차 나만의 스킬", path: `${DIST}/skills/`, minImages: 0, minCodeBlocks: 4 },
+  { name: "5일차 구현(자물쇠 점검 블록)", path: `${DIST}/capstone/build.html`, minImages: 0, minCodeBlocks: 3, lock: true },
+];
 // 본문 이미지가 다 로드될 때까지 기다린 뒤 깨진 이미지(naturalWidth 0) 목록을 돌려준다
 const docImages = (page) =>
   page.evaluate(async () => {
@@ -77,6 +83,26 @@ await suite("docs-site", (test) => {
         expect.equal(withCopy, blocks, "복사 버튼이 있는 코드 블록 수");
         if (p.lock) expect.ok(await h.visible(".vp-doc .custom-block.lock"), "자물쇠 점검 블록이 보여야 합니다");
         await h.screenshot(`docs-${p.path.split("/").pop().replace(/\.html$/, "")}-images-${width}`);
+        expect.deepEqual(await pageErrors(h), [], "페이지 오류");
+      });
+    }
+  }
+
+  for (const p of DAY45_PAGES) {
+    for (const width of WIDTHS) {
+      test(`${p.name} ${width}px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼`, async ({ page, h, expect }) => {
+        await h.setViewport(width);
+        await h.goto(p.path);
+        expect.ok(await h.visible(".vp-doc h1"), "본문 제목이 보여야 합니다");
+        const { total, broken } = await docImages(page);
+        expect.ok(total >= p.minImages, `이미지가 ${p.minImages}개 이상이어야 합니다(실제 ${total})`);
+        expect.deepEqual(broken, [], "로드되지 않은 이미지");
+        expect.equal(await h.hasHorizontalScroll(), false, `${width}px 가로 스크롤`);
+        const { total: blocks, withCopy } = await codeBlocks(page);
+        expect.ok(blocks >= p.minCodeBlocks, `코드 블록이 ${p.minCodeBlocks}개 이상이어야 합니다(실제 ${blocks})`);
+        expect.equal(withCopy, blocks, "복사 버튼이 있는 코드 블록 수");
+        if (p.lock) expect.ok(await h.visible(".vp-doc .custom-block.lock"), "자물쇠 점검 블록이 보여야 합니다");
+        await h.screenshot(`docs-${p.path.split("/").slice(-2).join("-").replace(/\.html$/, "")}-${width}`);
         expect.deepEqual(await pageErrors(h), [], "페이지 오류");
       });
     }
