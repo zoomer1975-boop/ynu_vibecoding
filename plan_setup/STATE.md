@@ -9,10 +9,11 @@
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중
-  - 묶음 검증 60cf66ea: 03-03·04-01·05-02·05-03(기준 커밋 460f027, ego)
-  - phase-04-task-03: 워커 d63b96bb가 가짜 messages 테이블을 static-server로 옮기는 중(브라우저 주입 방식은 검증력이 약해 돌려보냄)
-  - phase-04-task-06: 구현 끝(a2815fe). 검증 탭 배정(Node 전용 e2e라 ego 안 씀)
-- 대기: 05-04(03-03 완료 후), 04-04(04-03이 capstone.sql·서버를 정리한 뒤), 05-05(04-01 완료 후), 06-04(04-06 완료 후), 06-05(05-04 후), 07-02, 07-03(12/15 무렵)
+  - 묶음 검증 60cf66ea: 03-03·04-01·05-02·05-03
+  - phase-04-task-06: 검증 탭 15d5e68a
+  - phase-04-task-03: 구현 끝(f900140). 검증 탭 a136c01d
+  - phase-04-task-04: 워커 b8ef4735(퀴즈 완성본, capstone.sql 퀴즈 구획, static-server 추가)
+- 대기: 05-04(03-03 완료 후), 05-05(04-01 완료 후), 06-04(04-06 완료 후), 06-05(05-04 후), 07-02, 07-03(12/15 무렵)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)

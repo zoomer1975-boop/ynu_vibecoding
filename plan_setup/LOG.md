@@ -102,3 +102,5 @@
 - phase-07-task-01 구현 결과: 체크리스트 75항목, 사전 안내문, unit 6/6. 강사가 채울 빈칸이 있다: Pro 계정 배부 방식, 예비 프로젝트 값 전달 방법, 예제 배포 방식, 팀 구성 방식, 연락처. 독립 검증을 배정했다.
 - phase-04-task-06 구현 결과: demo/harness-demo(결함은 drawLotto 중복, lint로는 안 잡히는 로직 결함), 대본 15분, 대체 캡처 4개. 리허설은 게이트 실패 → claude -p(sonnet) 수정 45초 → 통과로 총 50초. 데모 e2e는 Node만 쓴다(http 서버와 가짜 DOM). 정답 파일은 .claude/settings.json으로 읽기를 막았다. 독립 검증을 배정했다.
 - phase-07-task-01 **completed**: 독립 검증 PASS(3/3). 검증자 권고 5건을 체크리스트에 반영했다(안내문 발송, lint 문구, 시연 단계 순서, 캡처 위치, rls-check 점수 정리).
+- phase-04-task-03 보완 결과: 브라우저 주입 가짜 테이블을 없애고 정적 서버에 messages와 /__seed를 추가했다. 앱이 실제로 보내는 supabase-js 요청으로 e2e 39/39, unit 129/129. 독립 검증을 배정했다.
+- phase-04-task-04 워커를 배정했다.
