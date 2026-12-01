@@ -15,4 +15,4 @@ verification: [lint, unit, e2e, task_validation]
 
 - 관련 요구·결정: FR-002, FR-012, NFR-004, TD-007
 - 설계: [ARCHITECTURE overview](../../../docs/ARCHITECTURE/overview.md) §3
-- 범위: examples/03-mole/step-1…final, 상태 ready→playing(30초)→ended, 응용 과제 2개. 캐릭터 이미지는 ego lite에서 ChatGPT 새 세션으로 생성하고 assets/generated/prompts.md에 프롬프트를 남긴다.
+- 범위: examples/03-mole/step-1…final, 상태 ready→playing(30초)→ended, 응용 과제 2개. 캐릭터 이미지는 Paseo 새 탭의 ChatGPT(Codex) 에이전트로 생성하고 assets/generated/prompts.md에 프롬프트를 남긴다.

@@ -23,3 +23,7 @@
 ## 2026-12-01 전역 PyYAML 제거
 - 사용자 지시로 전역 Python의 PyYAML을 삭제했다. `.venv` 안의 PyYAML은 정상 동작을 확인했다.
 - 계획 검사 스크립트를 `harness_setup/scripts/check_plan.py`로 옮기고 `.venv`로 실행하게 했다(28개 태스크, 오류 0건).
+
+## 2026-12-01 이미지 생성 경로 시험
+- 사용자 정정: 이미지 생성은 ego lite가 아니라 **Paseo 새 탭의 ChatGPT(Codex) 에이전트**로 한다. PRD·TRD·DESIGN·phase-02-task-03에 반영했다.
+- 시험 결과: `codex/gpt-6.2-sol`(기본 권한) 에이전트가 `image_gen.imagegen` 도구로 오리지널 두더지 PNG(256×256)를 `assets/generated/_pathtest/mole-test.png`에 저장했다. 이미지를 눈으로 확인했다. 시험 탭은 끝난 뒤 보관 처리했다.
