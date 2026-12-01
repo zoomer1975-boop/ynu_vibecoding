@@ -9,11 +9,11 @@
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중
-  - phase-05-task-02·03: 구현 끝(809e4cb). 빌드·lint·unit 통과. 조정자 e2e(docs-site)와 묶음 검증은 ego가 비면 진행
-  - phase-03-task-03: 워커 263cf1cd(ego e2e 직접 실행 허용)
-  - phase-04-task-03: 워커 d63b96bb(롤링페이퍼 완성본. static-server는 03-03이 수정 중이라 수정 금지)
-  - phase-04-task-06: 워커 d08afb6f(demo/harness-demo, 대본, 리허설 측정)
-  - phase-04-task-01: 구현 끝. lint PASS, e2e 10/10. 05-02·03과 묶어 검증할 예정(ego가 비면)
+  - 묶음 검증 60cf66ea: 03-03·04-01·05-02·05-03(기준 커밋 460f027, ego)
+  - phase-04-task-03: 워커 d63b96bb(롤링페이퍼)
+  - phase-04-task-06: 워커 d08afb6f(하네스 시연)
+  - phase-07-task-01: 워커(강사 체크리스트·사전 안내문)
+- 대기: 05-04(03-03 완료 후), 04-04(04-03이 capstone.sql·서버를 정리한 뒤), 05-05(04-01 완료 후), 06-04(04-06 완료 후), 06-05(05-04 후), 07-02, 07-03(12/15 무렵)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
