@@ -19,3 +19,7 @@
 - task_validation 경로를 확인했다. 새 `claude -p --no-session-persistence`(haiku) 세션이 저장소를 읽고 plan_setup 파일 수 38개를 정확히 보고했다.
 - e2e 작성 중 lint가 실제 문제를 잡아 고쳤다: 테스트 파일 안의 비밀 키 형태 문자열, 브라우저 전역 선언 누락.
 - 남은 것: 전역 PyYAML 설치 건은 사용자 답변 대기. 이후 Python 작업은 `.venv`만 쓴다.
+
+## 2026-12-01 전역 PyYAML 제거
+- 사용자 지시로 전역 Python의 PyYAML을 삭제했다. `.venv` 안의 PyYAML은 정상 동작을 확인했다.
+- 계획 검사 스크립트를 `harness_setup/scripts/check_plan.py`로 옮기고 `.venv`로 실행하게 했다(28개 태스크, 오류 0건).
