@@ -81,3 +81,5 @@
 - phase-06-task-02 워커를 배정했다. curriculum.yaml 수정은 1~2일차 links.slides만 허용했다.
 - phase-05-task-01: 워커가 상단 바 겹침을 고치고(960px 이상 제목 폭 자동, 959px 이하 이름 숨김) 5개 폭의 겹침 e2e를 추가했다. e2e 13/13. 조정자가 1366 캡처로 겹침 해소를 눈으로 확인했다. 검색 버튼의 "Ctrl" 글자가 흐린 것은 경미한 사항으로 남긴다. 독립 검증을 배정했다.
 - phase-03-task-05 **completed**: 독립 검증 PASS(3/3). 검증자가 재현한 판정 밖 사각지대 3건(한글 이름, E 문자열, select into)은 phase-03-task-06으로 만들어 조정자가 바로 보완했다. 자체 검사 3건을 추가해 unit 86/86, lint PASS. 03-04는 03-06에 의존하게 했다.
+- phase-05-task-01 **completed**: 독립 검증 PASS(4/4). 검증자가 짚은 현재 일차 탭 대비 미달(2.76:1)을 #007A92(5.0:1)로 보정하고 DESIGN에 규칙을 추가했다. 다시 빌드한 뒤 e2e 통과를 확인했다.
+- phase-03-task-02 구현 결과: lint PASS, unit 17/17(전체 86/86). 조정자 e2e(todo-db 15, docs-site 13, harness-smoke 6) 34/34. 03-06과 함께 묶음 검증을 배정했다.
