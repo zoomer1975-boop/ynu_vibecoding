@@ -11,6 +11,9 @@
 - 진행 중 (기준 커밋 a4b3525)
   - phase-03-task-02·06: 묶음 검증 탭이 판정 중(ego 사용)
   - phase-06-task-02: 워커 f6232745
+  - phase-05-task-02: 워커 9dfd75a9. 범위는 docs-site/setup·opencode·plugin, config.mjs 최소 변경, claude -p 확인 1~2회
+  - phase-05-task-03: 워커 fdbfb667. 범위는 docs-site/prompting
+- 대기: phase-03-task-03(가짜 Supabase 확장 필요 — 03-02·06 검증이 정적 서버를 쓰는 동안은 배정하지 않음)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-05, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
