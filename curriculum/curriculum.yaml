@@ -151,7 +151,7 @@ days:
         goals:
           - Claude Design으로 To-Do 앱의 새 디자인을 만들고 Claude Code로 적용한다
           - 디자인을 바꾼 뒤에도 기존 기능이 그대로 되는지 확인한다
-        links: { slides: day4, guide: /day4/ai-design, examples: [examples/06-todo-redesign] }
+        links: { slides: "day4:2-15", guide: /day4/ai-design, examples: [examples/06-todo-redesign] }
       - id: d4-s2
         title: 스킬·하네스·SDD/TDD 개념 + 하네스·Loop 시연
         hours: 1
@@ -159,35 +159,35 @@ days:
           - 스킬, 하네스, 스펙 주도 개발(SDD), 테스트 주도 개발(TDD)이 무엇이고 서로 어떻게 이어지는지 말할 수 있다
           - 검사가 실패했다가 고쳐서 통과하는 시연을 보고 검증의 쓸모를 이해한다
           - 하네스와 Loop가 사용량 한도를 빨리 쓴다는 점을 안다
-        links: { slides: day4, guide: /day4/harness-concepts, examples: [] }
+        links: { slides: "day4:16-27", guide: /day4/harness-concepts, examples: [] }
       - id: d4-s3
         title: 플러그인 설치
         hours: 0.5
         goals:
           - harness-loop-fullstack-kor 플러그인을 설치하고 설치됐는지 확인한다
           - 설치가 실패했을 때 대처하는 법을 안다
-        links: { slides: day4, guide: /plugin/, examples: [] }
+        links: { slides: "day4:28-35", guide: /plugin/, examples: [] }
       - id: d4-s4
         title: 나만의 스킬 만들기
         hours: 0.75
         goals:
           - 우리 팀 규칙을 담은 스킬을 하나 만들고 Claude Code에서 불러 쓴다
           - 스킬이 있을 때와 없을 때 결과가 어떻게 다른지 비교한다
-        links: { slides: day4, guide: /skills/, examples: [examples/07-skill-sample] }
+        links: { slides: "day4:36-44", guide: /skills/, examples: [examples/07-skill-sample] }
       - id: d4-s5
         title: 팀 구성 + IDEA
         hours: 1
         goals:
           - 팀을 짜고 드라이버·기획·디자인·테스트·발표 역할을 나눈다
           - 크기 제한 규칙 안에서 주제를 골라 IDEA 문서를 만든다
-        links: { slides: day4, guide: /capstone/idea, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+        links: { slides: "day4:45-53", guide: /capstone/idea, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
       - id: d4-s6
         title: PRD
         hours: 1.25
         goals:
           - 우리 앱이 해야 할 일과 완료 기준을 PRD 문서로 정리한다
           - 모든 테이블 자물쇠 잠금(RLS)을 수용 기준에 넣는다
-        links: { slides: day4, guide: /capstone/prd, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+        links: { slides: "day4:54-60", guide: /capstone/prd, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
 
   - day: 5
     title: 설계, 구현, 발표
@@ -198,13 +198,13 @@ days:
         goals:
           - 대표 개발 언어가 각각 어디에 쓰이는지 안다
           - 우리 프로젝트에 맞는 기술을 골라 TRD 문서로 정리한다
-        links: { slides: day5, guide: /capstone/trd, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+        links: { slides: "day5:2-11", guide: /capstone/trd, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
       - id: d5-s2
         title: Plan
         hours: 0.5
         goals:
           - 만들 일을 작은 단계로 나눠 Plan 문서를 만든다
-        links: { slides: day5, guide: /capstone/plan, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+        links: { slides: "day5:12-15", guide: /capstone/plan, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
       - id: d5-s3
         title: 구현
         hours: 3
@@ -212,11 +212,11 @@ days:
           - 문서를 보며 바이브코딩으로 팀 앱을 만들고 배포한다
           - 드라이버를 교대하며 역할대로 함께 작업한다
           - 발표 전에 모든 테이블의 자물쇠가 잠겼는지 점검한다
-        links: { slides: day5, guide: /capstone/build, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+        links: { slides: "day5:16-24", guide: /capstone/build, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
       - id: d5-s4
         title: 발표
         hours: 1.5
         goals:
           - 배포 주소로 팀 앱을 정해진 발표 시간 안에 시연하고 설명한다
           - 다른 팀의 발표를 보고 배운 점을 나눈다
-        links: { slides: day5, guide: /capstone/presentation, examples: [] }
+        links: { slides: "day5:25-31", guide: /capstone/presentation, examples: [] }

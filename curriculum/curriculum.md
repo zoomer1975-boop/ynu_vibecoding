@@ -40,18 +40,18 @@
 
 | 차시 | 시간 | 학습 목표 | 연결 산출물 |
 |---|---|---|---|
-| 1. AI 디자인 | 1.5시간 | • Claude Design으로 To-Do 앱의 새 디자인을 만들고 Claude Code로 적용한다<br>• 디자인을 바꾼 뒤에도 기존 기능이 그대로 되는지 확인한다 | 슬라이드 `day4.pptx`<br>가이드 `/day4/ai-design`<br>예제 `examples/06-todo-redesign` |
-| 2. 스킬·하네스·SDD/TDD 개념 + 하네스·Loop 시연 | 1시간 | • 스킬, 하네스, 스펙 주도 개발(SDD), 테스트 주도 개발(TDD)이 무엇이고 서로 어떻게 이어지는지 말할 수 있다<br>• 검사가 실패했다가 고쳐서 통과하는 시연을 보고 검증의 쓸모를 이해한다<br>• 하네스와 Loop가 사용량 한도를 빨리 쓴다는 점을 안다 | 슬라이드 `day4.pptx`<br>가이드 `/day4/harness-concepts` |
-| 3. 플러그인 설치 | 0.5시간 | • harness-loop-fullstack-kor 플러그인을 설치하고 설치됐는지 확인한다<br>• 설치가 실패했을 때 대처하는 법을 안다 | 슬라이드 `day4.pptx`<br>가이드 `/plugin/` |
-| 4. 나만의 스킬 만들기 | 0.75시간 | • 우리 팀 규칙을 담은 스킬을 하나 만들고 Claude Code에서 불러 쓴다<br>• 스킬이 있을 때와 없을 때 결과가 어떻게 다른지 비교한다 | 슬라이드 `day4.pptx`<br>가이드 `/skills/`<br>예제 `examples/07-skill-sample` |
-| 5. 팀 구성 + IDEA | 1시간 | • 팀을 짜고 드라이버·기획·디자인·테스트·발표 역할을 나눈다<br>• 크기 제한 규칙 안에서 주제를 골라 IDEA 문서를 만든다 | 슬라이드 `day4.pptx`<br>가이드 `/capstone/idea`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 6. PRD | 1.25시간 | • 우리 앱이 해야 할 일과 완료 기준을 PRD 문서로 정리한다<br>• 모든 테이블 자물쇠 잠금(RLS)을 수용 기준에 넣는다 | 슬라이드 `day4.pptx`<br>가이드 `/capstone/prd`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 1. AI 디자인 | 1.5시간 | • Claude Design으로 To-Do 앱의 새 디자인을 만들고 Claude Code로 적용한다<br>• 디자인을 바꾼 뒤에도 기존 기능이 그대로 되는지 확인한다 | 슬라이드 `day4.pptx` 2-15장<br>가이드 `/day4/ai-design`<br>예제 `examples/06-todo-redesign` |
+| 2. 스킬·하네스·SDD/TDD 개념 + 하네스·Loop 시연 | 1시간 | • 스킬, 하네스, 스펙 주도 개발(SDD), 테스트 주도 개발(TDD)이 무엇이고 서로 어떻게 이어지는지 말할 수 있다<br>• 검사가 실패했다가 고쳐서 통과하는 시연을 보고 검증의 쓸모를 이해한다<br>• 하네스와 Loop가 사용량 한도를 빨리 쓴다는 점을 안다 | 슬라이드 `day4.pptx` 16-27장<br>가이드 `/day4/harness-concepts` |
+| 3. 플러그인 설치 | 0.5시간 | • harness-loop-fullstack-kor 플러그인을 설치하고 설치됐는지 확인한다<br>• 설치가 실패했을 때 대처하는 법을 안다 | 슬라이드 `day4.pptx` 28-35장<br>가이드 `/plugin/` |
+| 4. 나만의 스킬 만들기 | 0.75시간 | • 우리 팀 규칙을 담은 스킬을 하나 만들고 Claude Code에서 불러 쓴다<br>• 스킬이 있을 때와 없을 때 결과가 어떻게 다른지 비교한다 | 슬라이드 `day4.pptx` 36-44장<br>가이드 `/skills/`<br>예제 `examples/07-skill-sample` |
+| 5. 팀 구성 + IDEA | 1시간 | • 팀을 짜고 드라이버·기획·디자인·테스트·발표 역할을 나눈다<br>• 크기 제한 규칙 안에서 주제를 골라 IDEA 문서를 만든다 | 슬라이드 `day4.pptx` 45-53장<br>가이드 `/capstone/idea`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 6. PRD | 1.25시간 | • 우리 앱이 해야 할 일과 완료 기준을 PRD 문서로 정리한다<br>• 모든 테이블 자물쇠 잠금(RLS)을 수용 기준에 넣는다 | 슬라이드 `day4.pptx` 54-60장<br>가이드 `/capstone/prd`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
 
 ## 5일차 — 설계, 구현, 발표 (합계 6시간)
 
 | 차시 | 시간 | 학습 목표 | 연결 산출물 |
 |---|---|---|---|
-| 1. 개발 언어 소개 + TRD | 1시간 | • 대표 개발 언어가 각각 어디에 쓰이는지 안다<br>• 우리 프로젝트에 맞는 기술을 골라 TRD 문서로 정리한다 | 슬라이드 `day5.pptx`<br>가이드 `/capstone/trd`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 2. Plan | 0.5시간 | • 만들 일을 작은 단계로 나눠 Plan 문서를 만든다 | 슬라이드 `day5.pptx`<br>가이드 `/capstone/plan`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 3. 구현 | 3시간 | • 문서를 보며 바이브코딩으로 팀 앱을 만들고 배포한다<br>• 드라이버를 교대하며 역할대로 함께 작업한다<br>• 발표 전에 모든 테이블의 자물쇠가 잠겼는지 점검한다 | 슬라이드 `day5.pptx`<br>가이드 `/capstone/build`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 4. 발표 | 1.5시간 | • 배포 주소로 팀 앱을 정해진 발표 시간 안에 시연하고 설명한다<br>• 다른 팀의 발표를 보고 배운 점을 나눈다 | 슬라이드 `day5.pptx`<br>가이드 `/capstone/presentation` |
+| 1. 개발 언어 소개 + TRD | 1시간 | • 대표 개발 언어가 각각 어디에 쓰이는지 안다<br>• 우리 프로젝트에 맞는 기술을 골라 TRD 문서로 정리한다 | 슬라이드 `day5.pptx` 2-11장<br>가이드 `/capstone/trd`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 2. Plan | 0.5시간 | • 만들 일을 작은 단계로 나눠 Plan 문서를 만든다 | 슬라이드 `day5.pptx` 12-15장<br>가이드 `/capstone/plan`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 3. 구현 | 3시간 | • 문서를 보며 바이브코딩으로 팀 앱을 만들고 배포한다<br>• 드라이버를 교대하며 역할대로 함께 작업한다<br>• 발표 전에 모든 테이블의 자물쇠가 잠겼는지 점검한다 | 슬라이드 `day5.pptx` 16-24장<br>가이드 `/capstone/build`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 4. 발표 | 1.5시간 | • 배포 주소로 팀 앱을 정해진 발표 시간 안에 시연하고 설명한다<br>• 다른 팀의 발표를 보고 배운 점을 나눈다 | 슬라이드 `day5.pptx` 25-31장<br>가이드 `/capstone/presentation` |
