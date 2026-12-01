@@ -1,0 +1,17 @@
+---
+id: phase-06-task-02
+status: pending
+phase: "06"
+depends_on: [phase-06-task-01, phase-02-task-01, phase-02-task-02, phase-02-task-03]
+acceptance_criteria:
+  - "차시 순서·시간이 curriculum.yaml과 일치한다"
+  - "빈 노트 0장"
+  - "PNG 렌더링 확인 기록이 있다"
+verification: [lint, unit, e2e, task_validation]
+---
+
+# phase-06-task-02 1~2일차 슬라이드 내용
+
+- 관련 요구·결정: FR-040, FR-001
+- 설계: [ARCHITECTURE overview](../../../docs/ARCHITECTURE/overview.md) §5
+- 범위: content/day1.yaml·day2.yaml 작성과 빌드.

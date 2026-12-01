@@ -1,0 +1,34 @@
+# e2e 게이트 (ego lite)
+
+- **대상:** 실습 체크포인트 전부의 실제 브라우저 동작, 가이드 사이트 반응형·복사 버튼, DB 연동(db 프로젝트)
+- **근거:** FR-002(콘솔 오류 0), FR-010~019의 화면 흐름, FR-030, DESIGN(390px·1366px)
+- **수단:** **ego lite 브라우저**(`ego-browser nodejs`, 사용자 지정 2026-12-01). Playwright는 쓰지 않는다.
+  - `tests/e2e/run-e2e.mjs`가 정적 서버 `tests/support/static-server.mjs`(`http://127.0.0.1:4173`)를 직접 띄운다.
+  - 준비 상태는 `/__health` 응답이 이 저장소 경로와 일치하는지로 확인한다.
+  - 포트가 이미 쓰이고 있으면 실행을 거부한다. 다른 서버를 검사하는 일을 막기 위해서다.
+  - 스펙마다 ego lite 태스크 공간을 하나 만들고, 끝나면 `finish({keep: []})`로 닫는다.
+  - 테스트 사이에는 **테스트 출처(127.0.0.1:포트)의 저장소만** `Storage.clearDataForOrigin`으로 지운다. 프로필 전체를 지우는 명령은 쓰지 않는다.
+  - 서버는 스스로 띄운 자식 프로세스만 종료한다.
+- **명령**
+  - `npm run e2e`: local 스펙 전체(`tests/e2e/*.ego.mjs`, db 제외)
+  - `node tests/e2e/run-e2e.mjs local lotto`: 이름에 `lotto`가 들어간 스펙만
+  - `npm run e2e:db`: `tests/e2e/*.db.ego.mjs`. `.env.local` 값을 넘겨받아 강사 Supabase 프로젝트로 실행한다. 값은 로그에 남기지 않는다.
+  - 병렬 실행: 서로 다른 `E2E_PORT`를 쓴다(PowerShell `$env:E2E_PORT=4174`). 같은 ego lite를 공유하므로 동시 실행 수는 기본 1로 한다.
+- **스펙 작성:** `tests/e2e/ego-lib.mjs`의 `suite(name, test => …)`를 쓴다. 테스트 함수는 `{ page, h, expect, env }`를 받는다.
+  - `h.goto`, `h.text`, `h.visible`: 이동과 화면 관찰
+  - `h.errors`: 문서마다 심어 둔 수집기가 모은 콘솔 오류, 스크립트 오류, 리소스 로드 실패
+  - `h.setViewport`, `h.hasHorizontalScroll`: 폭 지정과 가로 스크롤 감지
+  - `h.screenshot`: 화면 캡처
+  - `h.server("/__mode?config=mock&supabase=fail")`: 가짜 Supabase 모드
+  - `h.server("/__requests")`: 가짜 Supabase가 받은 요청 기록
+  - 클릭과 입력은 ego `page.click`·`page.fill`을 쓴다.
+- **가짜 Supabase:** 정적 서버가 `config.js` 응답을 가짜 주소로 바꾸고, `/__mock-supabase/*` 요청을 기록한다. 응답은 정상(`200 []`) 또는 실패(500)로 고를 수 있다. 저장소 파일은 바꾸지 않는다. 로그인 세션 흉내와 상세 응답은 phase-03 예제 태스크에서 확장한다.
+- **통과 조건:** 스펙이 1개 이상 실행되고, pass 1건 이상, fail 0건이어야 한다. 재시도는 없다.
+  - 종료 코드: 0 = 통과, 1 = 실패, 3 = 테스트 없음, 4 = skip만 있음. **3과 4는 통과가 아니다.**
+  - DB 스펙은 `.env.local`이 없으면 `skipAll`로 보고하며, 판정은 "미검증(차단: phase-03-task-04)"이다.
+- **증거:** `harness_setup/evidence/tmp/e2e-<project>-<시각>/`에 `e2e-report.json`, 스펙 로그(JWT는 가림), 실패 스크린샷을 남긴다. 채택한 증거는 `harness_setup/evidence/<태스크 id>/`로 복사한다.
+- **자체 검사(2026-12-01)**
+  - `harness-smoke.ego.mjs` 5/5 PASS: 화면 렌더링, 오류 수집기(스크립트 오류·없는 파일), 390px 가로 넘침 감지, 가짜 Supabase(config 교체·요청 기록·500), `.env.local` 403
+  - 일부러 실패하는 스펙으로 실패 보고, 실패 스크린샷, 종료 코드 1을 확인했다.
+  - db 스펙이 없을 때 종료 코드 3(NO_TESTS)이 나오는 것을 확인했다.
+- **현재 상태:** 제품 스펙은 아직 없어서 **미활성**이다. db는 **대기**(.env.local 없음).

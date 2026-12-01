@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브코딩 강의 — 디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 영남대 지정 색상 (UI 가이드 RGB 값에서 환산) */
+:root{
+  --yu-blue:#153974; --yu-sky:#00AACA; --yu-gray:#9D9D9C; --yu-beige:#EAE3D2;
+  --yu-green:#0B612D; --yu-yellow:#F0EC8F;
+}
+/* 시안 A — YU 클래식: 흰 바탕, YU Blue 중심, 단정함 */
+body.a{
+  --font:'Pretendard',sans-serif; --head:'Pretendard',sans-serif;
+  --bg:#FFFFFF; --surface:#F7F4EC; --text:#1B2433; --muted:#5B6575;
+  --primary:var(--yu-blue); --accent:var(--yu-sky); --hl:#E6F6FA;
+  --code-bg:#10264D; --code-text:#E8EEF8; --radius:6px; --title-bg:#FFFFFF; --title-text:var(--yu-blue);
+}
+/* 시안 B — 스카이 프렌들리: 밝은 하늘색, 둥근 카드, 친근함 */
+body.b{
+  --font:'SUIT',sans-serif; --head:'SUIT',sans-serif;
+  --bg:#F3FBFD; --surface:#FFFFFF; --text:#16324F; --muted:#557089;
+  --primary:var(--yu-sky); --accent:var(--yu-blue); --hl:#FCFAD9;
+  --code-bg:#FFFFFF; --code-text:#16324F; --radius:18px; --title-bg:linear-gradient(135deg,#E0F6FB 0%,#FFFFFF 60%,#FBF9DC 100%); --title-text:var(--yu-blue);
+}
+/* 시안 C — 나이트 코드: 짙은 남색 바탕, 개발 도구 느낌 */
+body.c{
+  --font:'Pretendard',sans-serif; --head:'Pretendard',sans-serif;
+  --bg:#0B1A36; --surface:#13274D; --text:#E9EEF7; --muted:#9FB0CC;
+  --primary:var(--yu-sky); --accent:var(--yu-yellow); --hl:#1B3566;
+  --code-bg:#07122A; --code-text:#D9E4F5; --radius:10px; --title-bg:#0B1A36; --title-text:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#D9DDE3;font-family:var(--font);color:var(--text)}
+.wrap{width:1360px;margin:0 auto;padding:32px 40px 60px}
+.label{font:600 15px 'Pretendard',sans-serif;color:#39414D;margin:28px 0 10px}
+.label:first-child{margin-top:0}
+h1.sheet{font:800 26px 'Pretendard',sans-serif;color:#1B2433;margin:0 0 4px}
+.sheet-sub{font:400 15px 'Pretendard',sans-serif;color:#4A5260;margin:0 0 20px}
+.row{display:flex;gap:24px}
+/* 슬라이드 16:9 (640x360 축소) */
+.slide{width:640px;height:360px;background:var(--bg);border-radius:4px;overflow:hidden;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.title-slide{background:var(--title-bg)}
+.title-slide .logo{position:absolute;left:36px;top:28px;height:30px}
+.c .title-slide .logo-chip{position:absolute;left:28px;top:22px;background:#fff;border-radius:8px;padding:8px 10px}
+.c .title-slide .logo-chip img{height:26px;display:block}
+.title-slide .day{position:absolute;left:36px;top:118px;font:700 15px var(--head);color:var(--primary);letter-spacing:.04em}
+.title-slide h2{position:absolute;left:36px;top:142px;margin:0;font:800 36px/1.25 var(--head);color:var(--title-text);width:340px}
+.title-slide .sub{position:absolute;left:36px;top:252px;font:500 15px var(--font);color:var(--muted)}
+.title-slide .motif{position:absolute;right:44px;bottom:40px;height:140px}
+.a .title-slide .bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--yu-blue)}
+.a .title-slide .bar2{position:absolute;left:10px;top:0;height:120px;width:6px;background:var(--yu-sky)}
+.c .title-slide .motif-chip{position:absolute;right:30px;bottom:40px;width:230px;height:230px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.c .title-slide .motif-chip img{height:180px}
+.b .title-slide .pill{position:absolute;left:36px;top:110px;background:var(--yu-yellow);color:var(--yu-blue);font:800 13px var(--head);padding:6px 14px;border-radius:999px}
+.b .title-slide .day{display:none}
+.a .title-slide .pill,.c .title-slide .pill{display:none}
+
+.content-slide{padding:26px 32px}
+.content-slide .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.content-slide h3{margin:0;font:800 24px var(--head);color:var(--primary)}
+.a .content-slide h3,.b .content-slide h3{color:var(--yu-blue)}
+.content-slide .tag{font:600 11px var(--font);color:var(--muted)}
+.content-slide .logo-s{height:16px}
+.c .content-slide .logo-s{background:#fff;padding:3px 5px;border-radius:4px;height:22px}
+.cols{display:flex;gap:18px}
+.cols .l{flex:1}
+.cols .l p{margin:0 0 8px;font:500 14px/1.5 var(--font)}
+.cols .l .pt{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font:500 14px/1.45 var(--font)}
+.cols .l .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;font:700 12px/22px var(--font);text-align:center}
+.c .cols .l .n{color:#0B1A36}
+.prompt{background:var(--hl);border-left:4px solid var(--accent);padding:10px 12px;border-radius:var(--radius);font:500 13px/1.5 var(--font);margin-top:10px}
+.b .prompt{border-left:none;border:2px dashed var(--yu-sky)}
+.prompt b{display:block;font:700 11px var(--font);color:var(--muted);margin-bottom:3px}
+pre.code{margin:0;width:300px;background:var(--code-bg);color:var(--code-text);font:400 10.5px/1.6 'JetBrains Mono','Pretendard',monospace;padding:12px 12px;border-radius:var(--radius);white-space:pre}
+.b pre.code{border:1.5px solid #CFEFF6}
+.k{color:#7FD6E8}.s{color:#F0EC8F}.cm{color:#8C9BB5}
+.b .k{color:#0089A6}.b .s{color:#B0461E}.b .cm{color:#8A9AAE}
+.footer{position:absolute;left:32px;right:32px;bottom:14px;display:flex;justify-content:space-between;font:500 10px var(--font);color:var(--muted)}
+.a .footer{border-top:1px solid #E4E7EC;padding-top:6px}
+
+/* 가이드 페이지 */
+.guide{width:640px;height:420px;background:var(--bg);border-radius:4px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.g-top{height:46px;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--surface);border-bottom:1px solid rgba(127,140,160,.25)}
+.a .g-top{background:var(--yu-blue);border:none}
+.g-top img{height:20px}
+.a .g-top img{background:#fff;padding:3px 5px;border-radius:3px;height:24px}
+.c .g-top img{background:#fff;padding:3px 5px;border-radius:4px;height:24px}
+.g-top .t{font:700 14px var(--head)}
+.a .g-top .t{color:#fff}
+.g-top .days{margin-left:auto;display:flex;gap:4px}
+.g-top .days span{font:600 11px var(--font);padding:4px 9px;border-radius:999px;color:var(--muted)}
+.a .g-top .days span{color:#BFD0EA}
+.g-top .days span.on{background:var(--primary);color:#fff}
+.a .g-top .days span.on{background:var(--yu-sky)}
+.c .g-top .days span.on{color:#0B1A36}
+.g-body{display:flex;flex:1;min-height:0}
+.g-side{width:150px;padding:14px 12px;border-right:1px solid rgba(127,140,160,.2);font:500 12px/2 var(--font);color:var(--muted)}
+.g-side .on{color:var(--primary);font-weight:700}
+.a .g-side .on{color:var(--yu-blue)}
+.g-main{flex:1;padding:16px 20px;overflow:hidden}
+.g-main h4{margin:0 0 4px;font:800 19px var(--head)}
+.g-main .meta{font:500 11px var(--font);color:var(--muted);margin-bottom:10px}
+.g-main .step{font:700 13px var(--font);margin:8px 0 6px}
+.cb{position:relative;background:var(--code-bg);color:var(--code-text);border-radius:var(--radius);padding:10px 60px 10px 12px;font:500 12px/1.6 'Pretendard',sans-serif}
+.b .cb{border:1.5px solid #CFEFF6}
+.cb .copy{position:absolute;right:8px;top:7px;font:600 10px var(--font);background:var(--primary);color:#fff;border-radius:999px;padding:3px 9px}
+.c .cb .copy{color:#0B1A36}
+.stuck{margin-top:10px;background:var(--hl);border-radius:var(--radius);padding:8px 12px;font:500 12px/1.5 var(--font)}
+.stuck b{color:var(--yu-blue)}
+.c .stuck b{color:var(--yu-yellow)}
+
+/* 예제 앱: 두더지 잡기 */
+.app{width:640px;height:420px;background:var(--bg);border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:20px 24px;display:flex;flex-direction:column;align-items:center}
+.app h5{margin:0;font:800 24px var(--head);color:var(--yu-blue)}
+.c .app h5{color:#fff}
+.hud{display:flex;gap:12px;margin:12px 0 14px}
+.hud div{background:var(--surface);border-radius:var(--radius);padding:6px 16px;font:600 13px var(--font);color:var(--muted);text-align:center}
+.a .hud div{border:1px solid #E1E4EA}
+.hud b{display:block;font:800 20px var(--head);color:var(--primary)}
+.a .hud b{color:var(--yu-blue)}
+.grid{display:grid;grid-template-columns:repeat(3,92px);gap:14px}
+.hole{width:92px;height:72px;border-radius:50%/45%;background:#6B4F3A;position:relative;overflow:hidden;box-shadow:inset 0 8px 0 rgba(0,0,0,.25)}
+.b .hole{background:#8FD3E2}
+.c .hole{background:#1F3B6E}
+.hole .mole{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:46px;line-height:1}
+.btn{margin-top:16px;background:var(--primary);color:#fff;border:none;font:700 14px var(--font);padding:10px 26px;border-radius:var(--radius)}
+.a .btn{background:var(--yu-blue)}
+.c .btn{color:#0B1A36}
+.b .btn{border-radius:999px;box-shadow:0 4px 0 #0089A6}
+.note{font:500 11px 'Pretendard',sans-serif;color:#4A5260;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+const theme = (new URLSearchParams(location.search).get('t') || 'a');
+document.body.className = theme;
+const NAMES = {a:'시안 A — YU 클래식', b:'시안 B — 스카이 프렌들리', c:'시안 C — 나이트 코드'};
+const DESC = {
+  a:'흰 바탕에 YU Blue를 중심으로 한 단정한 구성. 학교 공식 자료와 가장 가까운 인상. 서체 Pretendard.',
+  b:'밝은 하늘색과 노란 포인트, 둥근 카드. 비전공자에게 부담이 적은 친근한 인상. 서체 SUIT.',
+  c:'YU Blue를 짙게 쓴 어두운 바탕에 하늘색·노랑 강조. 코드가 잘 보이는 개발 도구 느낌. 서체 Pretendard.'
+};
+const A = '../assets/yu/';
+const logo = theme === 'c'
+  ? `<div class="logo-chip"><img src="${A}sig-h-ko-en.png" alt="영남대학교"></div>`
+  : `<img class="logo" src="${A}sig-h-ko-en.png" alt="영남대학교">`;
+const motif = theme === 'c'
+  ? `<div class="motif-chip"><img src="${A}motif-chunma.png" alt="천마 모티프"></div>`
+  : `<img class="motif" src="${A}emblem-chunma.png" alt="천마 교표">`;
+const code = `<span class="cm">// 1~45 중 중복 없이 6개 뽑기</span>
+<span class="k">const</span> nums = <span class="k">new</span> Set();
+<span class="k">while</span> (nums.size < 6) {
+  <span class="k">const</span> n = Math.floor(Math.random() * 45) + 1;
+  nums.add(n);
+}
+<span class="k">const</span> result = [...nums]
+  .sort((a, b) => a - b);
+console.log(result); <span class="cm">// [3, 11, ...]</span>`;
+document.getElementById('root').innerHTML = `
+<h1 class="sheet">${NAMES[theme]}</h1>
+<p class="sheet-sub">${DESC[theme]}</p>
+<div class="label">① 슬라이드 — 표지 / 본문</div>
+<div class="row">
+  <div class="slide title-slide">
+    <div class="bar"></div><div class="bar2"></div>
+    ${logo}
+    <div class="pill">DAY 1 · 바이브코딩 첫걸음</div>
+    <div class="day">DAY 1</div>
+    <h2>AI와 함께 만드는<br>첫 번째 웹앱</h2>
+    <div class="sub">바이브코딩 5일 과정 · Claude Code</div>
+    ${motif}
+  </div>
+  <div class="slide content-slide">
+    <div class="hd"><h3>로또 추첨기 만들기</h3><img class="logo-s" src="${A}sig-h-ko.png" alt=""></div>
+    <div class="cols">
+      <div class="l">
+        <div class="pt"><span class="n">1</span><span>Claude Code에 원하는 것을 말로 설명해요</span></div>
+        <div class="pt"><span class="n">2</span><span>만들어진 코드를 브라우저에서 열어 봐요</span></div>
+        <div class="pt"><span class="n">3</span><span>마음에 안 들면 다시 요청해요</span></div>
+        <div class="prompt"><b>프롬프트 예시</b>"버튼을 누르면 1~45 중 숫자 6개를 중복 없이 뽑아서 공처럼 보여 주는 페이지를 만들어 줘"</div>
+      </div>
+      <pre class="code">${code}</pre>
+    </div>
+    <div class="footer"><span>DAY 1 · 실습 ①</span><span>바이브코딩 5일 과정</span></div>
+  </div>
+</div>
+<div class="label">② 실습 가이드 사이트 / ③ 예제 앱(두더지 잡기, 그림은 자리표시)</div>
+<div class="row">
+  <div class="guide">
+    <div class="g-top"><img src="${A}sig-h-ko.png" alt=""><span class="t">바이브코딩 실습 가이드</span>
+      <div class="days"><span class="on">1일차</span><span>2일차</span><span>3일차</span><span>4일차</span><span>5일차</span></div></div>
+    <div class="g-body">
+      <div class="g-side"><div>환경 세팅</div><div>웹 기초</div><div class="on">로또 추첨기</div><div>To-Do 앱</div><div>막혔을 때</div></div>
+      <div class="g-main">
+        <h4>로또 추첨기 만들기</h4>
+        <div class="meta">약 1시간 · 체크포인트 step-1 ~ step-3</div>
+        <div class="step">STEP 1. Claude Code에 이렇게 입력하세요</div>
+        <div class="cb"><span class="copy">복사</span>버튼을 누르면 1~45 중 숫자 6개를<br>중복 없이 뽑아서 보여 주는 index.html을 만들어 줘</div>
+        <div class="stuck"><b>막혔나요?</b> 체크포인트 <code>lotto/step-1</code> 폴더를 열고 STEP 2부터 이어서 하세요.</div>
+      </div>
+    </div>
+  </div>
+  <div class="app">
+    <h5>두더지 잡기</h5>
+    <div class="hud"><div>점수<b>12</b></div><div>남은 시간<b>18초</b></div><div>최고 기록<b>27</b></div></div>
+    <div class="grid">
+      <div class="hole"></div><div class="hole"><span class="mole">🐹</span></div><div class="hole"></div>
+      <div class="hole"></div><div class="hole"></div><div class="hole"><span class="mole">🐹</span></div>
+    </div>
+    <button class="btn">다시 시작</button>
+    <div class="note">캐릭터 그림은 확정 후 ChatGPT로 오리지널 이미지를 만들어 교체합니다.</div>
+  </div>
+</div>`;
+</script>
+</body>
+</html>

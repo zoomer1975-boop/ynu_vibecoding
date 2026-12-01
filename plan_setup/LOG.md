@@ -1,0 +1,21 @@
+# LOG
+
+## 2026-12-01 계획 작성
+- IDEA → PRD → DESIGN(시안 A) → TRD → Architecture를 거쳐 7개 phase, 28개 태스크로 나눴다.
+- 검사: 계획 파일의 YAML 필수 키, id와 파일명, 상태 값, 의존 대상, 순환·역방향 phase 의존을 확인했다. 오류 0건이다.
+- 차단 1건: phase-03-task-04 — 강사 외부 계정 준비 전에는 실연동 검증을 할 수 없다.
+- 환경 변경: 검사용으로 전역 Python에 PyYAML을 설치했다(pip). 합의의 "PC 전역 설치 안 함"에 어긋날 수 있어 사용자에게 보고한다.
+
+## 2026-12-01 하네스 준비
+- git init, 로컬 npm 도구(eslint, html-validate, js-yaml), `.venv`(python-pptx 1.0.2, PyYAML)를 준비했다.
+- 게이트 4개를 정의했다(`harness_setup/quality_gates/`).
+  - lint 규칙: ESLint, html-validate, 디자인 토큰, RLS 자물쇠, SKILL.md, 비밀 키
+  - 자체 검사: unit 7/7 PASS(fixtures로 음성·양성 확인)
+  - lint 실행: 도구 코드 대상 오류 0건, 제품 파일 없음(NO_PRODUCT_TARGETS, 종료 코드 3)
+- e2e는 처음에 Playwright로 만들어 smoke 3/3 PASS를 확인했다. 그 뒤 사용자 지정에 따라 **ego lite로 교체**했고, Playwright 패키지는 제거했다.
+  - ego e2e smoke 5/5 PASS
+  - 일부러 실패하는 스펙에서 종료 코드 1과 실패 스크린샷 생성을 확인했다
+  - db 스펙이 없을 때 종료 코드 3을 확인했다
+- task_validation 경로를 확인했다. 새 `claude -p --no-session-persistence`(haiku) 세션이 저장소를 읽고 plan_setup 파일 수 38개를 정확히 보고했다.
+- e2e 작성 중 lint가 실제 문제를 잡아 고쳤다: 테스트 파일 안의 비밀 키 형태 문자열, 브라우저 전역 선언 누락.
+- 남은 것: 전역 PyYAML 설치 건은 사용자 답변 대기. 이후 Python 작업은 `.venv`만 쓴다.

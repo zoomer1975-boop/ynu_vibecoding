@@ -1,0 +1,20 @@
+{
+  "name": "vibe-coding-lecture",
+  "private": true,
+  "type": "module",
+  "description": "바이브코딩 5일 강의 산출물(예제·가이드·슬라이드)과 검증 하네스",
+  "scripts": {
+    "lint": "node tests/lint/run-lint.mjs",
+    "unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "unit:slides": ".venv\\Scripts\\python.exe tests/slides/check_slides.py",
+    "e2e": "node tests/e2e/run-e2e.mjs local",
+    "e2e:db": "node tests/e2e/run-e2e.mjs db"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "html-validate": "^11.24.0",
+    "js-yaml": "^5.5.0"
+  }
+}
