@@ -1,25 +1,137 @@
-"""unit(slides) 게이트 진입점. 상세 검사(빈 노트·글자 크기·YAML 일치)는 phase-06-task-01에서 채운다.
+"""unit(slides) 게이트: 슬라이드 덱 검사 (FR-040, FR-001, TD-006, DESIGN 시각 품질 기준).
+
+사용: python tests/slides/check_slides.py                → slides/out/day*.pptx
+      python tests/slides/check_slides.py --deck sample  → slides/out/sample.pptx (여러 번 줄 수 있음, 경로도 됨)
+검사: 장 수 1 이상 · 발표자 노트 빈 장 0 · 글자 크기(본문 24pt, 코드 18pt 이상) · section 장 차시 순서·시간이 curriculum.yaml과 일치
+글자 크기 역할은 도형 이름 접두어로 정한다(slides/layouts.py): code-* 18pt · meta-*/logo-* 제외 · 그 밖 24pt.
 종료 코드: 0 통과 · 1 문제 · 3 검사 대상 없음(통과 아님)
 """
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-decks = sorted((ROOT / "slides" / "out").glob("day*.pptx"))
-if not decks:
-    print("[slides] NO_TARGETS — slides/out/day*.pptx 가 없습니다. 통과가 아닙니다.")
-    sys.exit(3)
+OUT = ROOT / "slides" / "out"
+MIN_BODY_PT, MIN_CODE_PT = 24, 18
 
-from pptx import Presentation  # noqa: E402
 
-problems = []
-for deck in decks:
-    prs = Presentation(deck)
+def load_sessions():
+    import yaml
+
+    data = yaml.safe_load((ROOT / "curriculum" / "curriculum.yaml").read_text(encoding="utf-8"))
+    sessions = {}
+    for day in data["days"]:
+        for order, s in enumerate(day["sessions"]):
+            sessions[s["id"]] = {**s, "day": day["day"], "order": order}
+    return sessions
+
+
+def _shapes(shapes):
+    for sh in shapes:
+        if sh.shape_type == 6:  # 그룹
+            yield from _shapes(sh.shapes)
+        else:
+            yield sh
+
+
+def _min_pt(name):
+    if name.startswith(("meta-", "logo-")):
+        return None
+    return MIN_CODE_PT if name.startswith("code-") else MIN_BODY_PT
+
+
+def check_deck(path, sessions):
+    """문제 목록을 돌려준다(빈 목록이면 통과)."""
+    from pptx import Presentation
+
+    path = pathlib.Path(path)
+    prs = Presentation(path)
+    problems = []
+    if len(prs.slides) == 0:
+        problems.append(f"{path.name}: 장이 없습니다")
+    sections = []  # (장 번호, 차시 id, 제목, 시간 글자)
     for i, slide in enumerate(prs.slides, 1):
         notes = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
         if not notes:
-            problems.append(f"{deck.name} {i}장: 발표자 노트가 비어 있습니다")
-for p in problems:
-    print("[slides]", p)
-print("[slides]", "FAIL" if problems else "PASS", f"— 파일 {len(decks)}개")
-sys.exit(1 if problems else 0)
+            problems.append(f"{path.name} {i}장: 발표자 노트가 비어 있습니다")
+        sec = {}
+        for sh in _shapes(slide.shapes):
+            if sh.name.startswith("title-section:"):
+                sec["id"], sec["title"] = sh.name.split(":", 1)[1], sh.text_frame.text.strip()
+            elif sh.name == "body-hours":
+                sec["hours"] = sh.text_frame.text.strip()
+            if not sh.has_text_frame:
+                continue
+            need = _min_pt(sh.name)
+            if need is None:
+                continue
+            for p in sh.text_frame.paragraphs:
+                for r in p.runs:
+                    if not r.text.strip():
+                        continue
+                    size = r.font.size.pt if r.font.size is not None else None
+                    if size is None:
+                        problems.append(f"{path.name} {i}장 '{sh.name}': 글자 크기가 지정되지 않았습니다 — {r.text[:20]!r}")
+                    elif size < need:
+                        kind = "코드" if need == MIN_CODE_PT else "본문"
+                        problems.append(f"{path.name} {i}장 '{sh.name}': {kind} {size:g}pt < {need}pt — {r.text[:20]!r}")
+        if sec:
+            sections.append((i, sec))
+    problems += check_sections(path, sections, sessions)
+    return problems
+
+
+def check_sections(path, sections, sessions):
+    problems = []
+    ids = []
+    for i, sec in sections:
+        sid = sec.get("id")
+        cur = sessions.get(sid)
+        if cur is None:
+            problems.append(f"{path.name} {i}장: curriculum에 없는 차시 '{sid}'")
+            continue
+        ids.append(sid)
+        if sec.get("title") != cur["title"]:
+            problems.append(f"{path.name} {i}장: 차시명 '{sec.get('title')}' ≠ curriculum '{cur['title']}'")
+        m = re.fullmatch(r"([\d.]+)시간", sec.get("hours", ""))
+        if not m or float(m.group(1)) != float(cur["hours"]):
+            problems.append(f"{path.name} {i}장: {sid} 시간 '{sec.get('hours')}' ≠ curriculum {cur['hours']}시간")
+    m = re.fullmatch(r"day(\d+)", path.stem)
+    if m:
+        expected = [sid for sid, s in sessions.items() if s["day"] == int(m.group(1))]
+        if ids != expected:
+            problems.append(f"{path.name}: section 장 차시 순서가 curriculum과 다릅니다: {ids} ≠ {expected}")
+    else:
+        keys = [(sessions[s]["day"], sessions[s]["order"]) for s in ids]
+        if keys != sorted(keys) or len(set(ids)) != len(ids):
+            problems.append(f"{path.name}: section 장 차시 순서가 curriculum 순서가 아닙니다: {ids}")
+    return problems
+
+
+def resolve(arg):
+    p = pathlib.Path(arg)
+    if p.suffix == ".pptx":
+        return p if p.is_absolute() else ROOT / p
+    return OUT / f"{arg}.pptx"
+
+
+def main(argv):
+    names = [argv[i + 1] for i, a in enumerate(argv) if a == "--deck" and i + 1 < len(argv)]
+    decks = [resolve(n) for n in names] if names else sorted(OUT.glob("day*.pptx"))
+    decks = [d for d in decks if d.is_file()]
+    if not decks:
+        target = ", ".join(names) if names else "slides/out/day*.pptx"
+        print(f"[slides] NO_TARGETS — {target} 가 없습니다. 통과가 아닙니다.")
+        return 3
+    sessions = load_sessions()
+    problems = []
+    for deck in decks:
+        problems += check_deck(deck, sessions)
+    for p in problems:
+        print("[slides]", p)
+    print("[slides]", "FAIL" if problems else "PASS", f"— 파일 {len(decks)}개: {', '.join(d.name for d in decks)}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

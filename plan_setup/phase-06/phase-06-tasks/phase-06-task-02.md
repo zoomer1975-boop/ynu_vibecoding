@@ -7,6 +7,7 @@ acceptance_criteria:
   - "차시 순서·시간이 curriculum.yaml과 일치한다"
   - "빈 노트 0장"
   - "PNG 렌더링 확인 기록이 있다"
+  - "curriculum/curriculum.yaml의 1~2일차 차시 links.slides에 덱 이름과 장 범위가 채워지고 실제 pptx 장 번호와 일치한다 (unit) — FR-001 잔여(06-01에서 옮김)"
 verification: [lint, unit, e2e, task_validation]
 ---
 

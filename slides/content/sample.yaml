@@ -1,0 +1,74 @@
+# 견본 덱: 7개 레이아웃을 모두 쓴다(1일차 로또 실습 예시). 빌드: python slides/build_slides.py sample
+day: 1
+footer: DAY 1
+slides:
+  - layout: title
+    day_label: DAY 1
+    title: "AI와 함께 만드는\n첫 번째 웹앱"
+    subtitle: 바이브코딩 5일 과정 · Claude Code
+    notes: |
+      인사와 함께 오늘 목표를 한 문장으로 말한다: "오늘 집에 갈 때 내가 만든 웹앱 두 개를 들고 간다."
+      코딩을 몰라도 된다는 점을 먼저 강조한다.
+
+  - layout: section
+    session: d1-s5
+    notes: |
+      로또 차시는 1시간이다. 목표 두 개를 소리 내어 읽고, 끝날 때 직접 확인할 것은 "번호가 겹치지 않는가"라고 미리 말해 둔다.
+
+  - layout: bullets
+    title: 로또 추첨기 만들기
+    footer: 실습
+    message: 말로 설명하면 AI가 코드를 만든다
+    bullets:
+      - Claude Code에 원하는 것을 말로 설명해요
+      - 만들어진 파일을 브라우저에서 열어 봐요
+      - 마음에 안 들면 다시 요청해요
+    notes: |
+      세 단계를 손가락으로 세며 설명한다. 이 순서가 5일 내내 반복된다는 것을 알려 준다.
+      "다시 요청"은 실패가 아니라 정상 흐름이라고 말한다.
+
+  - layout: code
+    title: AI가 만든 핵심 코드
+    footer: 코드
+    caption: 겹치지 않게 뽑는 비밀은 Set이에요
+    code: |
+      // 1~45 중 겹치지 않는 6개 뽑기
+      const picked = new Set();
+      while (picked.size < 6) {
+        picked.add(Math.floor(Math.random() * 45) + 1);
+      }
+      const result = [...picked].sort((a, b) => a - b);
+    notes: |
+      코드를 외우게 하지 않는다. Set이 같은 숫자를 두 번 담지 않는다는 것만 짚는다.
+      정렬에서 (a, b) => a - b 가 없으면 10이 9보다 앞에 온다는 점은 2일차 코드 읽기에서 다시 다룬다.
+
+  - layout: practice
+    title: 직접 해 봐요 — 로또 추첨기
+    footer: 실습
+    prompt: 버튼을 누르면 1~45 중 숫자 6개를 중복 없이 뽑아서 공처럼 보여 주는 index.html을 만들어 줘
+    checkpoint: examples/01-lotto/step-1
+    guide: /day1/lotto
+    notes: |
+      프롬프트를 그대로 복사해 입력하게 한다. 15분 안에 화면이 안 나오면 체크포인트 step-1 폴더를 열어 합류하게 한다.
+      가이드 주소는 화면 아래 링크로도 안내한다.
+
+  - layout: image
+    title: 이렇게 나오면 성공
+    footer: 실습
+    image: docs/design/preview/shot-a.png
+    caption: 번호 6개가 겹치지 않고 작은 수부터 나오면 성공이에요
+    notes: |
+      시안 캡처로 완성 모습을 보여 준다(실제 실습 캡처는 가이드 작업에서 교체).
+      수강생 화면과 비교해 다른 점을 말해 보게 한다.
+
+  - layout: warning
+    title: 잠깐! 한도와 비밀 키
+    footer: 주의
+    message: 사용량 한도와 비밀 키를 꼭 기억하세요
+    bullets:
+      - 한도에 걸리면 체크포인트 폴더로 이어 가요
+      - 비밀 키는 코드·채팅·캡처 어디에도 붙이지 않아요
+      - 이상하면 바로 손을 들어 알려 주세요
+    notes: |
+      한도는 5시간 단위로 다시 채워진다. 걸렸을 때 당황하지 않도록 체크포인트로 합류하는 법을 미리 보여 준다.
+      비밀 키 이야기는 3일차 보안 차시의 예고편이다.

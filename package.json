@@ -8,7 +8,8 @@
     "unit": "node --test \"tests/unit/**/*.test.mjs\"",
     "unit:slides": ".venv\\Scripts\\python.exe tests/slides/check_slides.py",
     "e2e": "node tests/e2e/run-e2e.mjs local",
-    "e2e:db": "node tests/e2e/run-e2e.mjs db"
+    "e2e:db": "node tests/e2e/run-e2e.mjs db",
+    "unit:slides:test": ".venv\\Scripts\\python.exe -m unittest discover -s tests/slides"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

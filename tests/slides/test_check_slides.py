@@ -1,0 +1,120 @@
+"""check_slides.py·build_slides.py 음성 확인 (FR-040, phase-06-task-01).
+
+실행: .venv\\Scripts\\python.exe -m unittest discover -s tests/slides -v
+"""
+import pathlib
+import sys
+import tempfile
+import unittest
+
+from pptx.util import Pt
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(ROOT / "slides")]
+import build_slides  # noqa: E402
+import check_slides  # noqa: E402
+import layouts as L  # noqa: E402
+
+SESSIONS = check_slides.load_sessions()
+
+
+def ok_deck():
+    """검사를 통과해야 하는 최소 덱."""
+    prs = L.new_presentation()
+    L.title_slide(prs, "제목", "부제", "노트")
+    L.bullets_slide(prs, "글머리", "핵심", ["하나", "둘"], "노트", "DAY 1")
+    L.code_slide(prs, "코드", "const a = 1;", "노트", "DAY 1")
+    return prs
+
+
+class CheckSlidesTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = pathlib.Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def save(self, prs, name="t.pptx"):
+        path = self.dir / name
+        prs.save(path)
+        return path
+
+    def test_ok_deck_passes(self):
+        self.assertEqual(check_slides.check_deck(self.save(ok_deck()), SESSIONS), [])
+
+    def test_empty_notes_fails(self):
+        prs = ok_deck()
+        prs.slides[1].notes_slide.notes_text_frame.text = "  "
+        problems = check_slides.check_deck(self.save(prs), SESSIONS)
+        self.assertTrue(any("2장: 발표자 노트가 비어" in p for p in problems), problems)
+
+    def test_body_20pt_fails(self):
+        prs = ok_deck()
+        body = next(sh for sh in prs.slides[1].shapes if sh.name == "body-item-1")
+        body.text_frame.paragraphs[0].runs[0].font.size = Pt(20)
+        problems = check_slides.check_deck(self.save(prs), SESSIONS)
+        self.assertTrue(any("본문 20pt < 24pt" in p for p in problems), problems)
+
+    def test_code_16pt_fails_but_18pt_passes(self):
+        prs = ok_deck()
+        run = next(sh for sh in prs.slides[2].shapes if sh.name == "code-block").text_frame.paragraphs[0].runs[0]
+        run.font.size = Pt(18)
+        self.assertEqual(check_slides.check_deck(self.save(prs, "a.pptx"), SESSIONS), [])
+        run.font.size = Pt(16)
+        problems = check_slides.check_deck(self.save(prs, "b.pptx"), SESSIONS)
+        self.assertTrue(any("코드 16pt < 18pt" in p for p in problems), problems)
+
+    def test_unsized_run_fails(self):
+        prs = ok_deck()
+        prs.slides[1].shapes.add_textbox(0, 0, 100, 100).text_frame.text = "크기 없음"
+        problems = check_slides.check_deck(self.save(prs), SESSIONS)
+        self.assertTrue(any("지정되지 않았습니다" in p for p in problems), problems)
+
+    def test_section_hours_mismatch_fails(self):
+        prs = ok_deck()
+        L.section_slide(prs, "d1-s5", "로또", 2, ["목표"], "노트", "DAY 1")  # curriculum은 1시간
+        problems = check_slides.check_deck(self.save(prs), SESSIONS)
+        self.assertTrue(any("d1-s5 시간" in p for p in problems), problems)
+
+    def test_day_deck_section_order_fails(self):
+        prs = L.new_presentation()
+        for sid in ("d1-s2", "d1-s1"):
+            s = SESSIONS[sid]
+            L.section_slide(prs, sid, s["title"], s["hours"], s["goals"], "노트", "DAY 1")
+        problems = check_slides.check_deck(self.save(prs, "day1.pptx"), SESSIONS)
+        self.assertTrue(any("차시 순서가 curriculum과 다릅니다" in p for p in problems), problems)
+
+
+class BuildSlidesTest(unittest.TestCase):
+    def spec(self, **extra):
+        slide = {"layout": "bullets", "title": "t", "message": "m", "bullets": ["a"], "notes": "n"}
+        slide.update(extra)
+        return {"day": 1, "slides": [slide]}
+
+    def test_valid_spec(self):
+        self.assertEqual(build_slides.validate("sample", self.spec(), SESSIONS), [])
+
+    def test_empty_notes_fails_build(self):
+        errors = build_slides.validate("sample", self.spec(notes=""), SESSIONS)
+        self.assertTrue(any("notes" in e for e in errors), errors)
+
+    def test_too_many_bullets_fails_build(self):
+        errors = build_slides.validate("sample", self.spec(bullets=["a", "b", "c", "d"]), SESSIONS)
+        self.assertTrue(any("3개 이하" in e for e in errors), errors)
+
+    def test_section_order_and_hours_fail_build(self):
+        spec = {"day": 1, "slides": [
+            {"layout": "section", "session": "d1-s5", "notes": "n"},
+            {"layout": "section", "session": "d1-s1", "hours": 2, "notes": "n"},
+        ]}
+        errors = build_slides.validate("sample", spec, SESSIONS)
+        self.assertTrue(any("시간" in e for e in errors), errors)
+        self.assertTrue(any("순서" in e for e in errors), errors)
+        errors = build_slides.validate("day1", spec, SESSIONS)
+        self.assertTrue(any("curriculum과 다릅니다" in e for e in errors), errors)
+
+
+if __name__ == "__main__":
+    unittest.main()

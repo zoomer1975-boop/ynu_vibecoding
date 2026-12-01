@@ -1,0 +1,159 @@
+{
+  "project": "local",
+  "base": "http://127.0.0.1:4173",
+  "specs": [
+    "harness-smoke.ego.mjs",
+    "lotto.ego.mjs",
+    "mole.ego.mjs",
+    "todo.ego.mjs"
+  ],
+  "pass": 24,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "suite": "harness-smoke",
+      "title": "정적 서버가 저장소 파일을 http로 서비스하고 ego lite가 화면을 그린다",
+      "status": "pass",
+      "ms": 1423
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "오류 수집기가 스크립트 오류와 없는 파일을 잡는다",
+      "status": "pass",
+      "ms": 1033
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "브라우저 로그 오류(네트워크 404 등)도 잡는다",
+      "status": "pass",
+      "ms": 1402
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "390px 폭에서 가로 넘침을 감지한다",
+      "status": "pass",
+      "ms": 1828
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "가짜 Supabase 모드: config.js 교체와 요청 기록·실패 응답",
+      "status": "pass",
+      "ms": 1179
+    },
+    {
+      "suite": "harness-smoke",
+      "title": "정적 서버는 .env.local을 내주지 않는다",
+      "status": "pass",
+      "ms": 405
+    },
+    {
+      "suite": "lotto",
+      "title": "step-1: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 1445
+    },
+    {
+      "suite": "lotto",
+      "title": "step-2: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 1075
+    },
+    {
+      "suite": "lotto",
+      "title": "step-3: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 1115
+    },
+    {
+      "suite": "lotto",
+      "title": "final: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 1193
+    },
+    {
+      "suite": "lotto",
+      "title": "final: 390px 폭에서 추첨·기록 5회 후에도 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 1594
+    },
+    {
+      "suite": "mole",
+      "title": "step-1: 오류 없이 열리고 구멍 9개, 두더지를 클릭하면 점수가 오른다",
+      "status": "pass",
+      "ms": 1410
+    },
+    {
+      "suite": "mole",
+      "title": "step-2: 시작 → 점수 증가 → 시간 끝 종료 화면 → 종료 후 클릭 무시 → 다시 시작 초기화",
+      "status": "pass",
+      "ms": 4345
+    },
+    {
+      "suite": "mole",
+      "title": "step-3: 시작 → 점수 증가 → 시간 끝 종료 화면 → 종료 후 클릭 무시 → 다시 시작 초기화",
+      "status": "pass",
+      "ms": 4418
+    },
+    {
+      "suite": "mole",
+      "title": "final: 시작 → 점수 증가 → 시간 끝 종료 화면 → 종료 후 클릭 무시 → 다시 시작 초기화",
+      "status": "pass",
+      "ms": 4585
+    },
+    {
+      "suite": "mole",
+      "title": "final: 기본 게임 시간은 30초",
+      "status": "pass",
+      "ms": 1163
+    },
+    {
+      "suite": "mole",
+      "title": "final: 390px 폭에서 게임 중에도 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 4435
+    },
+    {
+      "suite": "todo",
+      "title": "step-1: 콘솔 오류 없이 열리고 [추가]로 목록에 보인다",
+      "status": "pass",
+      "ms": 1434
+    },
+    {
+      "suite": "todo",
+      "title": "step-2: 빈 입력·공백 입력은 [추가]·엔터 모두 목록을 바꾸지 않는다",
+      "status": "pass",
+      "ms": 1213
+    },
+    {
+      "suite": "todo",
+      "title": "step-3: 빈 입력·공백 입력은 [추가]·엔터 모두 목록을 바꾸지 않는다",
+      "status": "pass",
+      "ms": 1268
+    },
+    {
+      "suite": "todo",
+      "title": "step-3: 추가 → 완료 체크 → 삭제가 화면에 반영된다",
+      "status": "pass",
+      "ms": 1412
+    },
+    {
+      "suite": "todo",
+      "title": "final: 추가 → 완료 체크 → 삭제가 화면에 반영된다",
+      "status": "pass",
+      "ms": 1348
+    },
+    {
+      "suite": "todo",
+      "title": "final: 빈 입력이면 [추가]가 꺼지고, 공백 엔터는 무시하며, 남은 개수가 바뀐다",
+      "status": "pass",
+      "ms": 1404
+    },
+    {
+      "suite": "todo",
+      "title": "final: 390px 폭에서 긴 할 일이 있어도 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 1280
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 - **명령**
   - `npm run unit`: `node --test "tests/unit/**/*.test.mjs"`
   - 특정 파일만: `node --test tests/unit/lotto.test.mjs`
-  - 슬라이드: `npm run unit:slides` (`.venv` Python, `tests/slides/check_slides.py`)
+  - 슬라이드: `npm run unit:slides` (`.venv` Python, `tests/slides/check_slides.py`, 견본은 `-- --deck sample`), 검사기 음성 확인: `npm run unit:slides:test`
 - **방법:** `tests/support/load-script.mjs`가 빌드 없는 `script.js`를 Node `vm`에 불러와 순수 함수만 호출한다. 화면 연결 코드는 `DOMContentLoaded` 안에 있어야 한다(ARCHITECTURE §3).
 - **통과 조건:** 해당 태스크의 테스트 파일이 있고, 1건 이상 실행되고, fail 0건이다. 테스트 0건, 전부 skip, 슬라이드 `NO_TARGETS`(종료 코드 3)는 **통과가 아니다**.
 - **태스크별 추가 위치:** 예제마다 `tests/unit/<예제>.test.mjs`를 만든다. 예: `lotto.test.mjs`는 1,000회 추첨 조건을 검사한다. 커리큘럼은 `curriculum.test.mjs`(일차별 6시간)에서 검사한다.
