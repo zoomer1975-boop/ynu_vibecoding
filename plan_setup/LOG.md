@@ -40,3 +40,5 @@
   - lint 결과: ESLint 도구 코드 11개, 오류 0건. 제품 파일이 아직 없어 종료 코드 3(NO_PRODUCT_TARGETS)이 나왔고, 이 태스크에서는 해당 없음으로 본다.
   - 독립 검증 탭을 띄웠다.
 - phase-01-task-03 워커를 배정했다.
+
+- phase-01-task-01 **completed**: 독립 검증 PASS(3/3, 증거 harness_setup/evidence/phase-01-task-01/validation.md). 이어서 01-02와 02-01 워커를 배정한다.
