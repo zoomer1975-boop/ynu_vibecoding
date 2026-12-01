@@ -1,21 +1,92 @@
-// NFR-008: 모든 create table 뒤에 같은 파일 안에서 그 테이블의 RLS를 켠다.
-// 시연 전용 파일은 첫 줄에 "-- DEMO-ONLY: RLS-UNLOCKED" 표시가 있을 때만 예외로 둔다.
+// NFR-008: create table 바로 다음 SQL 문장이 그 테이블의 enable row level security여야 한다(사이에는 주석·공백만).
+// 대상: create [unlogged] table [if not exists] …, create table … partition of …
+// 임시 테이블(temp/temporary)은 public이 아닌 세션 전용 pg_temp 스키마에 생겨 API로 노출되지 않으므로 제외한다.
+// 시연 예외: 파일 경로가 supabase/demo-unlocked.sql이고 첫 줄이 DEMO_MARK일 때만. 다른 파일의 표시는 문제로 보고한다.
 export const DEMO_MARK = "-- DEMO-ONLY: RLS-UNLOCKED";
+export const DEMO_FILE = "supabase/demo-unlocked.sql";
+
+const CREATE_RE = /^create\s+(?:(?:global|local)\s+)?(?:(temp|temporary|unlogged)\s+)?table\s+(?:if\s+not\s+exists\s+)?([\w."]+)/i;
+const ENABLE_RE = /^alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([\w."]+)\s+enable\s+row\s+level\s+security\b/i;
 
 function norm(name) {
   return name.replace(/"/g, "").replace(/^public\./i, "").toLowerCase();
 }
 
-export function checkRlsSql(sqlText, fileLabel = "sql") {
-  const problems = [];
-  if (sqlText.trimStart().startsWith(DEMO_MARK)) return { problems, skipped: true, tables: [] };
-  const noComments = sqlText.replace(/--[^\n]*/g, "");
-  const created = [...noComments.matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?([\w."]+)/gi)].map((m) => norm(m[1]));
-  const enabled = new Set(
-    [...noComments.matchAll(/alter\s+table\s+(?:only\s+)?([\w."]+)\s+enable\s+row\s+level\s+security/gi)].map((m) => norm(m[1])),
-  );
-  for (const t of created) {
-    if (!enabled.has(t)) problems.push(`${fileLabel}: 테이블 ${t}에 enable row level security가 없습니다 (자물쇠 열림)`);
+// 세미콜론으로 문장을 나눈다. 주석은 공백으로 바꾸고, 문자열·따옴표 이름·$태그$ 블록 안의 세미콜론은 경계로 보지 않는다.
+export function splitSqlStatements(sql) {
+  const out = [];
+  let cur = "";
+  let i = 0;
+  const n = sql.length;
+  while (i < n) {
+    const c = sql[i];
+    const d = sql[i + 1];
+    if (c === "-" && d === "-") {
+      const j = sql.indexOf("\n", i);
+      i = j < 0 ? n : j;
+      cur += " ";
+    } else if (c === "/" && d === "*") {
+      let depth = 1;
+      i += 2;
+      while (i < n && depth) {
+        if (sql.startsWith("/*", i)) depth++;
+        else if (sql.startsWith("*/", i)) depth--;
+        else {
+          i++;
+          continue;
+        }
+        i += 2;
+      }
+      cur += " ";
+    } else if (c === "'" || c === '"') {
+      let j = i + 1;
+      while (j < n && !(sql[j] === c && sql[j + 1] !== c)) j += sql[j] === c ? 2 : 1;
+      cur += sql.slice(i, j + 1);
+      i = j + 1;
+    } else if (c === "$" && /^\$(?:[A-Za-z_]\w*)?\$/.test(sql.slice(i, i + 64))) {
+      const tag = sql.slice(i).match(/^\$(?:[A-Za-z_]\w*)?\$/)[0];
+      const end = sql.indexOf(tag, i + tag.length);
+      const j = end < 0 ? n : end + tag.length;
+      cur += sql.slice(i, j);
+      i = j;
+    } else if (c === ";") {
+      out.push(cur);
+      cur = "";
+      i++;
+    } else {
+      cur += c;
+      i++;
+    }
   }
-  return { problems, skipped: false, tables: created };
+  out.push(cur);
+  return out.map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+
+export function checkRlsSql(sqlText, filePath = "sql") {
+  const problems = [];
+  const path = String(filePath).replace(/\\/g, "/").replace(/^\.\//, "");
+  const text = sqlText.charCodeAt(0) === 0xfeff ? sqlText.slice(1) : sqlText;
+  const firstLine = text.split(/\r?\n/)[0].trimEnd();
+  if (path === DEMO_FILE && firstLine === DEMO_MARK) return { problems, skipped: true, tables: [] };
+  if (text.includes(DEMO_MARK)) {
+    problems.push(`${path}: 시연 예외 표시(${DEMO_MARK})는 ${DEMO_FILE}의 첫 줄에서만 쓸 수 있습니다`);
+  }
+
+  const st = splitSqlStatements(text);
+  const tables = [];
+  const enabledAnywhere = new Set(st.map((s) => s.match(ENABLE_RE)).filter(Boolean).map((m) => norm(m[1])));
+  st.forEach((s, i) => {
+    const m = s.match(CREATE_RE);
+    if (!m || /^temp/i.test(m[1] ?? "")) return;
+    const t = norm(m[2]);
+    tables.push(t);
+    const next = st[i + 1]?.match(ENABLE_RE);
+    if (next && norm(next[1]) === t) return;
+    if (!enabledAnywhere.has(t)) problems.push(`${path}: 테이블 ${t}에 enable row level security가 없습니다 (자물쇠 열림)`);
+    else
+      problems.push(
+        `${path}: 테이블 ${t}의 create table 바로 다음 문장이 enable row level security가 아닙니다 (다음 문장: "${(st[i + 1] ?? "").slice(0, 60)}")`,
+      );
+  });
+  return { problems, skipped: false, tables };
 }

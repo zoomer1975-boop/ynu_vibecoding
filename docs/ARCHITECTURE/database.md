@@ -11,7 +11,7 @@
   select tablename, rowsecurity from pg_tables where schemaname = 'public';
   -- 모든 행이 true 여야 한다
   ```
-- 위험 시연용 `supabase/demo-unlocked.sql`은 강사 시연 전용이다. 정리 단계에서 테이블을 지운다. lint 검사에서 이 파일만 예외로 둔다(파일 머리에 시연 전용 표시).
+- 위험 시연용 `supabase/demo-unlocked.sql`은 강사 시연 전용이다. 정리 단계에서 테이블을 지운다. lint 검사는 경로가 `supabase/demo-unlocked.sql`이고 첫 줄이 `-- DEMO-ONLY: RLS-UNLOCKED`일 때만 이 파일을 예외로 둔다. 다른 파일에 이 표시를 붙이면 lint가 실패한다.
 
 ## 3일차 실습 (`schema.sql`)
 
