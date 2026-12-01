@@ -12,7 +12,7 @@
   - phase-05-task-02·03: 구현 끝(809e4cb). 빌드·lint·unit 통과. 조정자 e2e(docs-site)와 묶음 검증은 ego가 비면 진행
   - phase-03-task-03: 워커 263cf1cd(ego e2e 직접 실행 허용)
   - phase-06-task-03: 워커 1d3dc6cb(PowerPoint 렌더는 다른 렌더와 겹치지 않게 대기·재시도)
-  - phase-04-task-01: 워커 36f983dc(ego e2e는 포트 4173이 비어 있을 때만)
+  - phase-04-task-01: 구현 끝. lint PASS, e2e 10/10. 05-02·03과 묶어 검증할 예정(ego가 비면)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
