@@ -12,7 +12,6 @@
   - phase-05-task-02·03: 구현 끝(809e4cb). 빌드·lint·unit 통과. 조정자 e2e(docs-site)와 묶음 검증은 ego가 비면 진행
   - phase-03-task-03: 워커 263cf1cd(ego e2e 직접 실행 허용)
   - phase-04-task-03: 워커 d63b96bb(롤링페이퍼 완성본. static-server는 03-03이 수정 중이라 수정 금지)
-  - phase-06-task-03: 구현 끝(037ed74). 검증 탭 ccde16c6(PowerPoint)
   - phase-04-task-06: 워커 d08afb6f(demo/harness-demo, 대본, 리허설 측정)
   - phase-04-task-01: 구현 끝. lint PASS, e2e 10/10. 05-02·03과 묶어 검증할 예정(ego가 비면)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01

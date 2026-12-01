@@ -22,4 +22,5 @@ verification: [lint, unit, task_validation]
   - 터미널 실행 예시가 없음
   - 렌더 시트 일부가 수정 전 버전
 - 06-03 추가: day3 랭킹 실습 장의 체크포인트·프롬프트는 05-mole-ranking README가 나오기 전에 script.js만 보고 짐작해 썼으므로 README와 맞춘다. warning 장 message를 목록으로 넘기는 방식을 layouts 공식 형식으로 정리할지 결정한다.
+- 06-03 검증 참고(수정 필수): day3 45장 "남의 기록이 안 보인다"(scores는 누구나 조회) 문구 수정, 35장 Console 코드는 supabase.createClient로 새 클라이언트를 만들고 대상은 본인 외 특정 1행으로 좁히며 기대 결과를 "0행 또는 권한 거부(42501)"로, 13장 화면에 삭제 정책·A 행 insert를 보이게.
 - 범위: slides/content/day1.yaml·day2.yaml·day3.yaml, slides/out/day1·2.pptx, 증거. 가이드 1~3일차 페이지(05-04)의 프롬프트 원문과 맞춘다.
