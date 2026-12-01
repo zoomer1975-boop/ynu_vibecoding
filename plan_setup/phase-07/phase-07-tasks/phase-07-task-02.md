@@ -1,6 +1,6 @@
 ---
 id: phase-07-task-02
-status: in_progress
+status: completed
 phase: "07"
 depends_on: [phase-05-task-04, phase-05-task-05, phase-06-task-02, phase-06-task-03, phase-06-task-04, phase-06-task-05, phase-07-task-01]
 acceptance_criteria:
