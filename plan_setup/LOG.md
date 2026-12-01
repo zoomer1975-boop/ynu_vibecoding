@@ -42,3 +42,5 @@
 - phase-01-task-03 워커를 배정했다.
 
 - phase-01-task-01 **completed**: 독립 검증 PASS(3/3, 증거 harness_setup/evidence/phase-01-task-01/validation.md). 이어서 01-02와 02-01 워커를 배정한다.
+- phase-01-task-03 구현 결과: Claude Design은 Pro에서 사용 가능하고, 사용량은 Claude Code와 공유하며, Export와 "Handoff to Claude Code"로 결과를 넘길 수 있음(공식 지원 문서로 확인). claude.ai/design 단독 사이트는 2026-12-14에 닫혀서 가이드에는 대화·Artifacts 경로를 쓴다. overview §8 사람 확인 문구는 조정자가 맞췄다. 독립 검증을 배정했다.
+- phase-02-task-02 워커를 배정했다.

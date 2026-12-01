@@ -10,7 +10,8 @@
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중 (워커 3/3)
   - phase-01-task-02: 워커 f194dd65(Opus 5.5). 범위는 curriculum/**, tests/unit/curriculum.test.mjs
-  - phase-01-task-03: 워커 e15eb880(Opus 5.5). 범위는 docs/TRD.md TD-010·OQ-104, overview §9
+  - phase-01-task-03: 구현 끝(df26778). 검증 탭 5a76a968(Sonnet 5.5)이 판정 중
+  - phase-02-task-02: 워커 69039756(Opus 5.5). 범위는 examples/02-todo/**, tests/unit/todo.test.mjs, tests/e2e/todo.ego.mjs
   - phase-02-task-01: 워커 5dec85bf(Opus 5.5). 범위는 examples/01-lotto/**, tests/unit/lotto.test.mjs, tests/e2e/lotto.ego.mjs. e2e는 조정자가 직렬로 실행
 - 완료: phase-01-task-01 (c2f42c0)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
