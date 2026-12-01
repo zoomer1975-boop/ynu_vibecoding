@@ -8,13 +8,13 @@
 - 마지막 검증: 계획 파일 28개의 YAML 필수 키, id와 파일명 일치, 의존 대상 존재, 순환·역방향 phase 의존 0건 (2026-12-01)
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
-- 진행 중
-  - phase-02-task-01: 첫 독립 검증 FAIL(favicon 404 콘솔 오류, e2e 수집기가 놓침). 01cb2ec에서 예제 아이콘 지정, lint 규칙, e2e 브라우저 로그 수집을 고쳤다. 재검증 대기(ego 자리 필요)
-  - phase-02-task-02: 01cb2ec 커밋. lint PASS, unit 9/9, e2e 7/7(하네스 수정 후). 독립 검증 대기(ego 자리 필요)
-  - phase-02-task-03: 워커 1b67aeee가 e2e 선택자 오류(#board .hole 여러 개 일치)를 고치는 중. e2e는 워커가 직접 실행(무거운 작업 자리 점유)
-  - phase-03-task-01: 01cb2ec 커밋. 검증 탭 816ed36c 판정 중(ego 안 씀)
-  - phase-05-task-01: 워커 70ca7081(Opus 5.5). 범위는 docs-site/**, .github/workflows/docs.yml, tests/·docs-site.*
-  - phase-06-task-01: 워커 8e829ffd(Opus 5.5). 범위는 slides/**, tests/slides/**
+- 진행 중 (기준 커밋 e742153)
+  - phase-02-task-01·02·03: 게이트 통과(lint PASS, unit, e2e 24/24). 묶음 검증 탭 680e8bdb(Sonnet 5.5, ego 사용)가 태스크별로 판정 중
+  - phase-03-task-01: 검증 탭 816ed36c 판정 중
+  - phase-06-task-01: 구현 끝(e742153). sample 7장 렌더 확인, 검사기 음성 11건 OK. 검증은 ego 검증이 끝난 뒤 배정(PowerPoint도 무거운 작업)
+  - phase-05-task-01: 워커 70ca7081
+  - phase-04-task-02: 워커 68c6dec4. 범위는 examples/07-skill-sample/**. claude -p 실험 2회
+  - phase-04-task-05: 워커 5f402c95. 범위는 examples/capstone/ops/**
 - 완료: phase-01 전체(01-01, 01-02, 01-03)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
 - 다음 행동: 워커 결과를 회수해 게이트를 다시 돌리고 검증 탭을 띄운다. 자리가 나면 02-02, 02-03, 03-01 순서로 배정한다

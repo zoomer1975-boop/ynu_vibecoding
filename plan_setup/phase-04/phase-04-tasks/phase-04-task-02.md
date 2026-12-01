@@ -1,6 +1,6 @@
 ---
 id: phase-04-task-02
-status: pending
+status: in_progress
 phase: "04"
 depends_on: [phase-01-task-01]
 acceptance_criteria:
