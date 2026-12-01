@@ -8,9 +8,11 @@
 - 마지막 검증: 계획 파일 28개의 YAML 필수 키, id와 파일명 일치, 의존 대상 존재, 순환·역방향 phase 의존 0건 (2026-12-01)
 - 하네스: [HARNESS](../harness_setup/HARNESS.md). e2e는 ego lite(사용자 지정). 게이트 자체 검사 통과, 제품 검사는 미활성
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
-- 진행 중
-  - phase-01-task-01: 구현은 조정자가 함(커밋 112b257). 독립 검증 탭 ed440f7a(Sonnet 5.5)가 판정 중
-  - phase-01-task-03: 워커 탭 e15eb880(Opus 5.5)가 작업 중. 수정 범위는 docs/TRD.md TD-010·OQ-104, overview §9
+- 진행 중 (워커 3/3)
+  - phase-01-task-02: 워커 f194dd65(Opus 5.5). 범위는 curriculum/**, tests/unit/curriculum.test.mjs
+  - phase-01-task-03: 워커 e15eb880(Opus 5.5). 범위는 docs/TRD.md TD-010·OQ-104, overview §9
+  - phase-02-task-01: 워커 5dec85bf(Opus 5.5). 범위는 examples/01-lotto/**, tests/unit/lotto.test.mjs, tests/e2e/lotto.ego.mjs. e2e는 조정자가 직렬로 실행
+- 완료: phase-01-task-01 (c2f42c0)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
-- 다음 행동: 01-01이 PASS면 01-02, 02-01, 02-02를 배정한다(워커 상한 3)
+- 다음 행동: 워커 결과를 회수해 게이트를 다시 돌리고 검증 탭을 띄운다. 자리가 나면 02-02, 02-03, 03-01 순서로 배정한다
 - 누적 시도·예산: 아직 사용 없음
