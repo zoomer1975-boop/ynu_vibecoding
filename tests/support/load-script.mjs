@@ -14,6 +14,8 @@ export function loadScript(path, extraGlobals = {}) {
     clearTimeout,
     setInterval,
     clearInterval,
+    URLSearchParams,
+    URL,
     document: { addEventListener: noop, querySelector: () => null, getElementById: () => null },
     window: { addEventListener: noop },
     localStorage: { getItem: () => null, setItem: noop, removeItem: noop },

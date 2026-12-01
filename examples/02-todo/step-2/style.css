@@ -1,0 +1,65 @@
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 단계 2: 기본 모양만. 완성된 디자인은 final에서 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  color: var(--yu-blue);
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--yu-gray);
+  border-radius: var(--radius);
+}
+
+.add-row button {
+  padding: 10px 16px;
+  font: inherit;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.todo-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--yu-beige);
+}

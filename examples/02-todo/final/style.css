@@ -1,0 +1,180 @@
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 디자인 시안 A: 흰 바탕, YU Blue 제목·버튼, 위쪽 Sky Blue 띠 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  border-top: 6px solid var(--yu-sky);
+}
+
+/* 최대 폭 640px, 가운데 정렬 */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--yu-blue);
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+/* 화면에는 숨기지만 화면 읽기 프로그램은 읽는 라벨 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* min-width: 0 이 있어야 좁은 화면에서 입력창이 줄어들어 가로 스크롤이 생기지 않는다 */
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--yu-gray);
+  border-radius: var(--radius);
+}
+
+.add-row input:focus-visible {
+  outline: 2px solid var(--yu-sky);
+  border-color: var(--yu-sky);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  padding: 12px 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+
+.primary:disabled {
+  background: var(--yu-gray);
+  cursor: not-allowed;
+}
+
+/* 남은 할 일 개수 칩 */
+.summary {
+  display: inline-block;
+  margin: 20px 0 0;
+  padding: 6px 14px;
+  background: var(--surface);
+  border: 1px solid var(--yu-beige);
+  border-radius: var(--radius);
+}
+
+.summary strong {
+  color: var(--yu-blue);
+  font-size: 18px;
+}
+
+.todo-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--yu-beige);
+}
+
+.todo-item label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.todo-toggle {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--yu-blue);
+}
+
+/* 띄어쓰기 없는 긴 글자도 줄바꿈해서 가로로 넘치지 않게 한다 */
+.todo-text {
+  overflow-wrap: anywhere;
+}
+
+/* 완료한 할 일은 취소선과 흐린 글자 */
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-delete {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  color: var(--danger);
+  background: var(--bg);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}
+
+.todo-delete:hover {
+  color: #FFFFFF;
+  background: var(--danger);
+}
+
+.empty {
+  margin: 24px 0 0;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: var(--radius);
+}

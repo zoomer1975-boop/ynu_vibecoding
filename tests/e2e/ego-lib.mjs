@@ -26,6 +26,7 @@ export const expect = {
 
 export function createHelpers(page) {
   const url = (p) => new URL(p, CTX.baseURL).toString();
+  let logErrors = [];
   return {
     url,
     // 서버 제어(/__mode, /__requests, /__reset)
@@ -34,11 +35,24 @@ export function createHelpers(page) {
       return r.json();
     },
     async goto(p) {
+      await page.events(); // 이전 페이지의 브라우저 로그는 버린다
+      logErrors = [];
       await page.goto(url(p));
       await page.waitForLoadState();
+      await page.waitForTimeout(300); // favicon 같은 자동 요청의 결과 로그를 기다린다
     },
+    // 페이지 안 수집기(스크립트 오류·console.error·리소스 실패) + 브라우저 로그(CDP Log: 네트워크 404, favicon 등)
+    // 브라우저 로그는 마지막 goto 이후 것만 모은다.
     async errors() {
-      return page.evaluate(() => window.__e2eErrors || ["error-hook-missing"]);
+      const inPage = await page.evaluate(() => window.__e2eErrors || ["error-hook-missing"]);
+      const events = await page.events();
+      for (const e of events) {
+        // 사용자 브라우저 확장 프로그램(chrome-extension://)이 남기는 로그는 페이지 오류가 아니므로 제외
+        if (e.method === "Log.entryAdded" && e.params?.entry?.level === "error" && !String(e.params.entry.url || "").startsWith("chrome-extension://")) {
+          logErrors.push(`log(${e.params.entry.source}): ${e.params.entry.text}${e.params.entry.url ? " " + e.params.entry.url : ""}`);
+        }
+      }
+      return [...inPage, ...logErrors];
     },
     async setViewport(width, height = 900) {
       await page.cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 });
@@ -72,6 +86,9 @@ export async function suite(name, define) {
   const task = await taskSpace(`e2e ${CTX.spec} ${Date.now()}`);
   const page = task.page("p1");
   try {
+    // 브라우저 로그(Log.entryAdded)를 받으려면 ego의 자동화 숨김을 끈다(로컬 테스트 서버만 대상이므로 감지돼도 무방)
+    await page.cdp("egoAutomated.disable");
+    await page.cdp("Log.enable");
     await page.cdp("Page.enable");
     await page.cdp("Page.addScriptToEvaluateOnNewDocument", { source: ERROR_HOOK });
     const origin = new URL(CTX.baseURL).origin;

@@ -64,6 +64,11 @@ if (html.length) {
   }
 }
 
+// 2-1) 예제 페이지 아이콘 지정: 없으면 브라우저가 favicon.ico를 요청해 콘솔에 404 오류가 남는다(FR-002 콘솔 오류 0)
+for (const f of html.filter((p) => /^examples\//.test(rel(p)))) {
+  if (!/<link[^>]+rel=["']icon["']/i.test(readFileSync(f, "utf8"))) problems.push(`[html] ${rel(f)}: <link rel="icon"> 가 없습니다(favicon 404 콘솔 오류 원인)`);
+}
+
 // 3) 디자인 토큰 일치
 counts.tokens = styles.length;
 if (styles.length) {

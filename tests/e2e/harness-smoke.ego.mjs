@@ -17,6 +17,15 @@ await suite("harness-smoke", (test) => {
     expect.ok(errs.some((e) => e.startsWith("resource:")), "없는 파일 로드 실패가 잡혀야 합니다");
   });
 
+  test("브라우저 로그 오류(네트워크 404 등)도 잡는다", async ({ h, expect }) => {
+    // favicon 404는 브라우저가 출처별로 한 번만 요청해 재현이 흔들리므로 lint(<link rel="icon"> 필수)로 막고,
+    // 여기서는 페이지 스크립트의 fetch 404로 브라우저 로그 수집을 확인한다.
+    await h.goto("/tests/fixtures/fetch-404.html");
+    await new Promise((r) => setTimeout(r, 300));
+    const errs = await h.errors();
+    expect.ok(errs.some((e) => e.startsWith("log(network)") && e.includes("no-such-file.json")), "fetch 404가 브라우저 로그 오류로 잡혀야 합니다");
+  });
+
   test("390px 폭에서 가로 넘침을 감지한다", async ({ h, expect }) => {
     await h.setViewport(390);
     await h.goto("/tests/fixtures/wide-page.html");
