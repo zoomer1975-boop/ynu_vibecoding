@@ -13,9 +13,10 @@
   - phase-06-task-01: 구현 끝(e742153). sample 7장 렌더 확인, 검사기 음성 11건 OK. 검증은 ego 검증이 끝난 뒤 배정(PowerPoint도 무거운 작업)
   - phase-05-task-01: 워커 70ca7081
   - phase-04-task-02: 워커 68c6dec4. 범위는 examples/07-skill-sample/**. claude -p 실험 2회
-  - phase-04-task-05: 워커 5f402c95. 범위는 examples/capstone/ops/**
+  - phase-04-task-05: 구현 끝(96246b5). 검증 탭 9391ab99 판정 중
+  - phase-03-task-05: 워커 4f10c088. 범위는 rls-sql.mjs·run-lint.mjs(이 태스크에 한해 허용), fixtures, selftest, supabase/rls-check.mjs, supabase-sql.test, database.md 예외 문장
 - 완료: phase-01 전체, phase-03-task-01
-- 대기열: phase-03-task-05(RLS 검사 강화, 03-01 검증 보완), phase-03-task-02(02-02 완료 후)
+- 대기열: phase-03-task-02(02-02 완료 후), phase-03-task-03(02-03 완료 후), phase-04-task-06, phase-04-task-03·04
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
 - 다음 행동: 워커 결과를 회수해 게이트를 다시 돌리고 검증 탭을 띄운다. 자리가 나면 02-02, 02-03, 03-01 순서로 배정한다
 - 누적 시도·예산: 아직 사용 없음
