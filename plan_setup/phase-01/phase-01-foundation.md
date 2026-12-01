@@ -8,4 +8,4 @@
 |---|---|---|---|
 | [phase-01-task-01](phase-01-tasks/phase-01-task-01.md) | 저장소 골격과 개발 도구 | completed | - |
 | [phase-01-task-02](phase-01-tasks/phase-01-task-02.md) | 커리큘럼 원본과 시간표 문서 | in_progress | phase-01-task-01 |
-| [phase-01-task-03](phase-01-tasks/phase-01-task-03.md) | 위험 해소: Claude Design 사실 확인 (OQ-104) | in_progress | - |
+| [phase-01-task-03](phase-01-tasks/phase-01-task-03.md) | 위험 해소: Claude Design 사실 확인 (OQ-104) | completed | - |
