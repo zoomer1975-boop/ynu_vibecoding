@@ -10,4 +10,4 @@
 | [phase-06-task-02](phase-06-tasks/phase-06-task-02.md) | 1~2일차 슬라이드 내용 | completed | phase-06-task-01, phase-02-task-01, phase-02-task-02, phase-02-task-03 |
 | [phase-06-task-03](phase-06-tasks/phase-06-task-03.md) | 3일차 슬라이드 내용(RLS 경고 포함) | pending | phase-06-task-01, phase-03-task-01 |
 | [phase-06-task-04](phase-06-tasks/phase-06-task-04.md) | 4~5일차 슬라이드 내용 | pending | phase-06-task-01, phase-04-task-05, phase-04-task-06 |
-| [phase-06-task-05](phase-06-tasks/phase-06-task-05.md) | 1~2일차 슬라이드 내용 정합 보완 (06-02 검증 참고) | pending | phase-06-task-02, phase-05-task-04 |
+| [phase-06-task-05](phase-06-tasks/phase-06-task-05.md) | 1~3일차 슬라이드 내용 정합 보완 (06-02 검증 참고) | pending | phase-06-task-02, phase-06-task-03, phase-05-task-04, phase-03-task-03 |

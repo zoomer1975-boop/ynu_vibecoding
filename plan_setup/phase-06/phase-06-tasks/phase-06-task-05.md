@@ -2,15 +2,15 @@
 id: phase-06-task-05
 status: pending
 phase: "06"
-depends_on: [phase-06-task-02, phase-05-task-04]
+depends_on: [phase-06-task-02, phase-06-task-03, phase-05-task-04, phase-03-task-03]
 acceptance_criteria:
-  - "1~2일차 슬라이드의 프롬프트와 발표자 노트가 가이드(/day1/*, /day2/*)와 예제 README의 프롬프트·기대 결과와 어긋나지 않는다(노트가 말하는 동작이 슬라이드 프롬프트나 가이드 원문에 있다)"
+  - "1~3일차 슬라이드의 프롬프트와 발표자 노트가 가이드(/day1/*, /day2/*)와 예제 README의 프롬프트·기대 결과와 어긋나지 않는다(노트가 말하는 동작이 슬라이드 프롬프트나 가이드 원문에 있다)"
   - "되돌리기 장은 Esc 두 번이 입력창이 비어 있을 때 메뉴를 여는 것과 터미널 명령으로 바꾼 파일은 되돌아가지 않는다는 한계를 담는다. 설치 순서는 가이드(/setup/)와 같다"
   - "고친 덱을 다시 렌더한 시트가 harness_setup/evidence/phase-06-task-05/에 있고 check_slides가 PASS다"
 verification: [lint, unit, task_validation]
 ---
 
-# phase-06-task-05 1~2일차 슬라이드 내용 정합 보완 (06-02 검증 참고)
+# phase-06-task-05 1~3일차 슬라이드 내용 정합 보완 (06-02 검증 참고, 06-03 워커 보고 반영)
 
 - 관련 요구: FR-040, FR-002, FR-032
 - 배경: phase-06-task-02 독립 검증은 PASS였지만, 판정 밖 참고로 내용 불일치를 짚었다.
@@ -21,4 +21,5 @@ verification: [lint, unit, task_validation]
   - 설치 순서가 가이드와 다름(Git 먼저)
   - 터미널 실행 예시가 없음
   - 렌더 시트 일부가 수정 전 버전
-- 범위: slides/content/day1.yaml·day2.yaml, slides/out/day1·2.pptx, 증거. 가이드 1~3일차 페이지(05-04)의 프롬프트 원문과 맞춘다.
+- 06-03 추가: day3 랭킹 실습 장의 체크포인트·프롬프트는 05-mole-ranking README가 나오기 전에 script.js만 보고 짐작해 썼으므로 README와 맞춘다. warning 장 message를 목록으로 넘기는 방식을 layouts 공식 형식으로 정리할지 결정한다.
+- 범위: slides/content/day1.yaml·day2.yaml·day3.yaml, slides/out/day1·2.pptx, 증거. 가이드 1~3일차 페이지(05-04)의 프롬프트 원문과 맞춘다.

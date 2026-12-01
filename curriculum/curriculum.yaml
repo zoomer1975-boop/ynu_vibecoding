@@ -113,34 +113,34 @@ days:
           - 데이터베이스와 테이블이 무엇인지, 공개 키와 비밀 키가 어떻게 다른지 안다
           - RLS(자물쇠)가 꺼진 테이블은 공개 키만 있으면 누구나 읽고 지울 수 있다는 것을 시연으로 확인한다
           - 테이블을 만들 때마다 RLS를 켜고 정책을 만들도록 AI에게 요청하고, 모든 테이블이 잠겼는지 점검할 수 있다
-        links: { slides: day3, guide: /day3/supabase-security, examples: [] }
+        links: { slides: "day3:2-18", guide: /day3/supabase-security, examples: [] }
       - id: d3-s2
         title: Google OAuth
         hours: 1.5
         goals:
           - Google 계정으로 로그인하고 로그아웃하는 기능을 붙인다
           - 로그인한 사람의 이름을 화면에 보여 준다
-        links: { slides: day3, guide: /day3/google-oauth, examples: [] }
+        links: { slides: "day3:19-28", guide: /day3/google-oauth, examples: [] }
       - id: d3-s3
         title: 게임 랭킹 저장
         hours: 1.25
         goals:
           - 로그인한 사용자의 두더지 잡기 점수를 저장하고 상위 10명 랭킹을 보여 준다
           - 다른 사람의 기록은 고치거나 지울 수 없는지 자물쇠 점검으로 확인한다
-        links: { slides: day3, guide: /day3/mole-ranking, examples: [examples/05-mole-ranking] }
+        links: { slides: "day3:29-36", guide: /day3/mole-ranking, examples: [examples/05-mole-ranking] }
       - id: d3-s4
         title: To-Do DB
         hours: 1.5
         goals:
           - 할 일을 DB에 저장해 새로고침하거나 다시 로그인해도 남게 한다
           - 내 할 일이 다른 사람에게 보이지 않는지 자물쇠 점검으로 확인한다
-        links: { slides: day3, guide: /day3/todo-db, examples: [examples/04-todo-db] }
+        links: { slides: "day3:37-45", guide: /day3/todo-db, examples: [examples/04-todo-db] }
       - id: d3-s5
         title: '"어떻게 검증할까?" 연결'
         hours: 0.5
         goals:
           - AI가 만든 코드가 맞는지 어떻게 확인할지 스스로 질문해 본다
-        links: { slides: day3, guide: /day3/verification, examples: [] }
+        links: { slides: "day3:46-50", guide: /day3/verification, examples: [] }
 
   - day: 4
     title: AI 디자인, 스킬, 팀 기획
