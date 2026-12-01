@@ -2,7 +2,7 @@
 id: phase-03-task-04
 status: blocked
 phase: "03"
-depends_on: [phase-03-task-02, phase-03-task-03]
+depends_on: [phase-03-task-02, phase-03-task-03, phase-03-task-05]
 blocked_by: ["강사 Supabase 프로젝트 ① 생성·schema 적용, .env.local(URL·공개 키·테스트 사용자 A/B), Google OAuth 클라이언트, GitHub push·Pages 승인 필요"]
 acceptance_criteria:
   - "rls-check.mjs 7개 항목이 모두 기대대로 나온다(A/B 격리, 비로그인 쓰기 거부, public 테이블 rowsecurity 전부 true)"

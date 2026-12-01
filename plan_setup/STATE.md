@@ -10,12 +10,12 @@
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중 (기준 커밋 e742153)
   - phase-02-task-01·02·03: 게이트 통과(lint PASS, unit, e2e 24/24). 묶음 검증 탭 680e8bdb(Sonnet 5.5, ego 사용)가 태스크별로 판정 중
-  - phase-03-task-01: 검증 탭 816ed36c 판정 중
   - phase-06-task-01: 구현 끝(e742153). sample 7장 렌더 확인, 검사기 음성 11건 OK. 검증은 ego 검증이 끝난 뒤 배정(PowerPoint도 무거운 작업)
   - phase-05-task-01: 워커 70ca7081
   - phase-04-task-02: 워커 68c6dec4. 범위는 examples/07-skill-sample/**. claude -p 실험 2회
   - phase-04-task-05: 워커 5f402c95. 범위는 examples/capstone/ops/**
-- 완료: phase-01 전체(01-01, 01-02, 01-03)
+- 완료: phase-01 전체, phase-03-task-01
+- 대기열: phase-03-task-05(RLS 검사 강화, 03-01 검증 보완), phase-03-task-02(02-02 완료 후)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
 - 다음 행동: 워커 결과를 회수해 게이트를 다시 돌리고 검증 탭을 띄운다. 자리가 나면 02-02, 02-03, 03-01 순서로 배정한다
 - 누적 시도·예산: 아직 사용 없음
