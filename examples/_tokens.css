@@ -1,0 +1,15 @@
+/* 디자인 토큰 원본 (DESIGN 시안 A · YU 클래식). 모든 예제 style.css 맨 위에 이 :root 블록을 그대로 복사한다. */
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
