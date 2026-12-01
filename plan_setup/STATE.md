@@ -10,7 +10,8 @@
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중 (워커 3/3 + 보조 탭)
   - phase-01-task-02: 구현 끝(aa3c725). 검증 탭 753e67c5(Sonnet 5.5)가 판정 중
-  - phase-02-task-01: 워커 5dec85bf(Opus 5.5). 범위는 examples/01-lotto/**, tests/unit·e2e/lotto.*. e2e는 조정자가 직렬로 실행
+  - phase-02-task-01: 구현 끝(1e0f9cc). 조정자 게이트 lint PASS, unit 3/3, e2e 5/5. 검증 탭 982f8f14가 판정 중(ego 사용, 무거운 작업 자리 점유)
+  - phase-03-task-01: 워커 65fc77c8(Opus 5.5). 범위는 supabase/**, tests/unit/supabase-sql.test.mjs
   - phase-02-task-02: 워커 69039756(Opus 5.5). 범위는 examples/02-todo/**, tests/unit·e2e/todo.*
   - phase-02-task-03: 워커 1b67aeee(Opus 5.5). 범위는 examples/03-mole/**, tests/unit·e2e/mole.*
   - 이미지 탭 65a91b68(codex gpt-6.2-sol): assets/generated/mole/*.png 생성, prompts.md 기록

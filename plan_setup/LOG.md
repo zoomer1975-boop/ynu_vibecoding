@@ -47,3 +47,5 @@
 - phase-01-task-03 **completed**: 독립 검증 PASS(2/2). 남은 사람 확인: 대화·Artifacts 경로의 Export 메뉴를 리허설에서 확인.
 - phase-01-task-02 구현 결과: unit 10/10 PASS. 생성기를 다시 실행해도 결과가 같음(CLI e2e). 워커가 지적한 lint 범위 누락(curriculum/)은 조정자가 run-lint·eslint 설정에 추가해 고쳤다. 슬라이드 장 범위는 06-01에서 채우도록 계획에 반영했다. 독립 검증을 배정했다.
 - phase-02-task-03 워커와 두더지 이미지 탭(Codex)을 배정했다.
+- phase-02-task-01 구현 결과: 조정자가 다시 돌린 게이트 lint PASS, unit 3/3, e2e 5/5(증거 evidence/phase-02-task-01). 390px 캡처가 시안 A와 맞는 것을 눈으로 확인했다. 독립 검증을 배정했다.
+- phase-03-task-01 워커를 배정했다.
