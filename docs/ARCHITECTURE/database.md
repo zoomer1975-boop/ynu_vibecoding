@@ -73,9 +73,9 @@ grant select on public.leaderboard to anon, authenticated;
 롤링페이퍼와 퀴즈 랭킹의 테이블은 각 예시의 TRD·Plan(플러그인 흐름으로 작성)에서 확정한다. 크기 제한은 테이블 2개 이하다(FR-019).
 
 아래는 잠정 방향이다.
-- **롤링페이퍼 `messages`**
-  - 열: `id`, `user_id`(기본 `auth.uid()`), `author_name`, `content`(1~300자), `color`, `created_at`
-  - 정책: 로그인 사용자는 전체 조회 가능, 추가는 본인만, 삭제는 본인 것만
+- **롤링페이퍼 `messages`** (확정 — 정본 `supabase/capstone.sql`, 04-03)
+  - 열: `id`, `user_id`(기본 `auth.uid()`), `author_name`(1~20자), `content`(1~300자), `color`(yellow·pink·sky·mint, 기본 yellow), `created_at`
+  - 정책: 로그인 사용자는 전체 조회 가능, 추가는 본인 `user_id`로만, 삭제는 본인 것만. update 정책 없음, anon grant 없음
 - **퀴즈 `quiz_scores`**
   - 위 `scores`와 같은 형태 + `quiz_id`
   - 문제는 코드 안의 JSON으로 둔다(테이블 1개)
