@@ -88,3 +88,5 @@
 - phase-03-task-03은 워커 상한 3개(06-02·05-02·05-03 작업 중) 때문에 자리가 나면 배정한다(앞 기록의 "배정"을 정정).
 - phase-06-task-02 구현 결과: day1 44장, day2 39장, 노트 빈 장 0개. 검사기 PASS, 장 범위 검사(check_links) 추가. 렌더 83장을 축소 시트로 확인했다. 조정자가 gen-curriculum의 장 범위 표기를 "슬라이드 `day1.pptx` 2-6장"으로 고쳤다. 렌더 시트는 증거로 보존했다. 독립 검증을 배정했다.
 - phase-03-task-03 워커를 배정했다(06-02 워커 자리).
+- phase-05-task-02·03 구현 결과: 빌드·lint·unit 통과(809e4cb). 05-02는 claude CLI로 플러그인 설치 상태와 idea-brainstorm 로드를 확인했다(haiku 1회). 05-03은 공식 문서로 /rewind·Esc 두 번·Alt+V·/usage를 확인했다. e2e와 독립 검증은 ego가 비면 진행한다.
+- phase-06-task-03·04-01 워커를 배정했다. 무거운 자원(ego, PowerPoint)은 실행기의 포트 확인과 POWERPNT 확인으로 직렬화한다.
