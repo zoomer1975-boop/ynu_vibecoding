@@ -1,0 +1,42 @@
+{
+  "project": "local",
+  "base": "http://127.0.0.1:4173",
+  "specs": [
+    "lotto.ego.mjs"
+  ],
+  "pass": 5,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "suite": "lotto",
+      "title": "step-1: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 1167
+    },
+    {
+      "suite": "lotto",
+      "title": "step-2: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 927
+    },
+    {
+      "suite": "lotto",
+      "title": "step-3: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 785
+    },
+    {
+      "suite": "lotto",
+      "title": "final: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다",
+      "status": "pass",
+      "ms": 932
+    },
+    {
+      "suite": "lotto",
+      "title": "final: 390px 폭에서 추첨·기록 5회 후에도 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 1305
+    }
+  ]
+}

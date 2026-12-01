@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로또 추첨기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>로또 추첨기</h1>
+    <p class="subtitle">버튼을 누르면 1~45 중 숫자 6개를 겹치지 않게 뽑아요.</p>
+    <div id="numbers" class="numbers" aria-live="polite">
+      <p class="placeholder">아직 뽑은 번호가 없어요</p>
+    </div>
+    <button type="button" id="draw-button" class="btn">번호 뽑기</button>
+    <section class="history">
+      <div class="history-head">
+        <h2>최근 추첨 기록</h2>
+        <button type="button" id="clear-button" class="btn-ghost" disabled>기록 지우기</button>
+      </div>
+      <ol id="history-list" class="history-list"></ol>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

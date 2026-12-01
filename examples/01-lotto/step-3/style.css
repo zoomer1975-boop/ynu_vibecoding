@@ -1,0 +1,114 @@
+/* 디자인 토큰 원본 (DESIGN 시안 A · YU 클래식). 모든 예제 style.css 맨 위에 이 :root 블록을 그대로 복사한다. */
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* step-3: 번호를 공 모양으로, 번호대마다 다른 색. 추첨 기록 목록 추가 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+h1 {
+  color: var(--yu-blue);
+}
+
+h2 {
+  margin-top: 32px;
+  font-size: 18px;
+  color: var(--yu-blue);
+}
+
+.btn {
+  background: var(--yu-blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 26px;
+  font: 700 16px var(--font);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #0F2C5C;
+}
+
+.btn:disabled {
+  background: var(--yu-gray);
+  cursor: not-allowed;
+}
+
+/* 공을 가로로 늘어놓고, 화면이 좁으면 다음 줄로 넘긴다 */
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* 동그란 공 모양: 너비·높이를 같게 하고 border-radius 50% */
+.ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+}
+
+/* 번호대별 색 (1~10, 11~20, 21~30, 31~40, 41~45) */
+.ball-1 { background: #F0EC8F; color: var(--text); }
+.ball-2 { background: var(--yu-sky); }
+.ball-3 { background: var(--yu-blue); }
+.ball-4 { background: #6B6B6A; }
+.ball-5 { background: #0B612D; }
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--yu-beige);
+}
+
+/* 기록 줄의 공은 작게 */
+.history-list .ball {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
