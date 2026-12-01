@@ -32,7 +32,7 @@ const inScope = (p) => scopes.length === 0 || scopes.some((s) => rel(p) === s ||
 
 const all = walk(ROOT).filter(inScope);
 const productJs = all.filter((p) => /^(examples|demo)\//.test(rel(p)) && p.endsWith(".js"));
-const toolJs = all.filter((p) => /^(tests|supabase|slides|harness_setup)\//.test(rel(p)) && p.endsWith(".mjs"));
+const toolJs = all.filter((p) => /^(tests|supabase|slides|harness_setup|curriculum|docs-site)\//.test(rel(p)) && p.endsWith(".mjs"));
 const html = all.filter((p) => /^(examples|demo)\//.test(rel(p)) && p.endsWith(".html"));
 const styles = all.filter((p) => /^examples\//.test(rel(p)) && p.endsWith("style.css"));
 const sqls = all.filter((p) => p.endsWith(".sql"));

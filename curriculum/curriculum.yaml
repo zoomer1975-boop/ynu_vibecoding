@@ -1,0 +1,219 @@
+# 바이브코딩 5일 강의 커리큘럼 — 단일 원본 (FR-001)
+# 차시·순서·시간은 docs/PRD.md §2 표와 같다. 일차별 합계 6시간.
+# 시작·종료 시각과 쉬는 시간은 넣지 않는다(강사 관리).
+# 사람이 읽는 시간표는 `node curriculum/gen-curriculum.mjs`로 curriculum.md를 다시 만든다.
+#
+# links
+#   slides:   슬라이드 파일 이름(slides/out/<값>.pptx). 장 범위는 slides/content/<값>.yaml에서 정한다
+#   guide:    가이드 사이트 경로(overview §6). 없으면 null
+#   examples: 예제 폴더 목록(overview §2). 없으면 []
+
+days:
+  - day: 1
+    title: 시작과 첫 웹앱
+    sessions:
+      - id: d1-s1
+        title: 오리엔테이션·바이브코딩이란
+        hours: 0.5
+        goals:
+          - 바이브코딩이 무엇이고 5일 동안 무엇을 만드는지 말할 수 있다
+          - AI에게 말로 요청해 프로그램을 만드는 흐름을 이해한다
+        links: { slides: day1, guide: /, examples: [] }
+      - id: d1-s2
+        title: 환경 세팅(VS Code, Git, Node.js, Claude Code CLI 설치·로그인, 터미널 기초)
+        hours: 1.5
+        goals:
+          - 내 노트북에 VS Code, Git, Node.js, Claude Code CLI를 설치하고 로그인한다
+          - 터미널에서 폴더를 이동하고 프로그램을 실행하고 멈출 수 있다
+        links: { slides: day1, guide: /setup/, examples: [] }
+      - id: d1-s3
+        title: 프롬프트·AI 디버깅
+        hours: 0.5
+        goals:
+          - 원하는 결과가 잘 나오도록 구체적으로 요청을 쓸 수 있다
+          - 오류 메시지나 화면 캡처를 AI에게 넘겨 문제를 고칠 수 있다
+          - 사용량 한도를 확인하고 잘못된 변경을 되돌릴 수 있다
+        links: { slides: day1, guide: /prompting/, examples: [] }
+      - id: d1-s4
+        title: 웹 기초
+        hours: 0.5
+        goals:
+          - 웹페이지가 HTML(내용), CSS(모양), JS(동작)로 이루어진다는 것을 안다
+          - 내가 만든 파일을 브라우저로 열어 볼 수 있다
+        links: { slides: day1, guide: /day1/web-basics, examples: [] }
+      - id: d1-s5
+        title: 로또
+        hours: 1
+        goals:
+          - Claude Code에 요청해 버튼을 누르면 번호 6개를 뽑는 로또 추첨기를 만든다
+          - 번호가 겹치지 않고 1~45 안에서 나오는지 직접 확인한다
+        links: { slides: day1, guide: /day1/lotto, examples: [examples/01-lotto] }
+      - id: d1-s6
+        title: To-Do
+        hours: 1.5
+        goals:
+          - 할 일을 추가하고 완료 표시하고 지우는 To-Do 앱을 만든다
+          - 빈 칸을 입력하면 추가되지 않도록 AI에게 고쳐 달라고 요청할 수 있다
+        links: { slides: day1, guide: /day1/todo, examples: [examples/02-todo] }
+      - id: d1-s7
+        title: 정리
+        hours: 0.5
+        goals:
+          - 오늘 만든 두 앱과 막혔던 점을 돌아보고 체크포인트로 합류하는 법을 안다
+        links: { slides: day1, guide: /day1/wrap-up, examples: [] }
+
+  - day: 2
+    title: 코드 읽기, 게임 만들기, 배포
+    sessions:
+      - id: d2-s1
+        title: HTML/CSS/JS 설명
+        hours: 2
+        goals:
+          - 1일차에 만든 코드에서 HTML, CSS, JS가 각각 어디인지 찾을 수 있다
+          - 글자, 색, 버튼 동작을 바꾸려면 어느 부분을 고쳐야 하는지 말할 수 있다
+        links: { slides: day2, guide: /day2/html-css-js, examples: [examples/01-lotto, examples/02-todo] }
+      - id: d2-s2
+        title: 두더지 잡기
+        hours: 2
+        goals:
+          - 30초 동안 두더지를 클릭해 점수를 얻는 게임을 만든다
+          - 캐릭터 바꾸기, 속도 올리기 같은 응용을 AI에게 요청해 적용한다
+        links: { slides: day2, guide: /day2/mole, examples: [examples/03-mole] }
+      - id: d2-s3
+        title: Git/GitHub
+        hours: 0.75
+        goals:
+          - 작업을 커밋으로 저장하고 GitHub에 올릴 수 있다
+          - 망가졌을 때 이전 커밋으로 되돌리는 법을 안다
+        links: { slides: day2, guide: /day2/git-github, examples: [] }
+      - id: d2-s4
+        title: 배포
+        hours: 1
+        goals:
+          - 내가 만든 앱을 배포해 인터넷 주소로 열 수 있다
+          - 배포 주소를 휴대폰 브라우저에서 열어 확인한다
+        links: { slides: day2, guide: /day2/deploy, examples: [] }
+      - id: d2-s5
+        title: 정리
+        hours: 0.25
+        goals:
+          - 오늘 만든 게임과 배포 주소를 확인하고 막힌 점을 정리한다
+        links: { slides: day2, guide: /day2/wrap-up, examples: [] }
+
+  - day: 3
+    title: 데이터베이스, 로그인, 보안
+    sessions:
+      - id: d3-s1
+        title: Supabase·DB 개념·보안
+        hours: 1.25
+        goals:
+          - 데이터베이스와 테이블이 무엇인지, 공개 키와 비밀 키가 어떻게 다른지 안다
+          - RLS(자물쇠)가 꺼진 테이블은 공개 키만 있으면 누구나 읽고 지울 수 있다는 것을 시연으로 확인한다
+          - 테이블을 만들 때마다 RLS를 켜고 정책을 만들도록 AI에게 요청하고, 모든 테이블이 잠겼는지 점검할 수 있다
+        links: { slides: day3, guide: /day3/supabase-security, examples: [] }
+      - id: d3-s2
+        title: Google OAuth
+        hours: 1.5
+        goals:
+          - Google 계정으로 로그인하고 로그아웃하는 기능을 붙인다
+          - 로그인한 사람의 이름을 화면에 보여 준다
+        links: { slides: day3, guide: /day3/google-oauth, examples: [] }
+      - id: d3-s3
+        title: 게임 랭킹 저장
+        hours: 1.25
+        goals:
+          - 로그인한 사용자의 두더지 잡기 점수를 저장하고 상위 10명 랭킹을 보여 준다
+          - 다른 사람의 기록은 고치거나 지울 수 없는지 자물쇠 점검으로 확인한다
+        links: { slides: day3, guide: /day3/mole-ranking, examples: [examples/05-mole-ranking] }
+      - id: d3-s4
+        title: To-Do DB
+        hours: 1.5
+        goals:
+          - 할 일을 DB에 저장해 새로고침하거나 다시 로그인해도 남게 한다
+          - 내 할 일이 다른 사람에게 보이지 않는지 자물쇠 점검으로 확인한다
+        links: { slides: day3, guide: /day3/todo-db, examples: [examples/04-todo-db] }
+      - id: d3-s5
+        title: '"어떻게 검증할까?" 연결'
+        hours: 0.5
+        goals:
+          - AI가 만든 코드가 맞는지 어떻게 확인할지 스스로 질문해 본다
+        links: { slides: day3, guide: /day3/verification, examples: [] }
+
+  - day: 4
+    title: AI 디자인, 스킬, 팀 기획
+    sessions:
+      - id: d4-s1
+        title: AI 디자인
+        hours: 1.5
+        goals:
+          - Claude Design으로 To-Do 앱의 새 디자인을 만들고 Claude Code로 적용한다
+          - 디자인을 바꾼 뒤에도 기존 기능이 그대로 되는지 확인한다
+        links: { slides: day4, guide: /day4/ai-design, examples: [examples/06-todo-redesign] }
+      - id: d4-s2
+        title: 스킬·하네스·SDD/TDD 개념 + 하네스·Loop 시연
+        hours: 1
+        goals:
+          - 스킬, 하네스, 스펙 주도 개발(SDD), 테스트 주도 개발(TDD)이 무엇이고 서로 어떻게 이어지는지 말할 수 있다
+          - 검사가 실패했다가 고쳐서 통과하는 시연을 보고 검증의 쓸모를 이해한다
+          - 하네스와 Loop가 사용량 한도를 빨리 쓴다는 점을 안다
+        links: { slides: day4, guide: /day4/harness-concepts, examples: [] }
+      - id: d4-s3
+        title: 플러그인 설치
+        hours: 0.5
+        goals:
+          - harness-loop-fullstack-kor 플러그인을 설치하고 설치됐는지 확인한다
+          - 설치가 실패했을 때 대처하는 법을 안다
+        links: { slides: day4, guide: /plugin/, examples: [] }
+      - id: d4-s4
+        title: 나만의 스킬 만들기
+        hours: 0.75
+        goals:
+          - 우리 팀 규칙을 담은 스킬을 하나 만들고 Claude Code에서 불러 쓴다
+          - 스킬이 있을 때와 없을 때 결과가 어떻게 다른지 비교한다
+        links: { slides: day4, guide: /skills/, examples: [examples/07-skill-sample] }
+      - id: d4-s5
+        title: 팀 구성 + IDEA
+        hours: 1
+        goals:
+          - 팀을 짜고 드라이버·기획·디자인·테스트·발표 역할을 나눈다
+          - 크기 제한 규칙 안에서 주제를 골라 IDEA 문서를 만든다
+        links: { slides: day4, guide: /capstone/idea, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+      - id: d4-s6
+        title: PRD
+        hours: 1.25
+        goals:
+          - 우리 앱이 해야 할 일과 완료 기준을 PRD 문서로 정리한다
+          - 모든 테이블 자물쇠 잠금(RLS)을 수용 기준에 넣는다
+        links: { slides: day4, guide: /capstone/prd, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+
+  - day: 5
+    title: 설계, 구현, 발표
+    sessions:
+      - id: d5-s1
+        title: 개발 언어 소개 + TRD
+        hours: 1
+        goals:
+          - 대표 개발 언어가 각각 어디에 쓰이는지 안다
+          - 우리 프로젝트에 맞는 기술을 골라 TRD 문서로 정리한다
+        links: { slides: day5, guide: /capstone/trd, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+      - id: d5-s2
+        title: Plan
+        hours: 0.5
+        goals:
+          - 만들 일을 작은 단계로 나눠 Plan 문서를 만든다
+        links: { slides: day5, guide: /capstone/plan, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+      - id: d5-s3
+        title: 구현
+        hours: 3
+        goals:
+          - 문서를 보며 바이브코딩으로 팀 앱을 만들고 배포한다
+          - 드라이버를 교대하며 역할대로 함께 작업한다
+          - 발표 전에 모든 테이블의 자물쇠가 잠겼는지 점검한다
+        links: { slides: day5, guide: /capstone/build, examples: [examples/capstone/rolling-paper, examples/capstone/quiz-ranking] }
+      - id: d5-s4
+        title: 발표
+        hours: 1.5
+        goals:
+          - 배포 주소로 팀 앱을 정해진 발표 시간 안에 시연하고 설명한다
+          - 다른 팀의 발표를 보고 배운 점을 나눈다
+        links: { slides: day5, guide: /capstone/presentation, examples: [] }

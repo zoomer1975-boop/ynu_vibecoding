@@ -20,7 +20,7 @@ export default [
   },
   // 저장소 도구·테스트(Node ESM)
   {
-    files: ["tests/**/*.mjs", "supabase/**/*.mjs", "slides/**/*.mjs", "harness_setup/**/*.mjs", "*.config.{js,mjs}", "eslint.config.js"],
+    files: ["tests/**/*.mjs", "supabase/**/*.mjs", "slides/**/*.mjs", "harness_setup/**/*.mjs", "curriculum/**/*.mjs", "docs-site/**/*.mjs", "*.config.{js,mjs}", "eslint.config.js"],
     languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.node } },
     rules: { ...js.configs.recommended.rules },
   },

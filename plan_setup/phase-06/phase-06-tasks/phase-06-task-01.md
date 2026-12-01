@@ -14,4 +14,4 @@ verification: [lint, unit, e2e, task_validation]
 
 - 관련 요구·결정: FR-040, TD-006
 - 설계: [ARCHITECTURE overview](../../../docs/ARCHITECTURE/overview.md) §5
-- 범위: slides/build_slides.py, layouts.py(title·section·bullets·code·practice·image·warning), check_slides.py(장 수·빈 노트·글자 크기·YAML 일치), PowerPoint COM PNG 내보내기 스크립트.
+- 범위: slides/build_slides.py, layouts.py(title·section·bullets·code·practice·image·warning), check_slides.py(장 수·빈 노트·글자 크기·YAML 일치), PowerPoint COM PNG 내보내기 스크립트. 슬라이드가 생기면 curriculum/curriculum.yaml의 links.slides(현재는 덱 이름 day1~day5)에 장 범위를 채운다(01-02 워커 보고 반영, 조정자 2026-12-01).
