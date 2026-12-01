@@ -17,7 +17,7 @@
 | [team-design-rules](.claude/skills/team-design-rules/SKILL.md) | 화면·버튼·CSS를 만들거나 고칠 때 | YU Blue 버튼, Pretendard 서체, 모서리 6px, 버튼 hover·disabled, 390px 가로 스크롤 금지 |
 | [supabase-rls-guard](.claude/skills/supabase-rls-guard/SKILL.md) | Supabase 테이블 SQL을 쓸 때 | 🔒 모든 테이블에 RLS(자물쇠) 켜기, 정책·권한 함께 만들기, 마지막에 자물쇠 점검 SQL 안내 |
 
-두 번째 스킬은 **실수를 막는 장치**입니다. "RLS 켜 줘"를 깜빡해도 스킬이 대신 챙깁니다.
+두 번째 스킬은 **실수를 막는 장치**입니다. "RLS 켜 줘"를 깜빡해도 스킬이 챙기도록 돕습니다(AI 응답은 매번 조금씩 다를 수 있어서, 마지막 자물쇠 점검은 꼭 직접 확인하세요).
 
 ## 폴더 위치
 
