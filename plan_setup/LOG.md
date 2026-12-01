@@ -110,3 +110,4 @@
 - phase-05-task-04·06-04 워커를 배정했다. 지금 워커는 3개(04-04, 05-04, 06-04)이고, 검증 탭은 2개(05-02 재검증, 04-03)다.
 - phase-04-task-03 **completed**: 독립 검증 PASS(3/3). README의 옛 설명과 화면 번호 주석을 고쳤다.
 - phase-05-task-02 **completed**: 다른 새 세션이 재검증해 PASS(3/3). 이전 FAIL 사유 3건이 모두 해소된 것을 확인했고, 검사가 약해지지 않았는지 변형 입력으로 음성 확인했다.
+- phase-04-task-04 구현 결과: 문서 4종, 앱(문제 10개), quiz_scores와 quiz_leaderboard(security_invoker), 가짜 Supabase 확장. unit 140/140, e2e 23/23(롤링페이퍼·두더지 랭킹 회귀 포함). 독립 검증을 배정했다.

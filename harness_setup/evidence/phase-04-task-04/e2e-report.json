@@ -1,0 +1,152 @@
+{
+  "project": "local",
+  "base": "http://127.0.0.1:4173",
+  "specs": [
+    "mole-ranking.ego.mjs",
+    "quiz-ranking.ego.mjs",
+    "rolling-paper.ego.mjs"
+  ],
+  "pass": 23,
+  "fail": 0,
+  "skip": 0,
+  "results": [
+    {
+      "suite": "mole-ranking",
+      "title": "step-1: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다",
+      "status": "pass",
+      "ms": 4938
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-2: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다",
+      "status": "pass",
+      "ms": 4693
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-3: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다",
+      "status": "pass",
+      "ms": 4702
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "final: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다",
+      "status": "pass",
+      "ms": 5278
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-1: 로그아웃이면 로그인 버튼, 로그인 상태면 이름과 로그아웃 버튼. 게임이 끝나도 저장 요청이 없다",
+      "status": "pass",
+      "ms": 5789
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-2: 비로그인으로 게임을 끝내면 scores 저장 요청이 없다",
+      "status": "pass",
+      "ms": 4986
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-3: 비로그인으로 게임을 끝내면 scores 저장 요청이 없다",
+      "status": "pass",
+      "ms": 4934
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "final: 비로그인으로 게임을 끝내면 scores 저장 요청이 없다(안내 문구 표시)",
+      "status": "pass",
+      "ms": 5042
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-2: 로그인 상태로 게임을 끝내면 점수를 정확히 한 번 저장한다",
+      "status": "pass",
+      "ms": 5981
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "step-3: 로그인 상태로 게임을 끝내면 점수를 정확히 한 번 저장한다(랭킹 갱신)",
+      "status": "pass",
+      "ms": 5995
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "final: 로그인 상태로 게임을 끝내면 점수를 정확히 한 번 저장한다(랭킹 갱신)",
+      "status": "pass",
+      "ms": 10708
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "final: 저장이 실패하면 '기록 저장에 실패했어요'가 보이고 게임 화면이 그대로다",
+      "status": "pass",
+      "ms": 4644
+    },
+    {
+      "suite": "mole-ranking",
+      "title": "final: 390px 폭에서 비로그인·로그인 화면 모두 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 9112
+    },
+    {
+      "suite": "quiz-ranking",
+      "title": "자리표시 config.js면 안내 띠가 보이고 Supabase 요청 없이 퀴즈는 끝까지 된다",
+      "status": "pass",
+      "ms": 3189
+    },
+    {
+      "suite": "quiz-ranking",
+      "title": "비로그인: 랭킹은 보이고, 퀴즈를 끝내면 점수 표시 + 로그인 안내, quiz_scores POST 0건",
+      "status": "pass",
+      "ms": 5926
+    },
+    {
+      "suite": "quiz-ranking",
+      "title": "로그인: 끝나면 quiz_scores POST 정확히 1회(본문)·랭킹 갱신, 다시 풀면 1회 더·랭킹은 최고 점수",
+      "status": "pass",
+      "ms": 5936
+    },
+    {
+      "suite": "quiz-ranking",
+      "title": "Supabase 요청이 실패하면 랭킹·저장 실패 문구가 보이고 결과 화면은 그대로다",
+      "status": "pass",
+      "ms": 2742
+    },
+    {
+      "suite": "quiz-ranking",
+      "title": "390px 폭: 자리표시·비로그인·로그인(문제·결과·랭킹) 화면 모두 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 5273
+    },
+    {
+      "suite": "rolling-paper",
+      "title": "자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다",
+      "status": "pass",
+      "ms": 2030
+    },
+    {
+      "suite": "rolling-paper",
+      "title": "로그아웃 상태: 쪽지 대신 로그인 버튼, messages 요청 없음, 버튼은 provider=google로 이동",
+      "status": "pass",
+      "ms": 1569
+    },
+    {
+      "suite": "rolling-paper",
+      "title": "로그인: 쪽지 표시 → 빈 내용 거부 → 쓰기(POST 본문) → 내 쪽지만 지우기(DELETE) → 로그아웃",
+      "status": "pass",
+      "ms": 3622
+    },
+    {
+      "suite": "rolling-paper",
+      "title": "Supabase 요청이 실패하면 불러오기·붙이기 오류 문구가 보이고 입력은 남는다",
+      "status": "pass",
+      "ms": 1416
+    },
+    {
+      "suite": "rolling-paper",
+      "title": "390px 폭: 자리표시·로그아웃·로그인(긴 쪽지) 화면 모두 가로 스크롤이 없다",
+      "status": "pass",
+      "ms": 3214
+    }
+  ]
+}
