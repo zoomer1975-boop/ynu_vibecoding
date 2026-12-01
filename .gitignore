@@ -6,3 +6,4 @@ docs-site/.vitepress/cache/
 docs-site/.vitepress/dist/
 slides/out/render/
 __pycache__/
+slides/out/sample.pptx

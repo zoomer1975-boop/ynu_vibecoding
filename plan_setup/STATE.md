@@ -10,10 +10,9 @@
 - Loop: [LOOP](../loop_setup/LOOP.md) 준비 완료. 실행 환경은 Paseo 탭(조정자 = 이 세션, 워커 Opus 5.5, 검증 Sonnet 5.5). 동시 작업 3개, 무거운 작업 1개
 - 진행 중 (19:43 한도 해제 뒤 재개)
   - phase-03-task-02: 워커 7dcd31d7 재개. e2e는 조정자 허가 후("e2e 준비됨" 보고)
-  - phase-03-task-05: 워커 4f10c088 재개. run-lint의 docsSiteJs 줄(조정자 수정)은 유지하라고 알림
+  - phase-03-task-05: 구현 끝(4dc88b3). 검증 탭 배정
   - phase-05-task-01: 게이트 lint PASS, unit 6/6, e2e 8/8. 그러나 1366px 캡처에서 검색 버튼이 사이트 이름과 겹침 → 워커 70ca7081에게 수정과 겹침 검사 추가를 돌려보냄(e2e 직접 실행 허용)
-  - phase-06-task-01: 검증 탭 5259c6f2 재개(PowerPoint)
-- 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-04-task-02, phase-04-task-05
+- 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-04-task-02, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
 - 다음 행동: 워커 결과를 회수해 게이트를 다시 돌리고 검증 탭을 띄운다. 자리가 나면 02-02, 02-03, 03-01 순서로 배정한다
