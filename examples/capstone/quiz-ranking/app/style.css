@@ -1,0 +1,336 @@
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 디자인 시안 A: 흰 바탕, YU Blue 제목·버튼, 위쪽 Sky Blue 띠. 정답은 초록, 오답은 --danger */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  border-top: 6px solid var(--yu-sky);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+/* config.js가 자리표시 값일 때 맨 위에 뜨는 안내 띠 */
+.config-banner {
+  margin: 0;
+  padding: 12px 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--yu-beige);
+  border-bottom: 2px solid var(--yu-blue);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 700;
+  color: var(--yu-blue);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--yu-blue);
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  padding: 12px 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+
+.primary:disabled {
+  background: var(--yu-gray);
+  cursor: not-allowed;
+}
+
+.secondary {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  color: var(--yu-blue);
+  background: var(--bg);
+  border: 1px solid var(--yu-blue);
+  border-radius: var(--radius);
+}
+
+.secondary:hover:not(:disabled) {
+  color: #FFFFFF;
+  background: var(--yu-blue);
+}
+
+.secondary:disabled {
+  color: var(--yu-gray);
+  border-color: var(--yu-gray);
+  cursor: not-allowed;
+}
+
+/* 화면 1~3 공통 카드 */
+.card {
+  padding: 24px 16px;
+  background: var(--surface);
+  border: 1px solid var(--yu-beige);
+  border-radius: var(--radius);
+}
+
+.start-card {
+  text-align: center;
+}
+
+.start-card p {
+  margin: 0 0 16px;
+}
+
+/* 문제 풀기 */
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.progress {
+  color: var(--yu-blue);
+}
+
+.live-score strong {
+  color: var(--yu-blue);
+}
+
+.question {
+  margin: 16px 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--yu-blue);
+  overflow-wrap: anywhere;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--yu-beige);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--yu-sky);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+/* 고른 뒤: 정답은 초록 테두리, 내가 고른 오답은 빨간 테두리 */
+.choice.correct {
+  font-weight: 700;
+  background: #E3F6EA;
+  border-color: #1E8449;
+}
+
+.choice.wrong {
+  background: #FDF2F1;
+  border-color: var(--danger);
+}
+
+.feedback {
+  margin: 16px 0;
+  padding: 12px;
+  line-height: 1.5;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+
+.feedback.good {
+  color: #1E6B3A;
+  background: #E3F6EA;
+}
+
+.feedback.bad {
+  color: var(--danger);
+  background: #FDF2F1;
+}
+
+/* 결과 */
+.result {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.result strong {
+  font-size: 32px;
+  color: var(--yu-blue);
+}
+
+#result-section {
+  text-align: center;
+}
+
+/* 저장 안내·결과 문구. 실패하면 빨간 상자 */
+.save-message {
+  margin: 0 0 16px;
+  padding: 12px;
+  color: var(--yu-blue);
+  font-weight: 700;
+  background: var(--bg);
+  border: 1px dashed var(--yu-sky);
+  border-radius: var(--radius);
+}
+
+.save-message.error {
+  color: var(--danger);
+  background: #FDF2F1;
+  border: 1px solid var(--danger);
+}
+
+/* 랭킹 카드 */
+.ranking {
+  margin-top: 32px;
+  padding: 20px 16px;
+  background: var(--surface);
+  border: 1px solid var(--yu-beige);
+  border-top: 4px solid var(--yu-blue);
+  border-radius: var(--radius);
+}
+
+.ranking h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: var(--yu-blue);
+}
+
+.ranking-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 한 줄: 순위 · 이름 · 최고 점수 */
+.ranking-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--yu-beige);
+}
+
+.ranking-list li:last-child {
+  border-bottom: none;
+}
+
+.rank {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--yu-blue);
+  background: var(--bg);
+  border: 1px solid var(--yu-beige);
+  border-radius: 50%;
+}
+
+/* 1등은 YU Blue 배지 */
+.ranking-list li:first-child .rank {
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border-color: var(--yu-blue);
+}
+
+/* 긴 이름도 줄바꿈해서 가로로 넘치지 않게 한다 */
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.best {
+  flex-shrink: 0;
+  font-weight: 800;
+  color: var(--yu-blue);
+}
+
+.ranking-message {
+  margin: 0;
+  color: var(--muted);
+}
+
+.error {
+  margin: 16px 0 0;
+  padding: 12px;
+  color: var(--danger);
+  background: #FDF2F1;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}

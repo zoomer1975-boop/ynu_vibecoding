@@ -30,6 +30,15 @@
 //   GET /__seed?table=messages&user_id=…&author_name=…&content=…&color=…
 //                                         테스트 전용: 다른 사람 쪽지를 미리 심는다(요청 기록에는 남기지 않음). 심은 행을 돌려준다
 //                                         user_id 기본값은 다른 사용자(OTHER_USER_ID), color 기본값 yellow
+// 가짜 Supabase 확장(phase-04-task-04, 종합 제작 퀴즈 랭킹):
+//   /rest/v1/quiz_scores                  메모리 저장소(/__reset 때 비움)
+//     GET  → 행 전체          POST → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
+//     POST를 공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음). 수정·삭제는 405
+//   GET  /rest/v1/quiz_leaderboard        quiz_scores에서 (quiz_id, user_id, player_name)별 최고 점수 [{ quiz_id, player_name, best_score }]
+//                                         ?quiz_id=eq.X 로 거르고, best_score 내림차순, ?limit=N 개(기본 전부)
+//   GET /__seed?table=quiz_scores&user_id=…&quiz_id=…&player_name=…&score=…
+//                                         테스트 전용: 다른 사람 점수를 미리 심는다(요청 기록에는 남기지 않음). 심은 행을 돌려준다
+//                                         user_id 기본값은 OTHER_USER_ID, quiz_id 기본값 vibe-basics
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
@@ -47,6 +56,8 @@ let scores = []; // 가짜 Supabase의 scores 테이블(메모리)
 let nextScoreId = 1;
 let messages = []; // 가짜 Supabase의 messages 테이블(메모리)
 let nextMessageId = 1;
+let quizScores = []; // 가짜 Supabase의 quiz_scores 테이블(메모리)
+let nextQuizScoreId = 1;
 const OTHER_USER_ID = "00000000-0000-4000-8000-000000000002";
 const MOCK_USER = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", email: "student@example.com", user_metadata: { full_name: "김영남" } };
 
@@ -76,6 +87,8 @@ function mockSupabase(req, res, sub, params, body) {
   if (mode.supabase === "fail") return json(res, 500, { message: "mock failure" });
   if (sub === "/rest/v1/scores") return mockScores(req, res, body);
   if (sub === "/rest/v1/messages") return mockMessages(req, res, params, body);
+  if (sub === "/rest/v1/quiz_scores") return mockQuizScores(req, res, body);
+  if (sub === "/rest/v1/quiz_leaderboard") return req.method === "GET" ? json(res, 200, quizLeaderboard(params)) : json(res, 405, { message: "view is read-only" });
   if (sub === "/rest/v1/leaderboard") return req.method === "GET" ? json(res, 200, leaderboard()) : json(res, 405, { message: "view is read-only" });
   if (sub !== "/rest/v1/todos") return json(res, 200, []);
   const idMatch = /^eq\.(\d+)$/.exec(params.get("id") || "");
@@ -134,6 +147,34 @@ function mockMessages(req, res, params, body) {
   return json(res, 405, { message: "not allowed" });
 }
 
+// quiz_scores: 누구나 조회, 로그인한 사람만 본인으로 추가(수정·삭제 경로 없음 = capstone.sql의 정책과 같음)
+function addQuizScore(row, userId) {
+  const added = { id: nextQuizScoreId++, user_id: userId, quiz_id: row.quiz_id ?? "vibe-basics", player_name: row.player_name, score: Number(row.score), created_at: new Date().toISOString() };
+  quizScores.push(added);
+  return added;
+}
+
+function mockQuizScores(req, res, body) {
+  if (req.method === "GET") return json(res, 200, quizScores);
+  if (req.method !== "POST") return json(res, 405, { message: "not allowed" });
+  if ((req.headers.authorization || "") === "Bearer mock-anon-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "quiz_scores"' });
+  const parsed = body ? JSON.parse(body) : null;
+  return json(res, 201, (Array.isArray(parsed) ? parsed : [parsed]).map((row) => addQuizScore(row, MOCK_USER.id)));
+}
+
+// quiz_leaderboard 뷰 흉내: (quiz_id, user_id, player_name)별 최고 점수. ?quiz_id=eq.X 거르기, 내림차순, ?limit=N
+function quizLeaderboard(params) {
+  const quizMatch = /^eq\.(.+)$/.exec(params.get("quiz_id") || "");
+  const best = new Map();
+  for (const s of quizScores) {
+    if (quizMatch && s.quiz_id !== quizMatch[1]) continue;
+    const key = `${s.quiz_id}|${s.user_id}|${s.player_name}`;
+    if (!best.has(key) || best.get(key).best_score < s.score) best.set(key, { quiz_id: s.quiz_id, player_name: s.player_name, best_score: s.score });
+  }
+  const limit = Number(params.get("limit")) || Infinity;
+  return [...best.values()].sort((a, b) => b.best_score - a.best_score).slice(0, limit);
+}
+
 // leaderboard 뷰 흉내: (user_id, player_name)별 최고 점수, 내림차순 상위 10
 function leaderboard() {
   const best = new Map();
@@ -148,11 +189,12 @@ createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   const path = url.pathname;
   if (path === "/__health") return res.end(`ok ${ROOT}`);
-  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; scores = []; nextScoreId = 1; messages = []; nextMessageId = 1; return json(res, 200, mode); }
+  if (path === "/__reset") { mode = { config: "original", supabase: "ok" }; requests = []; todos = []; nextTodoId = 1; scores = []; nextScoreId = 1; messages = []; nextMessageId = 1; quizScores = []; nextQuizScoreId = 1; return json(res, 200, mode); }
   if (path === "/__seed") {
-    if (url.searchParams.get("table") !== "messages") return json(res, 400, { message: "table=messages만 지원" });
     const q = Object.fromEntries(url.searchParams);
-    return json(res, 200, addMessage(q, q.user_id || OTHER_USER_ID));
+    if (q.table === "messages") return json(res, 200, addMessage(q, q.user_id || OTHER_USER_ID));
+    if (q.table === "quiz_scores") return json(res, 200, addQuizScore(q, q.user_id || OTHER_USER_ID));
+    return json(res, 400, { message: "table=messages 또는 table=quiz_scores만 지원" });
   }
   if (path === "/__mode") {
     for (const k of ["config", "supabase"]) if (url.searchParams.has(k)) mode[k] = url.searchParams.get(k);
