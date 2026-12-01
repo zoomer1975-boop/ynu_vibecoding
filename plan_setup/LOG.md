@@ -104,3 +104,6 @@
 - phase-07-task-01 **completed**: 독립 검증 PASS(3/3). 검증자 권고 5건을 체크리스트에 반영했다(안내문 발송, lint 문구, 시연 단계 순서, 캡처 위치, rls-check 점수 정리).
 - phase-04-task-03 보완 결과: 브라우저 주입 가짜 테이블을 없애고 정적 서버에 messages와 /__seed를 추가했다. 앱이 실제로 보내는 supabase-js 요청으로 e2e 39/39, unit 129/129. 독립 검증을 배정했다.
 - phase-04-task-04 워커를 배정했다.
+- 묶음 검증(03-03·04-01·05-02·05-03): A·B·D PASS → 03-03, 04-01, 05-03 **completed**. C(05-02)는 **FAIL**(docs-site e2e 회귀, 한글 앵커, 새 설치 증거 없음). 조정자가 원인별로 고쳤다. 사이드바 테스트가 참고 그룹을 허용하게 하고, 앵커에 명시 id를 달고, 임시 CLAUDE_CONFIG_DIR에서 가이드 명령으로 새로 설치했다. docs-site e2e 13/13. 새 검증 탭에 재판정을 맡긴다.
+- phase-04-task-06 **completed**: 독립 검증 PASS(3/3). 검증자가 찾은 빈 테스트 파일 빈틈은 gates.mjs에서 막고 음성 확인을 했다.
+- README 표현 보완: 05-mole-ranking(이름 위조와 랭킹 두 줄 가능성), 06-todo-redesign(after는 미리 만든 예시).

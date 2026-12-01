@@ -89,6 +89,8 @@ await suite("docs-site", (test) => {
       })),
     );
     const expected = buildSidebar(loadDays()).map((g) => ({ text: g.text, items: g.items.map((i) => i.text) }));
-    expect.deepEqual(shown, expected, "사이드바");
+    // curriculum.yaml 일차 그룹이 순서대로 먼저 오고, 그 뒤에는 curriculum에 없는 "참고" 그룹만 올 수 있다(05-02에서 opencode 추가)
+    expect.deepEqual(shown.slice(0, expected.length), expected, "사이드바(일차 그룹)");
+    expect.deepEqual(shown.slice(expected.length).map((g) => g.text), shown.length > expected.length ? ["참고"] : [], "사이드바(참고 그룹)");
   });
 });
