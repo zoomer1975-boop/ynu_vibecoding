@@ -45,3 +45,5 @@
 - phase-01-task-03 구현 결과: Claude Design은 Pro에서 사용 가능하고, 사용량은 Claude Code와 공유하며, Export와 "Handoff to Claude Code"로 결과를 넘길 수 있음(공식 지원 문서로 확인). claude.ai/design 단독 사이트는 2026-12-14에 닫혀서 가이드에는 대화·Artifacts 경로를 쓴다. overview §8 사람 확인 문구는 조정자가 맞췄다. 독립 검증을 배정했다.
 - phase-02-task-02 워커를 배정했다.
 - phase-01-task-03 **completed**: 독립 검증 PASS(2/2). 남은 사람 확인: 대화·Artifacts 경로의 Export 메뉴를 리허설에서 확인.
+- phase-01-task-02 구현 결과: unit 10/10 PASS. 생성기를 다시 실행해도 결과가 같음(CLI e2e). 워커가 지적한 lint 범위 누락(curriculum/)은 조정자가 run-lint·eslint 설정에 추가해 고쳤다. 슬라이드 장 범위는 06-01에서 채우도록 계획에 반영했다. 독립 검증을 배정했다.
+- phase-02-task-03 워커와 두더지 이미지 탭(Codex)을 배정했다.
