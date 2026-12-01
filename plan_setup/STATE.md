@@ -12,7 +12,7 @@
   - phase-06-task-02: 워커 f6232745
   - phase-05-task-02: 워커 9dfd75a9. 범위는 docs-site/setup·opencode·plugin, config.mjs 최소 변경, claude -p 확인 1~2회
   - phase-05-task-03: 워커 fdbfb667. 범위는 docs-site/prompting
-  - phase-03-task-03: 워커 배정(가짜 Supabase에 scores·leaderboard 확장)
+- 다음 배정: phase-03-task-03(워커 3개가 모두 차 있어 자리가 나면 바로 배정)
 - 완료: phase-01 전체, phase-02 전체, phase-03-task-01, phase-03-task-02, phase-03-task-05, phase-03-task-06, phase-04-task-02, phase-05-task-01, phase-04-task-05, phase-06-task-01
 - 대기열: phase-03-task-03(03-02가 정적 서버 가짜 Supabase를 확장한 뒤), phase-04-task-06, phase-04-task-03·04, phase-06-task-01 검증(PowerPoint)
 - 원격: origin = https://github.com/zoomer1975-boop/ynu_vibecoding (main push 완료)
