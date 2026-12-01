@@ -9,7 +9,7 @@
 
 ## 1. 계정·결제
 
-- [ ] **[결정]** Claude Pro 계정 30개 배부 방식을 정한다(개인 계정에 구독을 지급할지, 강의용 계정을 나눠 줄지, 전달 방법, 강의 뒤 회수 여부). 정한 내용을 안내문 "지급될 Claude Pro 계정" 빈칸에 채운다 — 확인: student-notice.md에 `(강사 결정)` 빈칸이 남아 있지 않다.
+- [ ] **[결정]** Claude Pro 계정 30개 배부 방식을 정한다(개인 계정에 구독을 지급할지, 강의용 계정을 나눠 줄지, 전달 방법, 강의 뒤 회수 여부). 정한 내용을 안내문 "지급될 Claude Pro 계정" 빈칸에 채운다 — 확인: student-notice.md의 계정 절에 `(강사 결정` 표시가 남아 있지 않다.
 - [ ] 강사 Google 계정 1개를 강의 전용으로 정한다(Google Cloud OAuth·Supabase 로그인에 같이 씀) — 확인: 그 계정으로 console.cloud.google.com에 들어가진다.
 - [ ] 강사 GitHub 계정으로 로그인되고, 가이드 사이트 저장소를 만들 수 있다 — 확인: github.com 오른쪽 위 프로필에 강사 아이디가 보인다.
 - [ ] Supabase에 GitHub 또는 Google 계정으로 가입한다. 카드 등록 없이 가입·프로젝트 생성이 되는지 본다(TD-003, OQ-103) — 확인: supabase.com/dashboard에 들어가지고, 결제 수단 입력을 요구받지 않았다. 요구받으면 그 화면을 캡처하고 진행을 멈춘다.
@@ -55,7 +55,7 @@
 ## 4. GitHub 저장소와 가이드 사이트 배포
 
 - [ ] 가이드 사이트 저장소를 만든다. 가이드 주소는 `https://zoomer1975-boop.github.io/ynu_vibecoding/`로 가정했다(`docs-site` base `/ynu_vibecoding/`). 저장소 이름이 다르면 base를 바꾼다 — 확인: 저장소 이름이 `ynu_vibecoding`이거나, `DOCS_BASE`를 새 이름에 맞췄다.
-- [ ] push 전에 `npm run lint`를 실행해 비밀 키 검사를 통과시킨다 — 확인: lint 출력에 `secrets` 문제가 0건이다.
+- [ ] push 전에 `npm run lint`를 실행해 비밀 키 검사를 통과시킨다 — 확인: lint 출력에 `[secret]`으로 시작하는 줄이 없고 마지막 줄이 `[lint] PASS`다.
 - [ ] 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꾸고 main에 push한다(`.github/workflows/docs.yml`) — 확인: Actions 탭의 `docs` 실행이 초록색 체크다.
 - [ ] 가이드 사이트를 노트북과 **휴대폰**에서 연다 — 확인: 휴대폰에서 첫 화면과 `/setup/` 페이지가 열리고, 코드 블록 복사 버튼이 눌린다.
 - [ ] 2일차 배포 실습용 예제 하나(예: 두더지 final)를 강사 계정 GitHub Pages에 올려 본다 — 확인: 휴대폰 브라우저에서 배포 URL이 열린다(FR-013).
@@ -79,11 +79,12 @@
 - [ ] `demo-unlocked.sql` 2-2단계의 `test-a@example.com`을 **테스트 사용자 A의 실제 이메일**로 바꾼 사본을 강사 PC에만 둔다(저장소 파일은 그대로) — 확인: 사본의 insert 문에 A의 이메일이 들어 있다.
 - [ ] 콘솔에 붙여 넣을 `createClient('<SUPABASE_URL>', '<SUPABASE_ANON_KEY>')` 줄에 ① URL·**공개 키**를 채운 메모를 준비한다. 비밀 키는 쓰지 않는다 — 확인: 메모의 키가 `eyJ…`(anon) 또는 `sb_publishable_`로 시작하고 `sb_secret_`이 아니다.
 - [ ] supabase-js CDN이 들어 있는 예제 페이지(예: `examples/04-todo-db/final`)를 Live Server로 열어 콘솔에서 `supabase` 객체가 보이는지 본다 — 확인: 콘솔에 `typeof supabase.createClient` 입력 시 `'function'`이 나온다.
-- [ ] **리허설:** (1) 만들기 → 콘솔 시연 1 → (2) 잠그기 → 콘솔 시연 2·3 → (3) 정리를 한 번 끝까지 해 본다. SQL은 단계별로 선택해 실행한다(파일 전체 한 번에 실행 금지) — 확인: 시연 1에서 3행 조회·1행 삭제 성공, 시연 2에서 `[]`, 시연 3에서 A의 행 1개만 보인다.
+- [ ] **리허설:** (1) 만들기 → 콘솔 시연 1 → **대시보드 경고 캡처(아래 항목)** → (2)의 2-1만 실행 → 콘솔 시연 2 → 2-2 실행 → 콘솔 시연 3 → (3) 정리를 한 번 끝까지 해 본다. SQL은 단계별로 선택해 실행한다(파일 전체 한 번에 실행 금지) — 확인: 시연 1에서 3행 조회·1행 삭제 성공, 시연 2에서 `[]`, 시연 3에서 A의 행 1개만 보인다.
 - [ ] 시연 3의 `signInWithPassword` 비밀번호는 **화면 공유를 잠시 끄고** 입력한다. 입력 뒤 콘솔 기록에 비밀번호가 남으므로 시연이 끝나면 콘솔을 지운다(콘솔 지우기 버튼) — 확인: 화면 공유 재개 전 콘솔에 비밀번호 줄이 보이지 않는다.
 - [ ] **정리:** 시연이 끝나면 (3) `drop table if exists public.demo_unlocked;`를 실행하고 바로 `check.sql`을 실행한다 — 확인: `check.sql` 결과에 `demo_unlocked`가 없고 남은 행이 모두 `true`다.
 - [ ] 리허설 뒤에도 같은 정리를 했다(강의 당일 시연 전에 테이블이 남아 있으면 (1)이 "already exists"로 실패) — 확인: Table Editor에 `demo_unlocked`가 없다.
-- [ ] 대시보드에서 RLS가 꺼진 테이블에 표시되는 경고(테이블 배지, Security Advisor)를 시연 1 상태에서 캡처한다. 문구는 추측하지 않고 캡처 그대로 쓴다 — 확인: 캡처 파일이 있고 3일차 슬라이드 warning 장 문구와 맞다 **[리허설에서 확인]**.
+- [ ] (리허설 (1) 직후 — 정리 전에) 대시보드에서 RLS가 꺼진 테이블에 표시되는 경고(테이블 배지, Security Advisor)를 캡처해 `docs-site/public/captures/rls-warning-*.png`로 저장한다. 문구는 추측하지 않고 캡처 그대로 쓴다 — 확인: 캡처 파일이 있고 3일차 슬라이드 warning 장 문구와 맞다 **[리허설에서 확인]**.
+- [ ] `node supabase/rls-check.mjs`가 남긴 0점짜리 `rls-check` 점수 행을 SQL Editor에서 지운다(스크립트가 출력한 삭제 SQL 사용, 반 전체 랭킹 시연 전에) — 확인: `select count(*) from public.scores where player_name = 'rls-check';` 결과가 0이다.
 
 ## 7. 하네스·Loop 시연 (4일차, `demo/harness-demo`)
 
@@ -109,6 +110,7 @@
 
 ### 1일차 (환경 세팅, 로또, To-Do)
 - [ ] `slides/out/day1.pptx`와 가이드 `/setup/`·`/prompting/`을 연다 — 확인: 두 화면을 전환하며 띄울 수 있다.
+- [ ] 사전 안내문(`instructor/student-notice.md`)의 `(강사 결정` 빈칸과 `(배포 후 확정)` 표시를 모두 채워 수강생 30명에게 보낸다 — 확인: 파일에서 `(강사 결정`·`(배포 후 확정)`을 검색해 0건이고, 발송 기록(메일·메신저)이 있다.
 - [ ] 수강생 사전 설치 현황을 받는다(안내문의 설치 확인 회신) — 확인: 미설치 인원 명단이 있다. 그 인원은 1일차 환경 세팅 시간에 먼저 돕는다.
 - [ ] Claude Pro 계정 배부 자료(1절 결정에 따름)를 준비한다 — 확인: 30명 분이 빠짐없이 준비되어 있다.
 - [ ] 체크포인트 폴더(`examples/01-lotto`, `02-todo`)를 수강생이 받을 방법(가이드 링크, zip 등)을 정한다 **[결정]** — 확인: 수강생 PC 한 대에서 받아 Live Server로 열린다.

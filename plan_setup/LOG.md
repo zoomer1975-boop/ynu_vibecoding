@@ -101,3 +101,4 @@
 - phase-04-task-03 구현 결과: lint PASS, unit 123/123, e2e 5/5. e2e가 브라우저에 가짜 테이블을 주입하는 방식이라 실제 supabase-js 경로를 우회할 수 있다. 정적 서버로 옮기라고 워커에게 돌려보냈다. database.md의 롤링페이퍼 계약은 capstone.sql 확정본에 맞췄다.
 - phase-07-task-01 구현 결과: 체크리스트 75항목, 사전 안내문, unit 6/6. 강사가 채울 빈칸이 있다: Pro 계정 배부 방식, 예비 프로젝트 값 전달 방법, 예제 배포 방식, 팀 구성 방식, 연락처. 독립 검증을 배정했다.
 - phase-04-task-06 구현 결과: demo/harness-demo(결함은 drawLotto 중복, lint로는 안 잡히는 로직 결함), 대본 15분, 대체 캡처 4개. 리허설은 게이트 실패 → claude -p(sonnet) 수정 45초 → 통과로 총 50초. 데모 e2e는 Node만 쓴다(http 서버와 가짜 DOM). 정답 파일은 .claude/settings.json으로 읽기를 막았다. 독립 검증을 배정했다.
+- phase-07-task-01 **completed**: 독립 검증 PASS(3/3). 검증자 권고 5건을 체크리스트에 반영했다(안내문 발송, lint 문구, 시연 단계 순서, 캡처 위치, rls-check 점수 정리).
