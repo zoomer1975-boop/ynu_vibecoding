@@ -1,0 +1,100 @@
+✔ [docs-site] 빌드 결과가 있다(DOCS_BASE 로컬 빌드)
+✔ [docs-site] 홈 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 홈 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 1일차 로또 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 1일차 로또 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 3일차 보안(자물쇠 점검 블록) 1366px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 3일차 보안(자물쇠 점검 블록) 390px: 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 1일차 로또 1366px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 1일차 로또 390px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 2일차 두더지 잡기 1366px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 2일차 두더지 잡기 390px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 3일차 Google OAuth 1366px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 3일차 Google OAuth 390px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 3일차 To-Do DB(자물쇠 점검 블록) 1366px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 3일차 To-Do DB(자물쇠 점검 블록) 390px: 캡처 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 막혔나요 상자 2개 이상
+✔ [docs-site] 4일차 AI 디자인 1366px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 4일차 AI 디자인 390px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 4일차 나만의 스킬 1366px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 4일차 나만의 스킬 390px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 5일차 구현(자물쇠 점검 블록) 1366px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 5일차 구현(자물쇠 점검 블록) 390px: 이미지 로드 실패 0, 콘솔 오류 0, 가로 스크롤 없음, 코드 블록마다 복사 버튼
+✔ [docs-site] 1366px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다
+✔ [docs-site] 1280px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다
+✔ [docs-site] 1024px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다
+✔ [docs-site] 768px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다
+✔ [docs-site] 390px: 상단 바 요소(로고, 사이트 이름, 검색, 일차 탭)가 서로 겹치지 않는다
+✔ [docs-site] 사이드바 일차·차시 순서가 curriculum.yaml과 같다
+✔ [harness-smoke] 정적 서버가 저장소 파일을 http로 서비스하고 ego lite가 화면을 그린다
+✔ [harness-smoke] 오류 수집기가 스크립트 오류와 없는 파일을 잡는다
+✔ [harness-smoke] 브라우저 로그 오류(네트워크 404 등)도 잡는다
+✔ [harness-smoke] 390px 폭에서 가로 넘침을 감지한다
+✔ [harness-smoke] 가짜 Supabase 모드: config.js 교체와 요청 기록·실패 응답
+✔ [harness-smoke] 정적 서버는 .env.local을 내주지 않는다
+✔ [lotto] step-1: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다
+✔ [lotto] step-2: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다
+✔ [lotto] step-3: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다
+✔ [lotto] final: 오류 없이 열리고 버튼을 누르면 숫자 6개가 보인다
+✔ [lotto] final: 390px 폭에서 추첨·기록 5회 후에도 가로 스크롤이 없다
+✔ [mole-ranking] step-1: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다
+✔ [mole-ranking] step-2: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다
+✔ [mole-ranking] step-3: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다
+✔ [mole-ranking] final: 자리표시 config.js면 안내 띠·요청 0건이고 게임은 끝까지 된다
+✔ [mole-ranking] step-1: 로그아웃이면 로그인 버튼, 로그인 상태면 이름과 로그아웃 버튼. 게임이 끝나도 저장 요청이 없다
+✔ [mole-ranking] step-2: 비로그인으로 게임을 끝내면 scores 저장 요청이 없다
+✔ [mole-ranking] step-3: 비로그인으로 게임을 끝내면 scores 저장 요청이 없다
+✔ [mole-ranking] final: 비로그인으로 게임을 끝내면 scores 저장 요청이 없다(안내 문구 표시)
+✔ [mole-ranking] step-2: 로그인 상태로 게임을 끝내면 점수를 정확히 한 번 저장한다
+✔ [mole-ranking] step-3: 로그인 상태로 게임을 끝내면 점수를 정확히 한 번 저장한다(랭킹 갱신)
+✔ [mole-ranking] final: 로그인 상태로 게임을 끝내면 점수를 정확히 한 번 저장한다(랭킹 갱신)
+✔ [mole-ranking] final: 저장이 실패하면 '기록 저장에 실패했어요'가 보이고 게임 화면이 그대로다
+✔ [mole-ranking] final: 390px 폭에서 비로그인·로그인 화면 모두 가로 스크롤이 없다
+✔ [mole] step-1: 오류 없이 열리고 구멍 9개, 두더지를 클릭하면 점수가 오른다
+✔ [mole] step-2: 시작 → 점수 증가 → 시간 끝 종료 화면 → 종료 후 클릭 무시 → 다시 시작 초기화
+✔ [mole] step-3: 시작 → 점수 증가 → 시간 끝 종료 화면 → 종료 후 클릭 무시 → 다시 시작 초기화
+✔ [mole] final: 시작 → 점수 증가 → 시간 끝 종료 화면 → 종료 후 클릭 무시 → 다시 시작 초기화
+✔ [mole] final: 기본 게임 시간은 30초
+✔ [mole] final: 390px 폭에서 게임 중에도 가로 스크롤이 없다
+✔ [quiz-ranking] 자리표시 config.js면 안내 띠가 보이고 Supabase 요청 없이 퀴즈는 끝까지 된다
+✔ [quiz-ranking] 비로그인: 랭킹은 보이고, 퀴즈를 끝내면 점수 표시 + 로그인 안내, quiz_scores POST 0건
+✔ [quiz-ranking] 로그인: 끝나면 quiz_scores POST 정확히 1회(본문)·랭킹 갱신, 다시 풀면 1회 더·랭킹은 최고 점수
+✔ [quiz-ranking] Supabase 요청이 실패하면 랭킹·저장 실패 문구가 보이고 결과 화면은 그대로다
+✔ [quiz-ranking] 390px 폭: 자리표시·비로그인·로그인(문제·결과·랭킹) 화면 모두 가로 스크롤이 없다
+✔ [rolling-paper] 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다
+✔ [rolling-paper] 로그아웃 상태: 쪽지 대신 로그인 버튼, messages 요청 없음, 버튼은 provider=google로 이동
+✔ [rolling-paper] 로그인: 쪽지 표시 → 빈 내용 거부 → 쓰기(POST 본문) → 내 쪽지만 지우기(DELETE) → 로그아웃
+✔ [rolling-paper] Supabase 요청이 실패하면 불러오기·붙이기 오류 문구가 보이고 입력은 남는다
+✔ [rolling-paper] 390px 폭: 자리표시·로그아웃·로그인(긴 쪽지) 화면 모두 가로 스크롤이 없다
+✔ [todo-db] step-1: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다
+✔ [todo-db] step-2: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다
+✔ [todo-db] step-3: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다
+✔ [todo-db] final: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다
+✔ [todo-db] step-1: 접속 정보가 있으면 안내 띠 없이 연결 준비 완료를 보인다
+✔ [todo-db] step-2: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보인다
+✔ [todo-db] step-3: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보인다
+✔ [todo-db] final: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보인다
+✔ [todo-db] step-2: 로그인 버튼은 provider=google, redirect_to=현재 주소로 이동한다
+✔ [todo-db] final: 로그인 버튼은 provider=google, redirect_to=현재 주소로 이동한다
+✔ [todo-db] step-3: 로그인하면 이름이 보이고, 추가한 할 일이 DB에 저장돼 새로고침 뒤에도 남는다
+✔ [todo-db] final: 로그인 상태에서 불러오기·추가·완료·삭제가 기대한 DB 요청을 보내고, 로그아웃하면 로그인 화면으로
+✔ [todo-db] final: Supabase 요청이 실패하면 불러오기·저장 오류 문구가 보인다
+✔ [todo-db] final: 390px 폭에서 로그아웃·로그인 화면 모두 가로 스크롤이 없다
+✔ [todo-db] 자리표시 화면 390px도 가로 스크롤이 없다
+✔ [todo-redesign] after: 자리표시 config.js면 안내 띠가 보이고 Supabase 요청이 없다
+✔ [todo-redesign] after: 로그아웃 상태에서는 목록 대신 로그인 버튼이 보이고, 누르면 provider=google로 이동한다
+✔ [todo-redesign] after: 로그인 상태에서 추가·완료·삭제가 기대한 DB 요청을 보내고, 진행률이 바뀌고, 로그아웃하면 로그인 화면으로
+✔ [todo-redesign] after: Supabase 요청이 실패하면 불러오기·저장 오류 문구가 보인다
+✔ [todo-redesign] after: 390px 폭에서 자리표시·로그아웃·로그인 화면 모두 가로 스크롤이 없다
+✔ [todo-redesign] after: 390px 로그아웃 화면·빈 목록 화면 캡처
+✔ [todo-redesign] before: 390px 화면 캡처(할 일 3개, 1개 완료)
+✔ [todo-redesign] after: 390px 화면 캡처(할 일 3개, 1개 완료)
+✔ [todo-redesign] before: 1366px 화면 캡처(할 일 3개, 1개 완료)
+✔ [todo-redesign] after: 1366px 화면 캡처(할 일 3개, 1개 완료)
+✔ [todo] step-1: 콘솔 오류 없이 열리고 [추가]로 목록에 보인다
+✔ [todo] step-2: 빈 입력·공백 입력은 [추가]·엔터 모두 목록을 바꾸지 않는다
+✔ [todo] step-3: 빈 입력·공백 입력은 [추가]·엔터 모두 목록을 바꾸지 않는다
+✔ [todo] step-3: 추가 → 완료 체크 → 삭제가 화면에 반영된다
+✔ [todo] final: 추가 → 완료 체크 → 삭제가 화면에 반영된다
+✔ [todo] final: 빈 입력이면 [추가]가 꺼지고, 공백 엔터는 무시하며, 남은 개수가 바뀐다
+✔ [todo] final: 390px 폭에서 긴 할 일이 있어도 가로 스크롤이 없다
+[e2e] local: pass 99 · fail 0 · skip 0 · 증거 C:\dev\vibe\vibeCodingLecture\harness_setup\evidence\tmp\e2e-local-2026-12-01T22-56-09-075Z

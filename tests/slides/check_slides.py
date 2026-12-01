@@ -2,12 +2,15 @@
 
 사용: python tests/slides/check_slides.py                → slides/out/day*.pptx
       python tests/slides/check_slides.py --deck sample  → slides/out/sample.pptx (여러 번 줄 수 있음, 경로도 됨)
+      python tests/slides/check_slides.py --dump         → 검사 대신 덱별 장 수와 section 장 목록을 JSON으로 출력
+                                                           (tests/unit/consistency.test.mjs가 쓴다)
 검사: 장 수 1 이상 · 발표자 노트 빈 장 0 · 글자 크기(본문 24pt, 코드 18pt 이상) · section 장 차시 순서·시간이 curriculum.yaml과 일치
       · dayN 덱: curriculum.yaml links.slides("dayN:<시작>-<끝>")가 실제 장 범위와 일치
         (시작 = 그 차시 section 장, 끝 = 다음 section 장 바로 앞, 마지막 차시는 덱 끝)
 글자 크기 역할은 도형 이름 접두어로 정한다(slides/layouts.py): code-* 18pt · meta-*/logo-* 제외 · 그 밖 24pt.
 종료 코드: 0 통과 · 1 문제 · 3 검사 대상 없음(통과 아님)
 """
+import json
 import pathlib
 import re
 import sys
@@ -127,6 +130,24 @@ def check_links(path, sections, n_slides, sessions):
     return problems
 
 
+def dump_deck(path):
+    """{"slides": 장 수, "sections": [{"slide", "id", "title", "hours"}]} — section 장 해석은 check_deck과 같다."""
+    from pptx import Presentation
+
+    prs = Presentation(path)
+    sections = []
+    for i, slide in enumerate(prs.slides, 1):
+        sec = {}
+        for sh in _shapes(slide.shapes):
+            if sh.name.startswith("title-section:"):
+                sec["id"], sec["title"] = sh.name.split(":", 1)[1], sh.text_frame.text.replace("\v", " ").strip()
+            elif sh.name == "body-hours":
+                sec["hours"] = sh.text_frame.text.strip()
+        if sec:
+            sections.append({"slide": i, **sec})
+    return {"slides": len(prs.slides), "sections": sections}
+
+
 def resolve(arg):
     p = pathlib.Path(arg)
     if p.suffix == ".pptx":
@@ -142,6 +163,10 @@ def main(argv):
         target = ", ".join(names) if names else "slides/out/day*.pptx"
         print(f"[slides] NO_TARGETS — {target} 가 없습니다. 통과가 아닙니다.")
         return 3
+    if "--dump" in argv:
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps({d.stem: dump_deck(d) for d in decks}, ensure_ascii=False))
+        return 0
     sessions = load_sessions()
     problems = []
     for deck in decks:

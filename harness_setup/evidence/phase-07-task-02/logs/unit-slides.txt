@@ -1,0 +1,5 @@
+
+> unit:slides
+> .venv\Scripts\python.exe tests/slides/check_slides.py
+
+[slides] PASS — 파일 5개: day1.pptx, day2.pptx, day3.pptx, day4.pptx, day5.pptx

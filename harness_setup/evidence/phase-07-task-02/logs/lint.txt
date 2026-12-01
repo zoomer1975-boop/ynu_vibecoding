@@ -1,0 +1,7 @@
+
+> lint
+> node tests/lint/run-lint.mjs
+
+[lint] 범위: 저장소 전체
+[lint] 대상 수: {"eslint":77,"html":25,"tokens":24,"sql":4,"skills":2,"secretScan":303} (시연 전용 SQL 예외 1)
+[lint] PASS

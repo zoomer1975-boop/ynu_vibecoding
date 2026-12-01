@@ -124,3 +124,5 @@
 - phase-06-task-05 구현 결과: prompt_label 매개변수 추가, 6줄 프롬프트 상자, "+" 앞에서 차시명 줄바꿈, 1~5일차 내용 수정. day3은 52장, day5는 33장이 됐다. 검사 PASS, slides test 14, unit 154. 워커가 짚은 가이드 쪽 문제(랭킹 점검이 표 전체 대상)는 조정자가 한 행 대상으로 고쳤다. 독립 검증을 배정했다.
 - phase-06-task-05 **completed**: 독립 검증 PASS(5/5). 이전 지적이 모두 해소됐다. **phase-06 완료.** 남은 경미 사항(day3 라벨 일관성, Swift 사례)은 07-02로 넘긴다.
 - phase-07-task-02 워커를 배정했다.
+- phase-07-task-02 구현 결과: consistency 검사 6개(일부러 바꾼 사본 10가지로 음성 확인), 전체 게이트(lint PASS, unit 160, slides PASS, e2e 99/99, 시연 데모는 의도된 FAIL, e2e:db는 미실행·통과 아님), docs/UNVERIFIED.md 22항목. 경미 수정: day3 라벨 5장, Swift 사례(Lyft, 2차 자료).
+- 07-02 워커가 계획 누락을 발견했다(가이드 홈이 stub). 완료된 phase-05를 다시 열지 않고 phase-07-task-04로 추가했다. 조정자가 홈 본문(day1 슬라이드 2~6장 내용)과 사이트 전체 stub 검사를 구현했다. 음성 확인(이전 홈에서 FAIL), unit 161, e2e docs-site 27/27.

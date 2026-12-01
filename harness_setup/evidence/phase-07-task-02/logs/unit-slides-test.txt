@@ -1,0 +1,9 @@
+
+> unit:slides:test
+> .venv\Scripts\python.exe -m unittest discover -s tests/slides
+
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.544s
+
+OK

@@ -1,7 +1,7 @@
 // FR-030 가이드 사이트: 사이드바·일차 탭이 curriculum.yaml 순서를 따르고, 모든 가이드 경로에 페이지가 있는지 검사
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, mkdtempSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { loadDays, guidePaths, pageFile, formatHours, buildSidebar, buildNav } from "../../docs-site/.vitepress/curriculum.mjs";
@@ -274,5 +274,24 @@ test("종합 제작 페이지(PRD·구현·발표) 끝에 자물쇠 점검 블�
   for (const file of CAPSTONE_LOCK_PAGES) {
     const lines = read(file).trimEnd().split("\n");
     assert.equal(lines.at(-1), LOCK_INCLUDE, `${file}의 마지막 줄`);
+  }
+});
+
+test("가이드 사이트 전체에 자리 표시(stub)와 준비 중 문구가 남지 않았다(홈 포함, 07-02 발견)", () => {
+  const files = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      if (name === ".vitepress" || name === "public" || name === "node_modules") continue;
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (name.endsWith(".md")) files.push(p);
+    }
+  };
+  walk(SITE_DIR);
+  assert.ok(files.length >= 29, `md 파일 수: ${files.length}`);
+  for (const f of files) {
+    const md = readFileSync(f, "utf8");
+    assert.ok(!md.includes("<!-- stub -->"), `${f}에 stub 표시`);
+    assert.ok(!md.includes("내용은 다음 태스크에서 채움"), `${f}에 준비 중 문구`);
   }
 });
