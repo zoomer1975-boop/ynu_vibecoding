@@ -1,0 +1,20 @@
+{
+  "name": "harness-demo",
+  "private": true,
+  "type": "module",
+  "description": "하네스 시연용 로또 추첨기(4일차). 게이트 lint → unit → e2e",
+  "scripts": {
+    "lint": "eslint -c lint.config.mjs .",
+    "unit": "node --test tests/unit/",
+    "e2e": "node --test tests/e2e/",
+    "gates": "node scripts/gates.mjs",
+    "start": "node scripts/serve.mjs",
+    "reset": "node scripts/reset.mjs",
+    "solution": "node scripts/solution.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
+  }
+}

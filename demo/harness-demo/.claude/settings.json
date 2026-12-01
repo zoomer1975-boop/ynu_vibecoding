@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./solution/**)",
+      "Read(./scripts/defect/**)",
+      "Edit(./solution/**)",
+      "Edit(./scripts/defect/**)"
+    ]
+  }
+}

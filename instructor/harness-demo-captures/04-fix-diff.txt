@@ -1,0 +1,14 @@
+diff --git a/scripts/defect/script.js b/app/script.js
+index 044a290..3c2b517 100644
+--- a/scripts/defect/script.js
++++ b/app/script.js
+@@ -9,7 +9,8 @@ function randomNumber() {
+ function drawLotto() {
+   const picked = [];
+   while (picked.length < 6) {
+-    picked.push(randomNumber());
++    const n = randomNumber();
++    if (!picked.includes(n)) picked.push(n);
+   }
+   return picked.sort((a, b) => a - b);
+ }
