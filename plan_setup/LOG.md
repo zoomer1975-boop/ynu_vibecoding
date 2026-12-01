@@ -113,3 +113,4 @@
 - phase-04-task-04 구현 결과: 문서 4종, 앱(문제 10개), quiz_scores와 quiz_leaderboard(security_invoker), 가짜 Supabase 확장. unit 140/140, e2e 23/23(롤링페이퍼·두더지 랭킹 회귀 포함). 독립 검증을 배정했다.
 - phase-04-task-04 **completed**: 독립 검증 PASS(3/3). 이름 사칭과 랭킹 중복 한계, service_role이 RLS를 건너뛴다는 설명을 README에 추가했다. 이로써 **phase-04 6개 태스크가 모두 completed**다.
 - phase-06-task-04 구현 결과: day4 60장, day5 31장, warning 10장(한도 소진, 자물쇠 포함), 검사 PASS(day1~5 장 범위가 모두 일치). 남은 시각 문제(16장 차시명 줄바꿈)는 06-05 범위에 넣었다. 독립 검증을 배정했다.
+- phase-06-task-04 **completed**: 독립 검증 PASS(4/4). 검증자가 짚은 내용 문제(day4 7·8 라벨이 Claude Design인데 Claude Code로 표시, FR-023 표 누락, 체크리스트 항목)는 06-05 기준으로 추가했다. 06-05는 1~5일차 전체를 맞추는 작업으로 넓히고 05-05에 의존하게 했다.
