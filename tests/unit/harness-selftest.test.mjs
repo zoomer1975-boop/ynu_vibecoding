@@ -91,3 +91,17 @@ test("vm 로더: DOMContentLoaded 안의 화면 코드는 실행하지 않고 �
   const ctx = loadScript(f);
   assert.equal(ctx.add(2, 3), 5);
 });
+
+test("RLS: 한글 이름 테이블도 검사하고, 잠갔으면 통과(03-05 검증 참고)", () => {
+  assert.equal(checkRlsSql("create table 할일 (id int);", "supabase/x.sql").problems.length, 1);
+  assert.deepEqual(checkRlsSql("create table public.할일 (id int);\nalter table public.할일 enable row level security;", "supabase/x.sql").problems, []);
+  assert.deepEqual(checkRlsSql('create table "내 표" (id int);\nalter table "내 표" enable row level security;', "supabase/x.sql").problems, []);
+});
+test("RLS: E 문자열(백슬래시 이스케이프)이 뒤 SQL을 삼키지 않는다", () => {
+  const sql = String.raw`select E'a\'b';` + "\ncreate table public.t (id int);";
+  assert.equal(checkRlsSql(sql, "supabase/x.sql").problems.length, 1);
+});
+test("RLS: select … into 로 만든 테이블도 잠가야 한다", () => {
+  assert.equal(checkRlsSql("select * into public.copy_t from public.t;", "supabase/x.sql").problems.length, 1);
+  assert.deepEqual(checkRlsSql("select * into public.copy_t from public.t;\nalter table public.copy_t enable row level security;", "supabase/x.sql").problems, []);
+});

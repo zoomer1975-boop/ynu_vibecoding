@@ -5,8 +5,12 @@
 export const DEMO_MARK = "-- DEMO-ONLY: RLS-UNLOCKED";
 export const DEMO_FILE = "supabase/demo-unlocked.sql";
 
-const CREATE_RE = /^create\s+(?:(?:global|local)\s+)?(?:(temp|temporary|unlogged)\s+)?table\s+(?:if\s+not\s+exists\s+)?([\w."]+)/i;
-const ENABLE_RE = /^alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([\w."]+)\s+enable\s+row\s+level\s+security\b/i;
+// 이름: 한글 등 유니코드 글자 허용, "따옴표 이름"(공백 포함 가능), 스키마.이름 (03-05 검증 참고 반영)
+const NAME = String.raw`(?:"[^"]+"|[\p{L}\p{N}_$]+)(?:\.(?:"[^"]+"|[\p{L}\p{N}_$]+))?`;
+const CREATE_RE = new RegExp(String.raw`^create\s+(?:(?:global|local)\s+)?(?:(temp|temporary|unlogged)\s+)?table\s+(?:if\s+not\s+exists\s+)?(${NAME})`, "iu");
+// select … into [temp|unlogged] [table] 이름 … 도 새 테이블을 만든다
+const SELECT_INTO_RE = new RegExp(String.raw`^select\b.*?\binto\s+(?:(temp|temporary|unlogged)\s+)?(?:table\s+)?(${NAME})`, "iu");
+const ENABLE_RE = new RegExp(String.raw`^alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?(${NAME})\s+enable\s+row\s+level\s+security\b`, "iu");
 
 function norm(name) {
   return name.replace(/"/g, "").replace(/^public\./i, "").toLowerCase();
@@ -39,8 +43,10 @@ export function splitSqlStatements(sql) {
       }
       cur += " ";
     } else if (c === "'" || c === '"') {
+      // E'…' 문자열은 백슬래시 이스케이프(\')를 쓴다
+      const eString = c === "'" && /(^|[^\p{L}\p{N}_])[eE]$/u.test(cur);
       let j = i + 1;
-      while (j < n && !(sql[j] === c && sql[j + 1] !== c)) j += sql[j] === c ? 2 : 1;
+      while (j < n && !(sql[j] === c && sql[j + 1] !== c)) j += sql[j] === c || (eString && sql[j] === "\\") ? 2 : 1;
       cur += sql.slice(i, j + 1);
       i = j + 1;
     } else if (c === "$" && /^\$(?:[A-Za-z_]\w*)?\$/.test(sql.slice(i, i + 64))) {
@@ -76,7 +82,7 @@ export function checkRlsSql(sqlText, filePath = "sql") {
   const tables = [];
   const enabledAnywhere = new Set(st.map((s) => s.match(ENABLE_RE)).filter(Boolean).map((m) => norm(m[1])));
   st.forEach((s, i) => {
-    const m = s.match(CREATE_RE);
+    const m = s.match(CREATE_RE) || s.match(SELECT_INTO_RE);
     if (!m || /^temp/i.test(m[1] ?? "")) return;
     const t = norm(m[2]);
     tables.push(t);
