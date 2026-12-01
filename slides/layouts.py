@@ -203,7 +203,14 @@ def section_slide(prs, session_id, title, hours, goals, notes, footer):
                  MSO_ANCHOR.MIDDLE)
     # 차시명이 길면(예: 환경 세팅) 두 줄에 맞도록 32pt로 줄인다
     size = 40 if estimate_lines(title, 40, FIT["section_title"][0]) <= 2 else 32
-    _write(t, title, size, YU_BLUE, bold=True, spacing=1.1)
+    lines = section_title_lines(title, size)
+    _write(t, lines[0], size, YU_BLUE, bold=True, spacing=1.1)
+    if len(lines) == 2:  # 한 줄에 안 들어가는 "A + B" 차시명은 "+" 앞에서 줄을 바꾼다(같은 문단 안 줄바꿈)
+        p = t.text_frame.paragraphs[0]
+        p.add_line_break()
+        run = p.add_run()
+        run.text = lines[1]
+        _set_font(run, size, YU_BLUE, bold=True)
     pill = _rect(slide, "body-hours", SLIDE_W - MARGIN - Inches(2.2), Inches(1.7), Inches(2.2), Inches(0.75),
                  YU_BLUE, MSO_SHAPE.ROUNDED_RECTANGLE)
     pill.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -250,20 +257,47 @@ def code_slide(prs, title, code, notes, footer, caption=""):
     return slide
 
 
-def practice_slide(prs, title, prompt, checkpoint, guide, notes, footer):
-    """실습 안내: 프롬프트 예시 상자, 체크포인트 폴더, 가이드 주소."""
+DEFAULT_PROMPT_LABEL = "프롬프트 예시 — Claude Code에 그대로 입력"
+
+
+def section_title_lines(title, size):
+    """차시명 줄 나누기: 한 줄에 안 들어가고 " + "가 있으면 "+" 앞에서 두 줄로, 아니면 한 덩어리."""
+    width = FIT["section_title"][0]
+    if " + " in title and estimate_lines(title, size, width) > 1:
+        left, right = title.split(" + ", 1)
+        return [left, "+ " + right]
+    return [title]
+
+
+def prompt_style(prompt):
+    """프롬프트 글자 크기·상자 높이(인치). 4줄(26pt)에 안 들어가면 24pt·6줄 상자. 6줄도 넘치면 None."""
+    text = f"“{prompt.strip()}”"
+    for kind, box_in in (("prompt", 2.7), ("prompt_long", 3.3)):
+        width, pt, max_lines = FIT[kind]
+        if estimate_lines(text, pt, width) <= max_lines:
+            return pt, box_in
+    return None
+
+
+def practice_slide(prs, title, prompt, checkpoint, guide, notes, footer, prompt_label=DEFAULT_PROMPT_LABEL):
+    """실습 안내: 프롬프트 예시 상자, 체크포인트 폴더, 가이드 주소.
+    prompt_label: 프롬프트 상자 이름표(입력 대상 도구). 예: "프롬프트 예시 — Claude Design에 입력"."""
     slide = _content_frame(prs, title, footer, notes)
-    box_h = Inches(2.7)
+    size, box_in = prompt_style(prompt) or (24, 3.3)
+    long = size == 24
+    box_h = Inches(box_in)
     _rect(slide, "meta-prompt-bg", MARGIN, CONTENT_TOP, CONTENT_W, box_h, HL)
     _rect(slide, "meta-prompt-bar", MARGIN, CONTENT_TOP, Inches(0.08), box_h, YU_SKY)
-    label = _textbox(slide, "meta-prompt-label", MARGIN + Inches(0.4), CONTENT_TOP + Inches(0.2), Inches(5), Inches(0.4))
-    _write(label, "프롬프트 예시 — Claude Code에 그대로 입력", 16, MUTED, bold=True)
-    p = _textbox(slide, "body-prompt", MARGIN + Inches(0.4), CONTENT_TOP + Inches(0.7),
-                 CONTENT_W - Inches(0.8), box_h - Inches(0.85))
-    _write(p, f"“{prompt.strip()}”", 26, TEXT, spacing=1.25)
+    label = _textbox(slide, "meta-prompt-label", MARGIN + Inches(0.4), CONTENT_TOP + Inches(0.2),
+                     CONTENT_W - Inches(0.8), Inches(0.4))
+    _write(label, prompt_label or DEFAULT_PROMPT_LABEL, 16, MUTED, bold=True)
+    top = Inches(0.62 if long else 0.7)
+    p = _textbox(slide, "body-prompt", MARGIN + Inches(0.4), CONTENT_TOP + top,
+                 CONTENT_W - Inches(0.8), box_h - top - Inches(0.15))
+    _write(p, f"“{prompt.strip()}”", size, TEXT, spacing=1.2 if long else 1.25)
     rows = [("체크포인트", checkpoint), ("가이드", guide)]
     for i, (k, v) in enumerate(rows):
-        y = CONTENT_TOP + box_h + Inches(0.4) + Inches(0.85) * i
+        y = CONTENT_TOP + box_h + Inches(0.3 if long else 0.4) + Inches(0.85) * i
         kb = _textbox(slide, f"body-row-key-{i + 1}", MARGIN, y, Inches(2.4), Inches(0.65), MSO_ANCHOR.MIDDLE)
         _write(kb, k, BODY_PT, YU_BLUE, bold=True)
         vb = _textbox(slide, f"body-row-val-{i + 1}", MARGIN + Inches(2.4), y, CONTENT_W - Inches(2.4), Inches(0.65),
@@ -332,6 +366,7 @@ FIT = {
     "bullet": (11.2, BODY_PT, 2),
     "caption": (11.8, BODY_PT, 1),
     "prompt": (11.0, 26, 4),
+    "prompt_long": (11.0, 24, 6),  # 4줄(26pt)에 안 들어가면 24pt·높은 상자(practice_slide)
     "row": (9.4, BODY_PT, 1),
     "warn_message": (10.0, 30, 2),
     "warn_bullets": (10.7, BODY_PT, 6),

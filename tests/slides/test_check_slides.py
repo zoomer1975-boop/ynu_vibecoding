@@ -114,6 +114,23 @@ class CheckSlidesTest(unittest.TestCase):
         self.assertEqual(len([p for p in problems if "links.slides" in p]), 2, problems)
 
 
+class PracticeLabelTest(unittest.TestCase):
+    def label_text(self, **kwargs):
+        prs = L.new_presentation()
+        L.practice_slide(prs, "실습", "요청", "examples/x", "/guide", "노트", "DAY 4", **kwargs)
+        return next(sh for sh in prs.slides[0].shapes if sh.name == "meta-prompt-label").text_frame.text
+
+    def test_prompt_label_default_and_override(self):
+        self.assertEqual(self.label_text(), L.DEFAULT_PROMPT_LABEL)
+        self.assertEqual(self.label_text(prompt_label="프롬프트 예시 — Claude Design에 입력"),
+                         "프롬프트 예시 — Claude Design에 입력")
+        spec = {"day": 4, "slides": [{"layout": "practice", "title": "t", "prompt": "p", "checkpoint": "c",
+                                      "guide": "g", "prompt_label": "프롬프트 예시 — Claude Design에 입력", "notes": "n"}]}
+        prs = build_slides.build("sample", spec, SESSIONS)
+        label = next(sh for sh in prs.slides[0].shapes if sh.name == "meta-prompt-label").text_frame.text
+        self.assertEqual(label, "프롬프트 예시 — Claude Design에 입력")
+
+
 class BuildSlidesTest(unittest.TestCase):
     def spec(self, **extra):
         slide = {"layout": "bullets", "title": "t", "message": "m", "bullets": ["a"], "notes": "n"}

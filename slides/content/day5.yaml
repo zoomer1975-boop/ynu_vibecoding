@@ -41,7 +41,7 @@ slides:
     bullets:
       - "쓰는 곳: 웹페이지의 버튼·입력·화면 바꾸기"
       - "장점: 설치 없이 브라우저로 / 단점: 규칙이 느슨해 실수가 숨어요"
-      - "예: Gmail·구글 지도 같은 웹 화면, 우리가 만든 로또·To-Do"
+      - "알려진 사례: Gmail·Google 지도의 웹 화면, 우리 로또·To-Do"
     notes: |
       1~3일차에 우리가 쓴 script.js가 JavaScript다. 웹사이트의 동작은 거의 모두 JavaScript로 만든다.
       단점의 예: 숫자와 글자를 섞어도 오류 없이 이상한 결과가 나온다. 그래서 검사(테스트)가 더 중요하다.
@@ -53,9 +53,10 @@ slides:
     bullets:
       - "쓰는 곳: 웹 서버, 개발 도구, 자동 검사"
       - "장점: 화면과 서버를 한 언어로 / 단점: 계산이 무거운 일엔 약해요"
-      - "예: Netflix·PayPal 웹 서버 일부, 하네스 시연의 검사 도구"
+      - "알려진 사례: Netflix·PayPal이 웹 서버 일부에 쓴다고 공개한 적 있음"
     notes: |
-      1일차에 Node.js를 설치했다. 하네스 시연의 npm run gates도 Node.js로 돌았다.
+      1일차에 Node.js를 설치했다. 하네스 시연의 npm run gates와 가이드 사이트(VitePress)도 Node.js로 돈다.
+      대표 서비스는 회사가 공개한 알려진 사례다. 큰 서비스는 여러 언어를 함께 쓰고 기술도 바뀌므로 "이 언어로만 만들었다"는 뜻이 아니라고 덧붙인다(가이드 /capstone/trd 1절의 안내).
       우리 종합 제작에서는 서버를 만들지 않으므로 Node.js 코드를 직접 쓰지 않는다. Supabase가 서버 역할을 한다.
 
   - layout: bullets
@@ -65,33 +66,57 @@ slides:
     bullets:
       - "쓰는 곳: 데이터 분석, AI 모델, 반복 작업 자동화, 서버"
       - "장점: 배우기 쉽고 도구가 많아요 / 단점: 브라우저에선 못 돌아요"
-      - "예: Instagram 서버(Django), 이 강의 슬라이드 생성 도구"
+      - "알려진 사례: Instagram 서버(Django), 이 강의 슬라이드 도구"
     notes: |
       이 강의 슬라이드도 Python(python-pptx)으로 만들었다고 보여 주면 반응이 좋다.
       웹 화면을 Python만으로 만들 수는 없다. 화면은 결국 HTML/CSS/JavaScript가 그린다.
 
   - layout: bullets
-    title: 그 밖의 언어
+    title: Java·Kotlin — 안드로이드·큰 서버
     footer: 개발 언어
-    message: 휴대폰 앱과 큰 회사 시스템에는 다른 언어를 써요
+    message: 오래 쓰여 안정적이고, 큰 시스템을 나눠 만들기 좋아요
     bullets:
-      - "Kotlin·Java: 안드로이드 앱, 은행·쇼핑몰 같은 큰 서버"
-      - "Swift: 아이폰 앱 / 장점은 빠르고 단단, 단점은 배우는 데 오래"
-      - "SQL: 데이터베이스에 묻는 언어 — 3일차 자물쇠도 SQL"
+      - "쓰는 곳: 안드로이드 앱, 은행·쇼핑몰·공공기관의 큰 서버"
+      - "장점: 안정적, Kotlin은 더 짧고 안전 / 단점: 준비할 것이 많아 무거움"
+      - "알려진 사례: Google이 안드로이드 앱에 Kotlin 권장, 전자정부 프레임워크(Java)"
     notes: |
+      Kotlin은 Java를 더 짧고 안전하게 쓰도록 만든 언어라고만 설명한다. 설치·빌드·프로젝트 구조 등 준비할 것이 많아 3시간짜리 작은 앱에는 무겁다.
+      국내 공공기관 서버에 많이 쓰는 전자정부 표준프레임워크가 Java 기반이다. 대표 서비스는 알려진 사례일 뿐 "이 언어로만 만들었다"는 뜻이 아니다.
+
+  - layout: bullets
+    title: Swift — 아이폰 앱의 언어
+    footer: 개발 언어
+    message: Apple 기기(아이폰·아이패드·Mac) 앱을 만드는 기본 언어예요
+    bullets:
+      - "쓰는 곳: 아이폰·아이패드·Mac 앱"
+      - "장점: 빠르고 단단, 카메라·알림 같은 기기 기능 / 단점: Mac과 Xcode 필요"
+      - "알려진 사례: Apple이 2014년에 발표한 Apple 기기 앱의 기본 언어"
+    notes: |
+      Apple 기기용이라 안드로이드·웹에서는 쓰지 않는다. 앱을 만들려면 Mac과 Xcode가 있어야 하고 배우는 데 시간이 걸린다.
       앱스토어에 올리는 휴대폰 앱은 Kotlin·Swift로 만들지만, 우리는 휴대폰 브라우저로 여는 웹앱을 만든다. 그래서 설치 없이 주소만 보내면 된다.
-      SQL은 이미 써 봤다. create table, enable row level security가 모두 SQL이다.
+
+  - layout: bullets
+    title: SQL — 데이터베이스에 묻는 언어
+    footer: 개발 언어
+    message: 우리는 이미 써 봤어요 — 3일차 자물쇠도 SQL이에요
+    bullets:
+      - "쓰는 곳: 테이블 만들기, 조회·저장, 자물쇠(RLS) 정책"
+      - "장점: 원하는 것만 적으면 DB가 찾아 줌 / 단점: 화면은 못 만들고, 자물쇠를 안 켜면 데이터가 드러남"
+      - "알려진 사례: PostgreSQL·MySQL 같은 DB, 우리가 쓴 Supabase(PostgreSQL)"
+    notes: |
+      create table, enable row level security, select tablename, rowsecurity … 가 모두 SQL이다.
+      거의 모든 DB가 비슷한 문법을 쓴다. 단점의 "자물쇠를 안 켜면 데이터가 통째로 드러난다"는 3일차 위험 시연과 연결한다.
 
   - layout: bullets
     title: 어떤 프로젝트에 어떤 언어?
     footer: 개발 언어
     message: 만들 것 → 맞는 언어로 연결해 봐요
     bullets:
-      - "웹 화면 → HTML·CSS·JavaScript / 서버 → Node.js·Python"
+      - "웹 화면 → HTML·CSS·JavaScript / 서버 → Node.js·Python·Java"
       - "데이터 분석·AI → Python / 휴대폰 앱 → Kotlin·Swift"
       - "데이터 저장 → DB + SQL (우리는 Supabase)"
     notes: |
-      비교표를 한 장으로 정리한 것이다. 수강생에게 "배달 앱을 만든다면?"처럼 예를 하나 던지고 고르게 해 본다.
+      가이드 /capstone/trd 2절의 표를 한 장으로 정리한 것이다(서버는 Node.js, Python, Java/Kotlin). 우리 강의는 서버를 직접 만들지 않고 Supabase가 대신한다. 수강생에게 "배달 앱을 만든다면?"처럼 예를 하나 던지고 고르게 해 본다.
       정답이 하나는 아니다. 팀이 이미 아는 기술, 남은 시간, 비용도 고르는 기준이라는 점을 덧붙인다.
 
   - layout: bullets
@@ -110,7 +135,7 @@ slides:
   - layout: practice
     title: TRD 만들기
     footer: 팀 실습
-    prompt: "/harness-loop-fullstack-kor:trd-generator docs/PRD.md 기준으로 기술 결정을 정리해 줘. HTML/CSS/JS와 Supabase로 만들고 싶어"
+    prompt: "/harness-loop-fullstack-kor:trd-generator docs/PRD.md 기준으로 기술 결정을 정리해 줘. 빌드 없는 HTML/CSS/JS + Supabase(공개 키) + Google 로그인 + GitHub Pages로 만든다. 테이블마다 열 표와, 읽기·추가·수정·삭제를 누가 하는지 정책 표를 넣어 줘. 모든 테이블은 create table 바로 다음 줄에 RLS를 켠다. 고르지 않은 대안과 이유도 한 줄씩 적어 줘."
     checkpoint: examples/capstone/rolling-paper/docs
     guide: /capstone/trd
     notes: |
@@ -141,9 +166,10 @@ slides:
   - layout: practice
     title: Plan 만들기
     footer: 팀 실습
-    prompt: "/harness-loop-fullstack-kor:plan-generator PRD와 TRD로 작업 계획을 세워 줘. 하네스와 루프는 만들지 말고 계획까지만 해 줘"
+    prompt: "/harness-loop-fullstack-kor:plan-generator PRD와 TRD로 작업 계획을 세워 줘. 하네스와 루프는 만들지 말고 계획까지만 해 줘. 3시간 안에 끝나도록 태스크 5~7개로, 태스크마다 수용 기준·예상 시간·담당. 순서는 ① 화면 뼈대 + 배포 → ② 로그인 → ③ 테이블·자물쇠 → ④ 저장·목록 → ⑤ 디자인."
     checkpoint: examples/capstone/rolling-paper/docs
     guide: /capstone/plan
+    prompt_label: "프롬프트 요지 — 원문은 가이드에서 복사해 Claude Code에 입력"
     notes: |
       "하네스와 루프는 만들지 말고 계획까지만"을 꼭 붙인다. 이 문장이 없으면 다음 단계로 이어서 진행하려 한다.
       완성본 예시는 rolling-paper/docs/plan.md다. 태스크마다 목표, 예상 시간, 담당이 적혀 있다.
@@ -228,12 +254,12 @@ slides:
   - layout: practice
     title: 첫 단계 요청 예시
     footer: 팀 실습
-    prompt: "docs/PRD.md와 plan의 ①단계를 읽고 화면 뼈대만 만들어 줘. 빌드 없는 HTML/CSS/JS로, 아직 DB와 로그인은 넣지 마. 다 되면 GitHub Pages에 올리는 방법을 알려 줘."
+    prompt: "docs/PRD.md와 docs/TRD.md를 읽고, plan_setup의 첫 태스크를 해 줘. index.html, style.css, script.js, config.js 네 파일로 화면 뼈대만 만들어 줘(아직 로그인·DB 없이). PRD의 화면 목록대로 화면을 나누고, 휴대폰 폭 390px에서 가로 스크롤이 없게 해 줘. config.js에는 Supabase 주소와 공개 키 자리표시 값만 넣어 줘."
     checkpoint: examples/capstone/rolling-paper
     guide: /capstone/build
     notes: |
       문서를 읽고 시작하라고 말하면 AI가 팀이 정한 범위 안에서 만든다. 한 단계씩 요청하는 예시다.
-      배포는 2일차에 배운 GitHub Pages 방법 그대로다. 완성본 예시 rolling-paper의 앱 폴더와 비교해 봐도 된다.
+      뼈대가 되면 2일차에 배운 GitHub Pages 방법 그대로 커밋·push하고 Pages를 켠다. 완성본 예시 rolling-paper의 앱 폴더와 비교해 봐도 된다.
       점검 1(휴대폰에서 열림)을 통과하면 ②단계로 넘어간다.
 
   - layout: warning
@@ -314,12 +340,12 @@ slides:
     footer: 발표 · 보안
     message: 필수 항목이 하나라도 빠지면 발표 전에 고쳐요
     bullets:
-      - 배포 URL이 휴대폰에서 열린다
-      - "배포 URL에서 Google 로그인 → 이름 → 로그아웃"
-      - "모든 테이블 자물쇠 잠금 — rowsecurity 전부 true"
+      - "① 배포 URL이 휴대폰에서 열린다 ② 배포 URL에서 Google 로그인 → 이름 → 로그아웃"
+      - "③ 모든 테이블 자물쇠 잠금 — rowsecurity 전부 true"
+      - "④ PRD 핵심 수용 기준 2~3개를 시연 순서에 넣었다"
     notes: |
       테스트 담당이 확인하고 모두 체크한다. 자물쇠 항목은 SQL Editor 결과 화면을 강사에게 보여 주는 것으로 확인한다.
-      PRD 핵심 수용 기준 2~3개를 시연 순서에 넣었는지도 필수 항목이다.
+      필수는 네 개다(가이드 /capstone/presentation 2절). 화면 글머리 칸이 세 개라 ①②를 한 줄에 묶었다.
       자물쇠가 열린 팀은 발표 순서를 뒤로 미루고 먼저 잠그게 한다.
 
   - layout: code

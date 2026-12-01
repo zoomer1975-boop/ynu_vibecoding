@@ -158,17 +158,18 @@ await supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY).from("scores").inse
 
 ## STEP 5. 🔒 자물쇠 점검 (마지막 단계, 꼭!)
 
-1. 내 게임 페이지에 로그인한 상태에서 `F12` Console에 아래 요청을 한 줄씩 보내 봅니다. 첫 줄은 `config.js`의 주소와 공개 키로 연결을 하나 새로 만듭니다(같은 브라우저라 로그인 상태도 그대로 씁니다).
+1. 내 게임 페이지에 로그인한 상태에서 `F12` Console에 아래 요청을 한 줄씩 보내 봅니다. 혹시 정책이 잘못돼 있어도 피해가 한 줄로 끝나도록 **표 전체가 아니라 기록 한 줄만** 대상으로 합니다. 첫 줄은 `config.js`의 주소와 공개 키로 연결을 하나 새로 만듭니다(같은 브라우저라 로그인 상태도 그대로 씁니다).
 
 ```js
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const otherId = 12; // Table Editor → scores에서 고른 "남의 기록" id 하나로 바꾸기
 
-// 남의 기록(그리고 내 기록) 지우기 시도
-await sb.from('scores').delete().neq('id', 0).select();
+// 남의 기록 한 줄 지우기 시도
+await sb.from('scores').delete().eq('id', otherId).select();
 // → data가 [](0행)이거나 permission denied 오류면 통과
 
-// 점수 고치기 시도
-await sb.from('scores').update({ score: 999 }).neq('id', 0).select();
+// 그 기록 점수 고치기 시도
+await sb.from('scores').update({ score: 999 }).eq('id', otherId).select();
 // → data가 [](0행)이거나 permission denied 오류면 통과
 ```
 

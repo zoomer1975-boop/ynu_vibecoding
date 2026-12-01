@@ -13,7 +13,7 @@ content 파일 형식:
     - {layout: section, session: d1-s5, hours?, notes}   # 차시명·시간·목표는 curriculum.yaml에서 가져온다
     - {layout: bullets, title, message, bullets: [최대 3개], notes}
     - {layout: code, title, caption?, code, notes}
-    - {layout: practice, title, prompt, checkpoint, guide, notes}
+    - {layout: practice, title, prompt, checkpoint, guide, prompt_label?, notes}   # prompt_label: 입력 대상 도구 이름표
     - {layout: image, title, image(저장소 기준 경로), caption, notes}
     - {layout: warning, title, message, bullets: [최대 3개], mark?, notes}
 dayN 덱은 그날의 모든 차시 section 장이 curriculum 순서대로 있어야 한다. 다른 덱(sample 등)은 순서만 맞으면 된다.
@@ -97,13 +97,15 @@ def fit_slide(s):
         "title": [("cover_title", "title"), ("subtitle", "subtitle")],
         "bullets": [("title", "title"), ("message", "message")],
         "code": [("title", "title"), ("caption", "caption")],
-        "practice": [("title", "title"), ("prompt", "prompt"), ("row", "checkpoint"), ("row", "guide")],
+        "practice": [("title", "title"), ("row", "checkpoint"), ("row", "guide")],
         "image": [("title", "title"), ("caption", "caption")],
         "warning": [("title", "title"), ("warn_message", "message")],
     }.get(layout, [])
     for kind, key in fields:
         if s.get(key):
             errs += L.fit_errors(kind, s[key])
+    if layout == "practice" and s.get("prompt") and L.prompt_style(str(s["prompt"])) is None:
+        errs.append(f"prompt 글이 길어 넘칠 수 있습니다(24pt 6줄 초과): {str(s['prompt'])[:30]!r}")
     if layout == "bullets":
         for b in s.get("bullets") or []:
             errs += L.fit_errors("bullet", b)
@@ -150,7 +152,8 @@ def build(deck, spec, sessions):
         elif kind == "code":
             L.code_slide(prs, s["title"], s["code"], notes, footer, s.get("caption", ""))
         elif kind == "practice":
-            L.practice_slide(prs, s["title"], s["prompt"], s["checkpoint"], s["guide"], notes, footer)
+            L.practice_slide(prs, s["title"], s["prompt"], s["checkpoint"], s["guide"], notes, footer,
+                             s.get("prompt_label") or L.DEFAULT_PROMPT_LABEL)
         elif kind == "image":
             L.image_slide(prs, s["title"], s["image"], s["caption"], notes, footer)
         elif kind == "warning":

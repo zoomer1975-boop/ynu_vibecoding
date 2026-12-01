@@ -175,19 +175,20 @@ slides:
     footer: 보안 시연
     caption: 로그인한 사람의 id = user_id 인 행만 열어요
     code: |
-      -- demo-unlocked.sql (2-2) 정책 추가
+      -- (2-2) 정책 두 개: 본인 행만 조회·삭제
       create policy "demo: 본인 조회" on public.demo_unlocked
         for select to authenticated using (auth.uid() = user_id);
-
-      // 테스트 사용자 A로 로그인한 뒤 다시
-      await sb.from('demo_unlocked').select('*');
-      // → 내 행 1개만 보인다 (남의 행은 여전히 안 보임)
-      await sb.from('demo_unlocked').delete().eq('id', 3).select();
-      // → [] 남의 행은 지울 수 없다
+      create policy "demo: 본인 삭제" on public.demo_unlocked
+        for delete to authenticated using (auth.uid() = user_id);
+      -- 테스트 사용자 A의 행 1개 넣기(이메일을 A의 것으로 바꿔 실행)
+      insert into public.demo_unlocked (user_id, owner_name, memo)
+        select id, '강사(테스트 사용자 A)', '…' from auth.users
+        where email = 'test-a@example.com';
+      // A로 로그인 → select: 내 행 1개만 / delete id 3: [] (남의 행)
     notes: |
-      강사 시연: (2-2)의 정책 두 개(조회·삭제)와 테스트 사용자 A의 행 insert를 실행한다. 이메일은 테스트 사용자 A로 바꿔 둔다.
-      Console에서 signInWithPassword로 A로 로그인한다. 비밀번호를 칠 때는 화면 공유를 잠시 끈다.
-      내 행만 보이고 남의 행 삭제가 0행인 것을 확인한 뒤 signOut 한다.
+      강사 시연: demo-unlocked.sql (2-2)의 정책 두 개(조회·삭제)와 테스트 사용자 A의 행 insert를 차례로 실행한다. insert의 이메일은 테스트 사용자 A의 것으로 바꿔 둔다(memo는 파일 원문 '이 행은 내 것이라 나만 보인다').
+      Console에서 await sb.auth.signInWithPassword({ email, password })로 A로 로그인한다. 비밀번호를 칠 때는 화면 공유를 잠시 끈다.
+      await sb.from('demo_unlocked').select('*') → 내 행 1개만, await sb.from('demo_unlocked').delete().eq('id', 3).select() → [] (남의 행은 못 지움)을 확인한 뒤 await sb.auth.signOut() 한다.
 
   - layout: code
     title: ⑤ 정리와 확인
@@ -391,7 +392,7 @@ slides:
   - layout: section
     session: d3-s3
     notes: |
-      2일차에 만든 두더지 잡기(my-mole)에 로그인과 랭킹을 붙인다. To-Do에서 붙인 로그인 코드를 그대로 응용한다.
+      2일차에 만든 두더지 잡기(my-mole을 복사한 새 폴더)에 로그인과 랭킹을 붙인다. To-Do에서 붙인 로그인 코드를 그대로 응용한다.
       랭킹 테이블(scores)은 schema.sql에 이미 있다. 자물쇠 정책이 To-Do와 어떻게 다른지가 포인트다.
 
   - layout: bullets
@@ -427,23 +428,47 @@ slides:
   - layout: practice
     title: STEP 1 — 두더지에 로그인 붙이기
     footer: 실습
-    prompt: 내 두더지 잡기에 To-Do 앱과 같은 방식으로 Supabase 연결(config.js)과 Google 로그인·로그아웃을 붙여 줘. 로그인하면 이름을 보여 주고, 로그인하지 않아도 게임은 할 수 있게 해 줘.
+    prompt: "두더지 잡기에 Supabase 연결과 Google 로그인을 붙여 줘. config.js에 SUPABASE_URL·SUPABASE_ANON_KEY 자리표시 두 줄, 값이 \"여기에_…\" 그대로면 안내 띠만 보이고 게임은 되게. 로그인하면 \"이름님\"과 [로그아웃], 이름은 playerName 함수로. redirectTo는 location.origin + location.pathname."
+    prompt_label: "프롬프트 요지 — 원문은 가이드에서 복사해 Claude Code에 입력"
     checkpoint: examples/05-mole-ranking/step-1
     guide: /day3/mole-ranking
     notes: |
-      my-mole 폴더에서 시작한다. config.js는 To-Do에서 쓴 것을 복사하면 된다(같은 Supabase 프로젝트를 쓴다).
-      두더지 배포 주소도 Supabase Redirect URLs에 있어야 배포 주소에서 로그인된다. 로컬에서 먼저 확인한다.
+      2일차 my-mole 폴더(또는 examples/03-mole/final, images 포함)를 복사한 새 폴더(예: C:\vibe\my-mole-ranking)에서 시작한다. 화면의 프롬프트는 요지이고 원문은 가이드에서 복사한다.
+      config.js에는 To-Do에서 쓴 Project URL과 공개 키를 그대로 넣는다(같은 Supabase 프로젝트). 값을 넣기 전에는 안내 띠가 보이고 로그인 버튼이 꺼져 있어도 게임은 된다.
+      반드시 Live Server로 연다. 두더지를 배포했다면 그 주소도 Supabase Redirect URLs에 있어야 배포 주소에서 로그인된다. 로컬에서 먼저 확인한다.
 
   - layout: practice
-    title: STEP 2 — 점수 저장과 랭킹
+    title: STEP 2 — 끝나면 점수 저장(한 번만)
     footer: 실습
-    prompt: 게임이 끝나면 로그인한 경우에만 scores 테이블에 점수와 이름을 저장해 줘(user_id는 보내지 마). 저장 후 leaderboard 뷰에서 상위 10명을 불러와 랭킹으로 보여 줘. 로그인 안 했으면 로그인하면 기록이 저장됩니다를 보여 줘.
+    prompt: "게임이 끝나는 순간 로그인한 사람의 점수를 scores에 insert해 줘. 보낼 값은 score와 player_name만, user_id는 보내지 마. 한 번만 저장되게 justEnded(prev, next) 함수를 써 줘. 로그아웃이면 저장하지 말고, 저장되면 \"기록을 저장했어요!\", 실패하면 \"기록 저장에 실패했어요.\"를 보여 줘."
+    prompt_label: "프롬프트 요지 — 원문은 가이드에서 복사해 Claude Code에 입력"
+    checkpoint: examples/05-mole-ranking/step-2
+    guide: /day3/mole-ranking
+    notes: |
+      주소 끝에 ?seconds=3을 붙이면 3초 만에 끝나서 여러 번 확인하기 좋다.
+      로그인하고 게임을 끝내면 "기록을 저장했어요!"가 보이고, Table Editor → scores에 한 게임당 한 줄이 생기며 user_id가 채워져 있는지 본다(두 줄이면 저장이 두 번 불린 것).
+
+  - layout: practice
+    title: STEP 3 — 랭킹 TOP 10
+    footer: 실습
+    prompt: "게임판 아래에 \"랭킹 TOP 10\"을 만들어 줘. leaderboard 뷰에서 player_name, best_score를 큰 순서로 10개 불러와 \"순위 · 이름 · 점수\"로 보여 줘. 로그인하지 않아도 페이지를 열 때 불러오고, 저장에 성공하면 다시 불러와 줘. 기록이 없으면 \"아직 기록이 없어요\", 이름은 textContent로."
+    prompt_label: "프롬프트 요지 — 원문은 가이드에서 복사해 Claude Code에 입력"
     checkpoint: examples/05-mole-ranking/step-3
     guide: /day3/mole-ranking
     notes: |
-      체크포인트는 step-2(점수 저장만)와 step-3(랭킹까지)로 나뉘어 있다. 막힌 지점에 맞는 폴더로 합류한다.
-      게임을 두세 번 해서 랭킹에 내 최고 점수 하나만 남는지 본다. 옆 사람 점수도 랭킹에 같이 보이면 성공이다.
-      저장이 실패하면 "기록 저장에 실패했어요" 문구가 뜨고 게임 화면은 그대로여야 한다.
+      로그아웃 상태에서도 랭킹이 보여야 한다(scores는 누구나 조회). 옆 사람 기록도 같이 보이면 성공이다.
+      게임을 두세 번 해서 같은 사람은 최고 점수 한 줄만 남는지 본다. 이름을 textContent로 넣는 이유는 이름 칸에 쓴 HTML이 실행되지 않게 하기 위해서다.
+
+  - layout: practice
+    title: STEP 4 — 비로그인 안내와 실패 문구
+    footer: 실습
+    prompt: "로그인 안 한 채 끝나면 저장 요청 없이 \"로그인하면 기록이 저장됩니다\"를 보여 줘. 저장이 실패하면 빨간 상자로 \"기록 저장에 실패했어요. …\"를 보여 주고 종료 화면·최종 점수·다시 시작 버튼은 그대로 둬. 랭킹을 못 불러오면 \"랭킹을 불러오지 못했어요\". 랭킹은 YU 클래식 카드로, 1등은 남색 배지, 390px에서 가로 스크롤 없게."
+    prompt_label: "프롬프트 요지 — 원문은 가이드에서 복사해 Claude Code에 입력"
+    checkpoint: examples/05-mole-ranking/final
+    guide: /day3/mole-ranking
+    notes: |
+      로그아웃하고 한 판 끝내면 안내 문구가 보이고 scores에 새 줄이 생기지 않는지 본다.
+      F12 Network를 Offline으로 바꾸고 로그인 상태로 게임을 끝내 빨간 실패 문구가 뜨고 최종 점수와 [다시 시작]이 그대로인지 시연한다.
 
   - layout: bullets
     title: 점수는 조작할 수 있어요
@@ -460,18 +485,21 @@ slides:
   - layout: code
     title: "자물쇠 점검 — 랭킹"
     footer: 랭킹
-    caption: 남의 기록 지우기를 직접 시도해 봐요
+    caption: 남의 기록 1행을 지우거나 고쳐 봐요
     code: |
-      // 로그인한 상태에서 F12 Console
-      await client.from('scores').delete().neq('id', 0).select();
-      // → [] (0행) 아무것도 지워지지 않으면 통과
+      // 로그인한 상태에서 F12 Console — config.js 값으로 연결
+      const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const otherId = 12; // Table Editor에서 고른 남의 기록 id 하나
 
-      await client.from('scores').update({ score: 999 })
-        .neq('id', 0).select();
-      // → [] (0행) 내 기록도 고칠 수 없으면 통과
+      await sb.from('scores').delete().eq('id', otherId).select();
+      // → [] (0행) 또는 권한 거부(42501)면 통과
+      await sb.from('scores').update({ score: 999 })
+        .eq('id', otherId).select();
+      // → [] (0행) 또는 권한 거부(42501)면 통과
     notes: |
-      client는 각자 script.js에서 Supabase를 연결한 변수 이름이다. 이름이 다르면 AI에게 "Console에서 쓸 수 있는 변수 이름"을 물어본다.
-      둘 다 [] 이면 통과다. 행이 지워지거나 바뀌면 자물쇠나 정책이 잘못된 것이니 강사를 부른다.
+      첫 줄은 config.js의 주소와 공개 키로 연결을 하나 새로 만든다. 같은 브라우저라 로그인 상태도 그대로 쓴다(script.js 안의 변수 이름은 몰라도 된다).
+      대상은 전체가 아니라 Table Editor → scores에서 고른 남의 기록 1행이다(12는 예시, 실제 id로 바꾼다). 예비 프로젝트처럼 여럿이 같은 DB를 쓸 때 전체 대상 요청은 위험하다.
+      data가 [](0행)이거나 permission denied(42501) 오류면 통과다. 행이 지워지거나 바뀌면 자물쇠나 정책이 잘못된 것이니 강사를 부른다.
       이어서 SQL Editor에서 check.sql을 실행해 scores가 true인지도 확인한다.
 
   - layout: warning
@@ -481,7 +509,7 @@ slides:
     bullets:
       - 대시보드 Table Editor에 자물쇠 경고가 없나요?
       - check.sql 결과가 모두 true인가요?
-      - Console에서 남의 기록 삭제가 0행이었나요?
+      - 남의 기록 삭제·수정이 0행 또는 권한 거부(42501)였나요?
     notes: |
       세 가지를 모두 확인한 사람만 손을 들게 한다. 하나라도 아니면 옆 사람과 같이 확인한다.
       AI에게 테이블을 새로 만들어 달라고 했다면 그 테이블도 목록에 나와야 하고 true여야 한다.
@@ -576,10 +604,11 @@ slides:
     bullets:
       - "check.sql 결과: todos, scores 모두 rowsecurity = true"
       - 대시보드에 자물쇠가 열린 테이블 경고가 없어요
-      - 남의 할 일·기록이 안 보이고, 지울 수 없어요
+      - 남의 할 일은 안 보이고, 남의 할 일·기록은 못 지워요
     notes: |
       DB 실습 전체를 마무리하는 장이다. 모두 SQL Editor에서 check.sql을 실행하게 하고 결과 화면을 강사에게 보여 주게 한다.
       false가 있으면 alter table public.테이블이름 enable row level security; 로 잠그고 필요한 정책을 추가한다.
+      랭킹(scores)은 누구나 조회하는 테이블이라 남의 기록이 보이는 것이 정상이다. 막혀야 하는 것은 남의 기록 수정·삭제다.
       강사는 시연용 demo_unlocked가 남아 있지 않은지 강사 프로젝트에서도 다시 확인한다.
 
   # ---------- d3-s5 "어떻게 검증할까?" 연결 ----------

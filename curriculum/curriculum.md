@@ -32,9 +32,9 @@
 |---|---|---|---|
 | 1. Supabase·DB 개념·보안 | 1.25시간 | • 데이터베이스와 테이블이 무엇인지, 공개 키와 비밀 키가 어떻게 다른지 안다<br>• RLS(자물쇠)가 꺼진 테이블은 공개 키만 있으면 누구나 읽고 지울 수 있다는 것을 시연으로 확인한다<br>• 테이블을 만들 때마다 RLS를 켜고 정책을 만들도록 AI에게 요청하고, 모든 테이블이 잠겼는지 점검할 수 있다 | 슬라이드 `day3.pptx` 2-18장<br>가이드 `/day3/supabase-security` |
 | 2. Google OAuth | 1.5시간 | • Google 계정으로 로그인하고 로그아웃하는 기능을 붙인다<br>• 로그인한 사람의 이름을 화면에 보여 준다 | 슬라이드 `day3.pptx` 19-28장<br>가이드 `/day3/google-oauth` |
-| 3. 게임 랭킹 저장 | 1.25시간 | • 로그인한 사용자의 두더지 잡기 점수를 저장하고 상위 10명 랭킹을 보여 준다<br>• 다른 사람의 기록은 고치거나 지울 수 없는지 자물쇠 점검으로 확인한다 | 슬라이드 `day3.pptx` 29-36장<br>가이드 `/day3/mole-ranking`<br>예제 `examples/05-mole-ranking` |
-| 4. To-Do DB | 1.5시간 | • 할 일을 DB에 저장해 새로고침하거나 다시 로그인해도 남게 한다<br>• 내 할 일이 다른 사람에게 보이지 않는지 자물쇠 점검으로 확인한다 | 슬라이드 `day3.pptx` 37-45장<br>가이드 `/day3/todo-db`<br>예제 `examples/04-todo-db` |
-| 5. "어떻게 검증할까?" 연결 | 0.5시간 | • AI가 만든 코드가 맞는지 어떻게 확인할지 스스로 질문해 본다 | 슬라이드 `day3.pptx` 46-50장<br>가이드 `/day3/verification` |
+| 3. 게임 랭킹 저장 | 1.25시간 | • 로그인한 사용자의 두더지 잡기 점수를 저장하고 상위 10명 랭킹을 보여 준다<br>• 다른 사람의 기록은 고치거나 지울 수 없는지 자물쇠 점검으로 확인한다 | 슬라이드 `day3.pptx` 29-38장<br>가이드 `/day3/mole-ranking`<br>예제 `examples/05-mole-ranking` |
+| 4. To-Do DB | 1.5시간 | • 할 일을 DB에 저장해 새로고침하거나 다시 로그인해도 남게 한다<br>• 내 할 일이 다른 사람에게 보이지 않는지 자물쇠 점검으로 확인한다 | 슬라이드 `day3.pptx` 39-47장<br>가이드 `/day3/todo-db`<br>예제 `examples/04-todo-db` |
+| 5. "어떻게 검증할까?" 연결 | 0.5시간 | • AI가 만든 코드가 맞는지 어떻게 확인할지 스스로 질문해 본다 | 슬라이드 `day3.pptx` 48-52장<br>가이드 `/day3/verification` |
 
 ## 4일차 — AI 디자인, 스킬, 팀 기획 (합계 6시간)
 
@@ -51,7 +51,7 @@
 
 | 차시 | 시간 | 학습 목표 | 연결 산출물 |
 |---|---|---|---|
-| 1. 개발 언어 소개 + TRD | 1시간 | • 대표 개발 언어가 각각 어디에 쓰이는지 안다<br>• 우리 프로젝트에 맞는 기술을 골라 TRD 문서로 정리한다 | 슬라이드 `day5.pptx` 2-11장<br>가이드 `/capstone/trd`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 2. Plan | 0.5시간 | • 만들 일을 작은 단계로 나눠 Plan 문서를 만든다 | 슬라이드 `day5.pptx` 12-15장<br>가이드 `/capstone/plan`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 3. 구현 | 3시간 | • 문서를 보며 바이브코딩으로 팀 앱을 만들고 배포한다<br>• 드라이버를 교대하며 역할대로 함께 작업한다<br>• 발표 전에 모든 테이블의 자물쇠가 잠겼는지 점검한다 | 슬라이드 `day5.pptx` 16-24장<br>가이드 `/capstone/build`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
-| 4. 발표 | 1.5시간 | • 배포 주소로 팀 앱을 정해진 발표 시간 안에 시연하고 설명한다<br>• 다른 팀의 발표를 보고 배운 점을 나눈다 | 슬라이드 `day5.pptx` 25-31장<br>가이드 `/capstone/presentation` |
+| 1. 개발 언어 소개 + TRD | 1시간 | • 대표 개발 언어가 각각 어디에 쓰이는지 안다<br>• 우리 프로젝트에 맞는 기술을 골라 TRD 문서로 정리한다 | 슬라이드 `day5.pptx` 2-13장<br>가이드 `/capstone/trd`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 2. Plan | 0.5시간 | • 만들 일을 작은 단계로 나눠 Plan 문서를 만든다 | 슬라이드 `day5.pptx` 14-17장<br>가이드 `/capstone/plan`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 3. 구현 | 3시간 | • 문서를 보며 바이브코딩으로 팀 앱을 만들고 배포한다<br>• 드라이버를 교대하며 역할대로 함께 작업한다<br>• 발표 전에 모든 테이블의 자물쇠가 잠겼는지 점검한다 | 슬라이드 `day5.pptx` 18-26장<br>가이드 `/capstone/build`<br>예제 `examples/capstone/rolling-paper`<br>예제 `examples/capstone/quiz-ranking` |
+| 4. 발표 | 1.5시간 | • 배포 주소로 팀 앱을 정해진 발표 시간 안에 시연하고 설명한다<br>• 다른 팀의 발표를 보고 배운 점을 나눈다 | 슬라이드 `day5.pptx` 27-33장<br>가이드 `/capstone/presentation` |

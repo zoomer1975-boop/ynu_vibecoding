@@ -77,15 +77,15 @@ slides:
   - layout: bullets
     title: 오늘 설치할 4가지
     footer: 환경 세팅
-    message: 가이드의 환경 세팅 페이지를 따라 순서대로 설치해요
+    message: Git → VS Code → Node.js → Claude Code 순서로 설치해요
     bullets:
-      - "VS Code: 코드를 보고 고치는 편집기(+ Live Server 확장)"
-      - "Git: 작업 기록을 저장 · Node.js LTS: 개발 도구 실행기"
+      - "Git: 작업 기록 저장, 4일차 플러그인 설치에도 필요"
+      - "VS Code + Live Server 확장: 편집기 · Node.js LTS: 도구 실행기"
       - "Claude Code CLI: 터미널에서 일하는 AI 코딩 도우미"
     notes: |
-      네 가지가 각각 무슨 역할인지 한 줄씩만 설명한다. 자세한 사용법은 쓰면서 익힌다.
-      강사 화면에서 VS Code 설치 화면을 함께 띄우고, 설치 옵션은 기본값 그대로 "다음"을 누르게 한다.
-      Git은 2일차 실습에 꼭 필요하니 건너뛰지 않게 한다.
+      가이드 /setup/의 "설치할 것 한눈에" 표와 같은 순서다. 네 가지가 각각 무슨 역할인지 한 줄씩만 설명한다.
+      Git을 먼저 까는 이유: 2일차 커밋과 4일차 플러그인 등록에 필요하고, Git 없이 플러그인을 등록하면 실패한다.
+      Git·VS Code·Node.js 설치 화면은 모두 기본값 그대로 Next를 누르게 한다. VS Code는 "PATH에 추가"가 체크되어 있는지만 본다.
 
   - layout: code
     title: Claude Code 설치
@@ -120,40 +120,44 @@ slides:
     footer: 환경 세팅
     caption: 폴더 이동, 목록 보기, 실행, 멈추기만 알면 돼요
     code: |
+      # 폴더 만들고 들어가기 (한 칸 위로 나가기는 cd ..)
+      mkdir C:\vibe\hello
+      cd C:\vibe\hello
       # 지금 폴더의 파일 목록 보기
       ls
-      # 폴더 만들고 그 안으로 들어가기
-      mkdir my-lotto
-      cd my-lotto
-      # 한 칸 위 폴더로 나가기
-      cd ..
-      # 실행 중인 프로그램 멈추기: Ctrl + C
+      # 실행 예시 1: 지금 폴더를 VS Code로 열기
+      code .
+      # 실행 예시 2: Claude Code 시작 → 멈추기는 Ctrl + C
+      claude
     notes: |
-      PowerShell에서 한 줄씩 직접 쳐 보게 한다. cd는 "폴더 안으로 들어가기", cd ..은 "한 칸 위로"라고 비유한다.
-      Ctrl + C는 복사가 아니라 "멈춤"이라는 점이 헷갈리니 강조한다. Claude Code를 끝낼 때도 Ctrl + C를 두 번 누른다.
+      PowerShell에서 한 줄씩 직접 쳐 보게 한다. 가이드 /setup/ 7절(터미널 기초)·8절(실습 폴더 만들기)과 같은 명령이다.
+      cd는 "폴더 안으로 들어가기", cd ..은 "한 칸 위로"라고 비유한다. code .은 VS Code를, claude는 Claude Code를 실행하는 예다.
+      Ctrl + C는 복사가 아니라 "멈춤"이라는 점이 헷갈리니 강조한다. Claude Code는 /exit를 치거나 Ctrl + C를 두 번 눌러 끝낸다.
+      C:\vibe를 만들 수 없다는 오류가 나오면 가이드대로 $HOME\vibe 아래에 만든다.
 
   - layout: bullets
     title: VS Code에서 시작하기
     footer: 환경 세팅
     message: 작업 폴더를 VS Code로 열고, 그 안의 터미널을 써요
     bullets:
-      - 파일 → 폴더 열기로 작업 폴더(my-lotto)를 열어요
+      - 파일 → 폴더 열기(또는 터미널에서 code .)로 작업 폴더를 열어요
       - "보기 → 터미널(Ctrl + `)로 터미널을 열어요"
       - 터미널에 claude 를 입력해 시작해요
     notes: |
       앞으로 모든 실습은 이 모양(왼쪽 파일 목록, 아래 터미널)으로 진행한다고 알려 준다.
-      강사 화면에서 my-lotto 폴더를 열고 터미널에서 claude를 실행하는 모습을 시연한다.
+      강사 화면에서 C:\vibe\hello 폴더를 열고 터미널에서 claude를 실행하는 모습을 시연한다.
       Claude Code는 지금 열린 폴더 안에서만 파일을 만든다는 점을 짚는다.
 
   - layout: practice
     title: 직접 해 봐요 — 첫 요청
     footer: 실습
-    prompt: hello.html 파일에 "안녕하세요, 바이브코딩!"이라는 큰 제목을 보여 줘
+    prompt: 안녕! 너는 무엇을 할 수 있어? 세 줄로 알려 줘.
     checkpoint: 없음(설치 확인용 연습)
     guide: /setup/
     notes: |
-      Claude Code가 파일을 만들어도 되는지 물으면 허용하는 방법을 보여 준다.
-      만들어진 hello.html을 탐색기에서 더블클릭해 브라우저로 열게 한다. 제목이 보이면 설치가 모두 끝난 것이다.
+      가이드 /setup/ 6절의 로그인 시험 질문이다. 답이 세 줄로 오면 로그인까지 끝난 것이다.
+      이어서 가이드 9절대로 C:\vibe\hello에 index.html을 만들고(가이드의 HTML을 붙여 넣고 저장) 오른쪽 아래 Go Live를 누른다.
+      브라우저 주소가 http://127.0.0.1:5500/index.html이고 "안녕하세요, 바이브코딩!"이 보이면 설치가 모두 끝난 것이다.
 
   - layout: bullets
     title: 한도에 대비한 보조 도구
@@ -174,8 +178,8 @@ slides:
     message: 세 가지가 모두 되면 다음 차시로 넘어가요
     bullets:
       - VS Code가 열리고 아래쪽에 터미널이 보여요
-      - git --version, node --version 에 번호가 나와요
-      - claude 를 입력하면 입력창이 나오고 hello.html이 열려요
+      - "git --version, node -v, claude --version에 번호가 나와요"
+      - 로그인해 질문에 답을 받고, index.html을 Go Live로 열었어요
     notes: |
       한 명씩 손을 들어 확인한다. 안 된 사람은 옆 사람과 짝을 지어 도와주게 한다.
       끝까지 설치가 안 되는 사람은 쉬는 동안 강사가 따로 봐 준다고 안내한다.
@@ -205,16 +209,17 @@ slides:
       나쁜 예는 결과가 매번 달라지고, 좋은 예는 우리가 확인할 기준이 분명하다는 점을 짚는다.
 
   - layout: bullets
-    title: 좋은 요청의 3요소
+    title: 좋은 요청에 넣을 다섯 가지
     footer: 프롬프트
-    message: 무엇을, 어떻게, 확인할 기준까지 말해요
+    message: 무엇을, 어디에, 어떤 모양, 제약, 확인 방법
     bullets:
-      - "무엇을: 만들 것과 파일 이름"
-      - "어떻게: 버튼·색·순서 같은 구체적인 모습"
-      - "기준: '겹치지 않게'처럼 맞는지 볼 수 있는 조건"
+      - "무엇을·어디에: 로또 추첨기를 index.html 등 세 파일로"
+      - "어떤 모양·제약: 버튼과 숫자 6개, 한국어 주석, 390px"
+      - "확인 방법: '겹치지 않게'처럼 맞는지 볼 수 있는 조건"
     notes: |
-      앞 장의 좋은 예에서 세 요소를 하나씩 찾아보게 한다.
-      특히 "기준"이 있어야 결과가 맞는지 우리가 판단할 수 있다고 강조한다. 3일차 "어떻게 검증할까?"로 이어지는 생각이다.
+      가이드 /prompting/ 2절의 표와 같은 다섯 가지다. 다 넣지 못해도 되지만 많이 넣을수록 한 번에 원하는 결과가 나온다.
+      앞 장의 좋은 예에서 다섯 가지를 하나씩 찾아보게 한다.
+      특히 "확인 방법"이 있어야 결과가 맞는지 우리가 판단할 수 있다고 강조한다. 3일차 "어떻게 검증할까?"로 이어지는 생각이다.
 
   - layout: bullets
     title: 오류는 AI에게 그대로 넘겨요
@@ -235,11 +240,13 @@ slides:
     mark: "⏳"
     message: 망가지면 되돌리고, 한도는 시간이 지나면 다시 채워져요
     bullets:
-      - "Esc 두 번(또는 /rewind): 이전 요청 시점으로 되돌리기"
-      - "/usage 로 지금까지 쓴 사용량을 확인해요"
-      - 한도에 걸리면 체크포인트나 opencode로 이어 가요
+      - "/rewind(입력창이 비었을 때 Esc 두 번) → 돌아갈 시점 고르기"
+      - "터미널 명령으로만 바꾼 파일은 안 돌아와요(git이 확실)"
+      - "/usage로 사용량 확인, 한도에 걸리면 체크포인트·opencode"
     notes: |
-      Claude Code에서 Esc를 두 번 눌러 이전 요청으로 돌아가는 모습을 시연한다.
+      /rewind를 입력하거나, 입력창이 비어 있을 때 Esc를 두 번 누르면 되돌리기 메뉴가 열린다. 글자가 남아 있으면 메뉴가 안 열린다.
+      목록에서 돌아갈 요청 시점을 고르고, 코드와 대화 둘 다·코드만·대화만 중 무엇을 되돌릴지 고르는 모습을 시연한다.
+      한계: Claude가 터미널 명령으로만 바꾼 파일(명령으로 지우거나 옮긴 파일)은 되돌아가지 않는다. 체크포인트는 빠른 복구용이고 git을 대신하지 않는다(2일차에 커밋을 배운다).
       사용량은 5시간 단위 한도와 주간 한도가 있고 채팅·데스크톱 앱과 함께 쓴다고 알려 준다. 정확한 수치는 공개되지 않았다.
       한도에 걸려도 당황하지 말고 체크포인트 폴더로 합류하면 된다.
 
@@ -288,7 +295,7 @@ slides:
       - VS Code의 Live Server로 열면 저장할 때 자동 새로고침
       - F12를 누르면 개발자 도구(Console)가 열려요
     notes: |
-      아까 만든 hello.html을 더블클릭으로 열고, 글자를 고친 뒤 새로고침하는 과정을 시연한다.
+      아까 만든 hello 폴더의 index.html을 더블클릭으로 열고, 글자를 고친 뒤 새로고침하는 과정을 시연한다.
       VS Code에서 index.html을 오른쪽 클릭 → Open with Live Server도 보여 준다.
 
   # ---------- d1-s5 로또 ----------
@@ -313,7 +320,7 @@ slides:
   - layout: practice
     title: STEP 1 — 숫자 6개 뽑기
     footer: 실습
-    prompt: 'index.html, style.css, script.js 세 파일로 "로또 추첨기" 웹페이지를 만들어 줘. "번호 뽑기" 버튼을 누르면 1부터 45 사이의 숫자 6개를 보여 줘. 코드에는 한국어 주석을 달아 줘.'
+    prompt: "index.html, style.css, script.js 세 파일로 \"로또 추첨기\" 웹페이지를 만들어 줘. \"번호 뽑기\" 버튼을 누르면 1부터 45 사이의 숫자 6개를 화면에 보여 줘. 코드에는 한국어 주석을 달아 줘."
     checkpoint: examples/01-lotto/step-1
     guide: /day1/lotto
     notes: |
@@ -324,7 +331,7 @@ slides:
   - layout: practice
     title: STEP 2 — 겹치지 않게
     footer: 실습
-    prompt: 숫자가 가끔 겹쳐서 나와. 1~45 중 겹치지 않는 숫자 6개를 뽑아서 작은 수부터 큰 수 순서로 보여 줘. 뽑는 부분은 drawLotto() 함수로 따로 만들어 줘.
+    prompt: "숫자가 가끔 겹쳐서 나와. 1~45 중 겹치지 않는 숫자 6개를 뽑아서 작은 수부터 큰 수 순서로 보여 줘. 뽑는 부분은 drawLotto()라는 함수로 따로 만들어 줘."
     checkpoint: examples/01-lotto/step-2
     guide: /day1/lotto
     notes: |
@@ -334,7 +341,7 @@ slides:
   - layout: practice
     title: STEP 3 — 색깔 공과 기록
     footer: 실습
-    prompt: 번호를 동그란 공 모양으로 바꿔 줘. 번호대마다 색을 다르게 해 줘(1~10, 11~20, 21~30, 31~40, 41~45). 아래에 최근 추첨 기록을 5회까지, 최근 것이 맨 위에 오게 보여 줘.
+    prompt: "번호를 동그란 공 모양으로 바꿔 줘. 번호대마다 색을 다르게 해 줘 (1~10, 11~20, 21~30, 31~40, 41~45). 그리고 아래에 최근 추첨 기록을 5회까지 보여 줘. 가장 최근 것이 맨 위에 오게."
     checkpoint: examples/01-lotto/step-3
     guide: /day1/lotto
     notes: |
@@ -344,12 +351,12 @@ slides:
   - layout: practice
     title: 완성 — 학교 디자인 입히기
     footer: 실습
-    prompt: 디자인을 정리해 줘. 흰 바탕에 제목과 버튼은 남색(#153974), 맨 위에 하늘색(#00AACA) 띠, 글꼴은 Pretendard로. 휴대폰 폭(390px)에서도 가로 스크롤이 생기지 않게 해 줘.
+    prompt: "디자인을 정리해 줘. 흰 바탕에 제목과 버튼은 남색(#153974), 화면 맨 위에 하늘색(#00AACA) 띠, 결과 칸은 연한 베이지 바탕으로. 글꼴은 Pretendard(CDN)로 해 줘. 내용 폭은 최대 640px로 가운데 정렬하고, 휴대폰 폭(390px)에서도 가로 스크롤이 생기지 않게 해 줘. 기록이 없을 때는 꺼져 있는 \"기록 지우기\" 버튼도 추가해 줘."
     checkpoint: examples/01-lotto/final
     guide: /day1/lotto
     notes: |
-      F12 → 왼쪽 위 휴대폰 아이콘으로 390px 폭 화면을 보는 법을 시연한다.
-      가이드에는 기록 지우기 버튼까지 넣은 긴 프롬프트가 있다. 시간이 남는 사람은 그것도 해 보게 한다.
+      F12 → 왼쪽 위 휴대폰 아이콘으로 390px 폭 화면을 보는 법을 시연한다. 창을 좁혀도 공이 다음 줄로 넘어갈 뿐 옆으로 스크롤되지 않으면 된다.
+      기록이 없을 때 [기록 지우기] 버튼이 꺼져 있는지 확인하게 한다.
 
   - layout: image
     title: 이렇게 나오면 성공
@@ -394,7 +401,7 @@ slides:
   - layout: practice
     title: STEP 1 — 입력하고 목록에 보이기
     footer: 실습
-    prompt: 할 일 목록 웹페이지를 만들어 줘. index.html, style.css, script.js 세 파일로 나눠 줘. 입력창과 [추가] 버튼이 있고, 누르면 입력한 글자가 아래 목록에 한 줄씩 쌓이게 해 줘.
+    prompt: "할 일 목록 웹페이지를 만들어 줘. index.html, style.css, script.js 세 파일로 나눠 줘. 입력창 하나와 [추가] 버튼이 있고, 버튼을 누르면 입력한 글자가 아래 목록에 한 줄씩 쌓이게 해 줘. 할 일은 { id, text, done } 모양의 배열에 저장하고, 코드 핵심 줄에는 한국어 주석을 달아 줘."
     checkpoint: examples/02-todo/step-1
     guide: /day1/todo
     notes: |
@@ -404,7 +411,7 @@ slides:
   - layout: practice
     title: STEP 2 — 빈 입력 막기
     footer: 실습
-    prompt: 입력이 비어 있거나 공백만 있으면 추가되지 않게 해 줘. 검사는 isValidTodo(text) 함수로 따로 만들어 줘. 엔터키로도 추가되게 하고, 한글 입력 때 두 번 추가되지 않게 해 줘.
+    prompt: "입력이 비어 있거나 공백만 있으면 추가되지 않게 해 줘. 검사는 isValidTodo(text)라는 함수로 따로 만들어 줘. 그리고 입력창에서 엔터키를 눌러도 추가되게 해 줘. 한글 입력할 때 두 번 추가되지 않게 조심해 줘."
     checkpoint: examples/02-todo/step-2
     guide: /day1/todo
     notes: |
@@ -414,7 +421,7 @@ slides:
   - layout: practice
     title: STEP 3 — 완료 체크와 삭제
     footer: 실습
-    prompt: 할 일마다 왼쪽에 체크박스, 오른쪽에 [삭제] 버튼을 달아 줘. 체크하면 글자에 취소선이 생기고, [삭제]를 누르면 그 줄이 사라지게 해 줘.
+    prompt: "할 일마다 왼쪽에 체크박스, 오른쪽에 [삭제] 버튼을 달아 줘. 체크하면 글자에 취소선이 생기고, [삭제]를 누르면 그 줄이 사라지게 해 줘. 목록을 바꿀 때는 원래 배열을 고치지 말고 새 배열을 만들어 줘."
     checkpoint: examples/02-todo/step-3
     guide: /day1/todo
     notes: |
@@ -424,12 +431,12 @@ slides:
   - layout: practice
     title: 완성 — 디자인 다듬기
     footer: 실습
-    prompt: 디자인을 다듬어 줘. 제목과 버튼은 남색(#153974), 위쪽에 하늘색(#00AACA) 띠, 글꼴은 Pretendard. "남은 할 일 N개"를 보여 주고, 휴대폰 폭(390px)에서도 가로 스크롤이 없게 해 줘.
+    prompt: "영남대 YU 클래식 디자인으로 다듬어 줘. 흰 바탕, 제목과 버튼은 YU Blue(#153974), 화면 위쪽에 Sky Blue(#00AACA) 띠. 글꼴은 Pretendard. 화면 폭은 최대 640px로 가운데 정렬해 줘. 남은 할 일 개수를 \"남은 할 일 N개\"로 보여 주고, 할 일이 없을 때는 안내 문구를 보여 줘. 입력이 비어 있으면 [추가] 버튼을 회색으로 꺼 줘. 휴대폰 폭(390px)에서도 가로 스크롤이 생기지 않게 해 줘."
     checkpoint: examples/02-todo/final
     guide: /day1/todo
     notes: |
-      띄어쓰기 없는 아주 긴 글자를 넣어 보고 화면이 옆으로 밀리지 않는지 확인하게 한다.
-      할 일을 체크하면 "남은 할 일" 숫자가 줄어드는지도 본다.
+      할 일이 없을 때 "아직 할 일이 없어요" 안내가 보이는지, 입력이 비어 있으면 [추가] 버튼이 회색으로 꺼지는지 확인하게 한다.
+      할 일을 체크하면 "남은 할 일" 숫자가 줄어드는지, 띄어쓰기 없는 아주 긴 글자를 넣어도 화면이 옆으로 밀리지 않는지도 본다.
 
   - layout: image
     title: 이렇게 나오면 성공

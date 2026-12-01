@@ -59,7 +59,8 @@ def check_deck(path, sessions):
         sec = {}
         for sh in _shapes(slide.shapes):
             if sh.name.startswith("title-section:"):
-                sec["id"], sec["title"] = sh.name.split(":", 1)[1], sh.text_frame.text.strip()
+                # 긴 차시명은 문단 안 줄바꿈(\v)으로 두 줄에 나눠 쓴다(layouts.section_title_lines) — 비교할 땐 한 칸으로
+                sec["id"], sec["title"] = sh.name.split(":", 1)[1], sh.text_frame.text.replace("\v", " ").strip()
             elif sh.name == "body-hours":
                 sec["hours"] = sh.text_frame.text.strip()
             if not sh.has_text_frame:
