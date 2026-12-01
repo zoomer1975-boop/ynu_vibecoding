@@ -1,0 +1,452 @@
+:root {
+  --yu-blue: #153974;
+  --yu-sky: #00AACA;
+  --yu-beige: #EAE3D2;
+  --yu-gray: #9D9D9C;
+  --text: #1B2433;
+  --muted: #5B6575;
+  --bg: #FFFFFF;
+  --surface: #F7F4EC;
+  --code-bg: #10264D;
+  --danger: #C0392B;
+  --radius: 6px;
+  --font: "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+/* 리디자인(시안 A 범위): 머리 카드, 요약·진행률 막대, 큰 입력창, 카드형 목록, 완료 애니메이션, CSS 도형 빈 상태.
+   색은 위 토큰만 쓴다. 흰 글자를 하늘색 계열 바탕에 올릴 때만 대비 보정색 #007A92(DESIGN 대비 보정)를 쓴다. */
+* {
+  box-sizing: border-box;
+}
+
+/* hidden 속성을 붙인 요소는 display 규칙이 있어도 숨긴다 */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--surface);
+  border-top: 6px solid var(--yu-sky);
+}
+
+/* 최대 폭 640px, 가운데 정렬. 리디자인에서 더한 값(대비 보정색·카드 모서리·그림자)도 여기에 둔다 */
+.app {
+  --sky-strong: #007A92;
+  --card-radius: 14px;
+  --shadow: 0 2px 10px rgba(21, 57, 116, 0.1);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* config.js가 자리표시 값일 때 맨 위에 뜨는 안내 띠 */
+.config-banner {
+  margin: 0;
+  padding: 12px 16px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--yu-beige);
+  border-bottom: 2px solid var(--yu-blue);
+}
+
+/* 머리 카드: YU Blue 바탕에 흰 글자, 아래쪽 Sky Blue 선 */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 20px;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border-bottom: 4px solid var(--yu-sky);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}
+
+.top > div:first-child {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--yu-beige);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--yu-beige);
+  word-break: keep-all;
+}
+
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 화면에는 숨기지만 화면 읽기 프로그램은 읽는 라벨 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  padding: 14px 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--yu-blue);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--sky-strong);
+}
+
+.primary:disabled {
+  background: var(--yu-gray);
+  cursor: not-allowed;
+}
+
+/* 머리 카드 안의 로그아웃 버튼: 흰 테두리 */
+.secondary {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  color: #FFFFFF;
+  background: transparent;
+  border: 1px solid #FFFFFF;
+  border-radius: var(--radius);
+}
+
+.secondary:hover {
+  color: var(--yu-blue);
+  background: #FFFFFF;
+}
+
+/* 로그아웃 상태 카드: 자물쇠 모양을 CSS 도형으로 그린다 */
+.login-card {
+  margin-top: 20px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}
+
+.login-card p {
+  margin: 0 0 20px;
+  font-size: 17px;
+  word-break: keep-all; /* 한국어 낱말 중간에서 줄이 끊기지 않게 */
+}
+
+.login-shape {
+  position: relative;
+  width: 56px;
+  height: 44px;
+  margin: 28px auto 20px;
+  background: var(--yu-blue);
+  border-radius: 8px;
+}
+
+/* 자물쇠 고리 */
+.login-shape::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: 100%;
+  width: 32px;
+  height: 26px;
+  border: 6px solid var(--yu-sky);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+}
+
+/* 열쇠 구멍 */
+.login-shape::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 10px;
+  height: 14px;
+  margin-left: -5px;
+  background: var(--yu-beige);
+  border-radius: 5px;
+}
+
+/* 저장·불러오기 실패 문구 */
+.error {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  font-weight: 700;
+  color: var(--danger);
+  background: #FDF2F1;
+  border: 1px solid var(--danger);
+  border-left-width: 6px;
+  border-radius: var(--radius);
+}
+
+/* 위쪽 요약: 남은 개수 + 진행률 막대 */
+.summary-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}
+
+.summary {
+  margin: 0;
+  font-size: 17px;
+}
+
+.summary strong {
+  color: var(--yu-blue);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.progress-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.progress {
+  flex-basis: 100%;
+  height: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--yu-beige);
+  border-radius: 5px;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--yu-blue), var(--yu-sky));
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+
+/* 큰 입력창 */
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px;
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}
+
+.add-row:focus-within {
+  border-color: var(--yu-sky);
+}
+
+/* min-width: 0 이 있어야 좁은 화면에서 입력창이 줄어들어 가로 스크롤이 생기지 않는다 */
+.add-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font: inherit;
+  font-size: 18px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+}
+
+.add-row input:focus-visible {
+  outline: none;
+}
+
+/* 카드형 목록 */
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  background: var(--bg);
+  border-left: 5px solid var(--yu-sky);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+}
+
+.todo-item.done {
+  background: var(--surface);
+  border-left-color: var(--yu-gray);
+  box-shadow: none;
+}
+
+.todo-item label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+/* 둥근 체크 상자: 브라우저 기본 모양 대신 원을 그린다 */
+.todo-toggle {
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  appearance: none;
+  background: var(--bg);
+  border: 2px solid var(--yu-blue);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.todo-toggle::after {
+  content: "";
+  width: 7px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid #FFFFFF;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0);
+}
+
+.todo-toggle:checked {
+  background: var(--sky-strong);
+  border-color: var(--sky-strong);
+}
+
+/* 완료 애니메이션: 체크 표시가 튀어나온다 */
+.todo-toggle:checked::after {
+  animation: check-pop 0.3s ease forwards;
+}
+
+.todo-toggle:focus-visible {
+  outline: 3px solid var(--yu-sky);
+  outline-offset: 2px;
+}
+
+@keyframes check-pop {
+  0% { transform: rotate(45deg) scale(0); }
+  70% { transform: rotate(45deg) scale(1.3); }
+  100% { transform: rotate(45deg) scale(1); }
+}
+
+/* 띄어쓰기 없는 긴 글자도 줄바꿈해서 가로로 넘치지 않게 한다 */
+.todo-text {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+/* 완료한 할 일은 취소선과 흐린 글자 */
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo-delete {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.todo-delete:hover,
+.todo-delete:focus-visible {
+  border-color: var(--danger);
+}
+
+/* 빈 상태: 그림 파일 대신 CSS 도형(쌓인 카드 두 장 + 체크 원) */
+.empty {
+  margin: 16px 0 0;
+  padding: 104px 16px 28px;
+  position: relative;
+  text-align: center;
+  color: var(--muted);
+  background: var(--bg);
+  border: 2px dashed var(--yu-beige);
+  border-radius: var(--card-radius);
+}
+
+.empty::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 84px;
+  height: 52px;
+  margin-left: -42px;
+  background: var(--surface);
+  border: 2px solid var(--yu-beige);
+  border-radius: 10px;
+  box-shadow: 10px -10px 0 -2px var(--yu-beige);
+}
+
+.empty::after {
+  content: "";
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -30px;
+  border: 3px solid var(--yu-sky);
+  border-radius: 50%;
+}
+
+/* 움직임을 줄이도록 설정한 사용자에게는 애니메이션을 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill {
+    transition: none;
+  }
+
+  .todo-toggle:checked::after {
+    animation: none;
+    transform: rotate(45deg) scale(1);
+  }
+}
