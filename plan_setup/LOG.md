@@ -27,3 +27,8 @@
 ## 2026-12-01 이미지 생성 경로 시험
 - 사용자 정정: 이미지 생성은 ego lite가 아니라 **Paseo 새 탭의 ChatGPT(Codex) 에이전트**로 한다. PRD·TRD·DESIGN·phase-02-task-03에 반영했다.
 - 시험 결과: `codex/gpt-6.2-sol`(기본 권한) 에이전트가 `image_gen.imagegen` 도구로 오리지널 두더지 PNG(256×256)를 `assets/generated/_pathtest/mole-test.png`에 저장했다. 이미지를 눈으로 확인했다. 시험 탭은 끝난 뒤 보관 처리했다.
+
+## 2026-12-01 Loop 준비
+- 사용자 결정(전부 추천안): 실행 환경 Paseo 탭, 코드 작업 워커 3개·무거운 작업 1개, 검증 모델 Sonnet 5.5, 세션이 끊겨도 자동 재시작 없음. PRD §6에 기록했다.
+- 워커 경로 시험: Paseo Claude 탭(Sonnet 5.5, auto)이 권한 요청 없이 unit 7/0, ego e2e 5/0을 실행했다. 시험 탭은 보관 처리했다.
+- 워커가 `git status`에서 docs/PRD.md 변경을 보고했다. 원인은 조정자의 파이썬 편집이 줄 끝을 CRLF로 바꾼 것이었다. 저장소 전체를 LF로 통일하고 `.gitattributes`를 추가했다.
