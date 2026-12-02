@@ -3,6 +3,8 @@
 // 상태 확인: GET /__health → "ok <루트 경로>"
 // 테스트 제어(로컬 e2e 전용, 저장소 파일은 바꾸지 않음):
 //   GET /__mode?config=original|mock      config.js 응답을 원본 그대로 / 가짜 Supabase 주소로 바꿈
+//   GET /__mode?config=real               config.js 응답을 실제 강사 Supabase 값으로 바꿈(e2e:db 전용, phase-03-task-04)
+//                                         값은 run-e2e.mjs가 넘긴 환경 변수 E2E_SUPABASE_URL·E2E_SUPABASE_PUBLISHABLE_KEY. 없으면 500
 //   GET /__mode?supabase=ok|fail          가짜 Supabase 응답을 정상 / 500 오류로
 //   GET /__requests                       가짜 Supabase가 받은 요청 목록(JSON)
 //   GET /__reset                          모드와 요청 기록 초기화
@@ -214,6 +216,13 @@ createServer(async (req, res) => {
   if (mode.config === "mock" && path.endsWith("/config.js")) {
     res.setHeader("content-type", TYPES[".js"]);
     return res.end(`const SUPABASE_URL = "${BASE}/__mock-supabase";\nconst SUPABASE_PUBLISHABLE_KEY = "mock-publishable-key";\n`);
+  }
+  if (mode.config === "real" && path.endsWith("/config.js")) {
+    const { E2E_SUPABASE_URL: realUrl, E2E_SUPABASE_PUBLISHABLE_KEY: realKey } = process.env;
+    if (!realUrl || !realKey) return json(res, 500, { message: "E2E_SUPABASE_URL·E2E_SUPABASE_PUBLISHABLE_KEY 없음(e2e:db로 실행)" });
+    res.setHeader("content-type", TYPES[".js"]);
+    res.setHeader("cache-control", "no-store");
+    return res.end(`const SUPABASE_URL = ${JSON.stringify(realUrl)};\nconst SUPABASE_PUBLISHABLE_KEY = ${JSON.stringify(realKey)};\n`);
   }
   let p = normalize(join(ROOT, decodeURIComponent(path)));
   if (!p.startsWith(ROOT) || /[\\/](\.env\.local|\.git|node_modules)([\\/]|$)/.test(p)) { res.statusCode = 403; return res.end(); }

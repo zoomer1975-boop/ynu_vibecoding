@@ -23,6 +23,7 @@
   - `h.server("/__requests")`: 가짜 Supabase가 받은 요청 기록
   - 클릭과 입력은 ego `page.click`·`page.fill`을 쓴다.
 - **가짜 Supabase:** 정적 서버가 `config.js` 응답을 가짜 주소로 바꾸고, `/__mock-supabase/*` 요청을 기록한다. 응답은 정상(`200 []`) 또는 실패(500)로 고를 수 있다. 저장소 파일은 바꾸지 않는다. 로그인 세션 흉내와 상세 응답은 phase-03 예제 태스크에서 확장한다.
+- **실제 Supabase(db, phase-03-task-04):** `h.server("/__mode?config=real")`이면 정적 서버가 `config.js` 응답을 `.env.local`의 실제 주소·공개 키로 바꾼다. 값은 run-e2e.mjs가 서버 자식 프로세스의 환경 변수로만 넘긴다. 로그인은 테스트 사용자 이메일·비밀번호로 받은 실제 세션을 `localStorage["sb-<프로젝트 ref>-auth-token"]`에 심는다. 실행기는 `.env.local` 값을 로그·리포트에서 `<redacted>`로 가리고, 값이 담긴 실행 파일(`run-*.mjs`)은 실행 뒤 지운다.
 - **통과 조건:** 스펙이 1개 이상 실행되고, pass 1건 이상, fail 0건이어야 한다. 재시도는 없다.
   - 종료 코드: 0 = 통과, 1 = 실패, 3 = 테스트 없음, 4 = skip만 있음. **3과 4는 통과가 아니다.**
   - DB 스펙은 `.env.local`이 없으면 `skipAll`로 보고하며, 판정은 "미검증(차단: phase-03-task-04)"이다.
@@ -31,4 +32,4 @@
   - `harness-smoke.ego.mjs` 5/5 PASS: 화면 렌더링, 오류 수집기(스크립트 오류·없는 파일), 390px 가로 넘침 감지, 가짜 Supabase(config 교체·요청 기록·500), `.env.local` 403
   - 일부러 실패하는 스펙으로 실패 보고, 실패 스크린샷, 종료 코드 1을 확인했다.
   - db 스펙이 없을 때 종료 코드 3(NO_TESTS)이 나오는 것을 확인했다.
-- **현재 상태:** 제품 스펙은 아직 없어서 **미활성**이다. db는 **대기**(.env.local 없음).
+- **현재 상태:** 제품 스펙은 아직 없어서 **미활성**이다. db는 **활성**(2026-12-02, `todo-db.db`·`mole-ranking.db` 4/4 PASS).

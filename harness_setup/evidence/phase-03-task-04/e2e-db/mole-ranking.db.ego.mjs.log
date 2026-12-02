@@ -1,0 +1,3 @@
+
+E2E_RESULT [{"suite":"mole-ranking.db","title":"로그인(A): 게임이 끝나면 점수를 실제 DB에 한 번 저장하고, 새로고침 뒤 랭킹에 반영된다","status":"pass","ms":10779},{"suite":"mole-ranking.db","title":"비로그인: 랭킹은 보이지만 게임이 끝나도 저장하지 않는다","status":"pass","ms":6661}]
+

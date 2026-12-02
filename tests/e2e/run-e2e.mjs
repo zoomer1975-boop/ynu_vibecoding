@@ -4,7 +4,7 @@
 // 스펙: tests/e2e/*.ego.mjs (local), tests/e2e/*.db.ego.mjs (db)
 // 종료 코드: 0 통과 · 1 실패 · 3 실행한 테스트 없음(통과 아님) · 4 skip만 있음(통과 아님)
 import { spawn, spawnSync } from "node:child_process";
-import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { readdirSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -57,19 +57,29 @@ try {
   process.exit(1);
 } catch { /* 비어 있음 */ }
 
-const server = spawn(process.execPath, [join(ROOT, "tests", "support", "static-server.mjs"), String(PORT)], { cwd: ROOT, stdio: "ignore" });
+const env = project === "db" ? readEnvLocal() : {};
+// .env.local 값(주소·키·이메일·비밀번호)은 로그·리포트·콘솔에 남기지 않는다(e2e.md db 규칙)
+const secrets = Object.values(env).filter((v) => v.length >= 6).sort((a, b) => b.length - a.length);
+const redact = (t) => secrets.reduce((acc, v) => acc.split(v).join("<redacted>"), String(t));
+// db: 실제 접속값은 argv가 아니라 자식 환경 변수로만 넘긴다(/__mode?config=real 이 config.js에 넣는다)
+const serverEnv = { ...process.env, E2E_SUPABASE_URL: env.SUPABASE_URL || "", E2E_SUPABASE_PUBLISHABLE_KEY: env.SUPABASE_PUBLISHABLE_KEY || "" };
+const server = spawn(process.execPath, [join(ROOT, "tests", "support", "static-server.mjs"), String(PORT)], { cwd: ROOT, stdio: "ignore", env: serverEnv });
 const results = [];
 try {
   if (!(await waitHealthy())) throw new Error("정적 서버가 준비되지 않았습니다");
-  const env = project === "db" ? readEnvLocal() : {};
   for (const spec of specs) {
     const runner = join(EVIDENCE, `run-${spec}`);
     const ctx = { baseURL: BASE, spec, evidenceDir: EVIDENCE.split("\\").join("/"), env };
     writeFileSync(runner, `globalThis.__E2E = ${JSON.stringify(ctx)};\nawait import(${JSON.stringify(pathToFileURL(join(dir, spec)).href)});\n`);
     const entry = `await import(${JSON.stringify(pathToFileURL(resolve(runner)).href)})`;
-    const out = spawnSync("ego-browser", ["nodejs", "-e", entry], { cwd: ROOT, encoding: "utf8", shell: false, timeout: 10 * 60 * 1000 });
-    const text = `${out.stdout || ""}\n${out.stderr || ""}`;
-    writeFileSync(join(EVIDENCE, `${spec}.log`), text.replace(/(eyJ[\w-]{10,}\.[\w-]+\.[\w-]+)/g, "<jwt>"));
+    let out;
+    try {
+      out = spawnSync("ego-browser", ["nodejs", "-e", entry], { cwd: ROOT, encoding: "utf8", shell: false, timeout: 10 * 60 * 1000 });
+    } finally {
+      if (secrets.length) rmSync(runner, { force: true }); // 실행 파일에 담긴 .env.local 값을 증거 폴더에 남기지 않는다
+    }
+    const text = redact(`${out.stdout || ""}\n${out.stderr || ""}`).replace(/(eyJ[\w-]{10,}\.[\w-]+\.[\w-]+)/g, "<jwt>");
+    writeFileSync(join(EVIDENCE, `${spec}.log`), text);
     const lines = text.split(/\r?\n/).filter((l) => l.startsWith("E2E_RESULT "));
     if (lines.length === 0) {
       results.push({ suite: spec, title: "(스펙 실행)", status: "fail", error: `결과 없음(exit ${out.status}). 로그: ${spec}.log` });

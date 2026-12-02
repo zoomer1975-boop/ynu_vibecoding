@@ -1,0 +1,3 @@
+
+E2E_RESULT [{"suite":"todo-db.db","title":"A: 추가한 할 일이 새로고침·완료 체크·로그아웃 후 재로그인 뒤에도 실제 DB에 남는다","status":"pass","ms":8415},{"suite":"todo-db.db","title":"B: 다른 사용자(A)의 할 일은 보이지 않고, B의 할 일도 A에게 보이지 않는다(RLS)","status":"pass","ms":5704}]
+
