@@ -9,7 +9,7 @@
 | 태스크 | 내용 | 상태 | 선행 |
 |---|---|---|---|
 | [phase-08-task-01](phase-08-tasks/phase-08-task-01.md) | NFR-009·010 자동 검사 먼저 만들기(지금은 실패해야 함) | completed | - |
-| [phase-08-task-02](phase-08-tasks/phase-08-task-02.md) | 3일차 가이드 4쪽·자물쇠 점검 블록·5일차 구현/발표 보안 3가지 | in_progress | phase-08-task-01 |
+| [phase-08-task-02](phase-08-tasks/phase-08-task-02.md) | 3일차 가이드 4쪽·자물쇠 점검 블록·5일차 구현/발표 보안 3가지 | completed | phase-08-task-01 |
 | [phase-08-task-03](phase-08-tasks/phase-08-task-03.md) | 2일차 코드 설명 차시 재구성 + 1·2·4일차 프롬프트 쉬운 말 | completed | phase-08-task-01 |
 | [phase-08-task-04](phase-08-tasks/phase-08-task-04.md) | 강사 대본·체크리스트·사전 안내문, 스킬 예제, 종합 제작 예시 문서, 예제 README | in_progress | phase-08-task-01 |
 | [phase-08-task-05](phase-08-tasks/phase-08-task-05.md) | 커리큘럼 원본 + 슬라이드 5덱 반영·재빌드·렌더 확인 | pending | phase-08-task-02, phase-08-task-03 |

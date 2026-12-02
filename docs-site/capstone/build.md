@@ -19,7 +19,7 @@ IDEA·PRD·TRD·Plan 문서를 보며 팀 앱을 만들고 GitHub Pages에 배�
 | 배정 | 할 일 | 중간 점검 (테스트 담당이 확인) |
 |---|---|---|
 | 첫 45분 | 화면 뼈대 만들고 GitHub Pages에 첫 배포 | **점검 1:** 배포 URL이 휴대폰에서 열린다 |
-| 다음 45분 | Google 로그인 연결, 테이블 만들기 | **점검 2:** 로그인 → 이름 표시가 된다. 자물쇠 점검 SQL 결과가 전부 `true` |
+| 다음 45분 | Google 로그인 연결, 테이블 만들기 | **점검 2:** 로그인 → 이름 표시가 된다. Security Advisor에 자물쇠 경고가 없다 |
 | 다음 1시간 | 핵심 기능(저장·목록·삭제 등) 완성, 디자인 적용 | **점검 3:** PRD 수용 기준 핵심 2~3개가 배포 URL에서 된다 |
 | 마지막 30분 | **새 기능 금지.** 오류 고치기, 발표 체크리스트 확인, 발표 연습 | **점검 4:** [발표 체크리스트](/capstone/presentation#발표-체크리스트) 필수 항목 모두 통과 |
 
@@ -30,7 +30,7 @@ IDEA·PRD·TRD·Plan 문서를 보며 팀 앱을 만들고 GitHub Pages에 배�
 ## 시작 전에
 
 1. 팀 노트북에서 팀 폴더(`docs/`, `plan_setup/`이 있는 폴더)를 VS Code로 엽니다.
-2. 4일차에 만든 `supabase-rls-guard` 스킬을 팀 폴더 `.claude/skills/`에 복사해 둡니다([나만의 스킬 만들기](/skills/)). 테이블 SQL을 요청할 때마다 자물쇠를 챙기도록 돕습니다.
+2. 4일차에 만든 `supabase-rls-guard` 스킬을 팀 폴더 `.claude/skills/`에 복사해 둡니다([나만의 스킬 만들기](/skills/)). 테이블을 부탁할 때마다 AI가 자물쇠를 챙기도록 돕습니다.
 3. 터미널에서 `claude`를 실행합니다. 요청할 때마다 **문서를 가리키며** 말합니다.
 
 ## STEP 1. 화면 뼈대 + 첫 배포 (첫 45분)
@@ -51,24 +51,27 @@ config.js에는 Supabase 주소와 공개 키 자리표시 값만 넣어 줘.
 ## STEP 2. 로그인 + 테이블과 자물쇠 (다음 45분)
 
 1. Supabase 팀 프로젝트(두 번째 무료 프로젝트)에 3일차와 같은 방법으로 Google 로그인을 연결합니다. **Authentication → URL Configuration → Redirect URLs**에 배포 주소(`https://<아이디>.github.io/<저장소>/`)와 Live Server 주소를 모두 넣습니다.
-2. 테이블 SQL을 **자물쇠와 함께** 요청합니다.
+2. 테이블은 AI에게 **자물쇠와 함께** 부탁합니다. 3일차에 배운 **사람이 챙길 보안 3가지**를 그대로 지킵니다.
+   1. **비밀 키(Secret key)는 어디에도 붙여 넣지 않는다.** 팀 노트북의 파일, AI 채팅, 캡처, GitHub 모두입니다.
+   2. **AI에게 DB를 부탁할 때 "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘"를 꼭 말한다.**
+   3. **대시보드 경고(Table Editor의 Unrestricted 표시, Security Advisor)로 확인한다.**
 
 **Claude Code에 이렇게 입력**
 
 ```text
-docs/TRD.md의 테이블 표와 정책 표대로 Supabase SQL을 만들어 줘.
-create table 바로 다음 줄에 enable row level security를 넣고, 정책 표에 있는 정책만 만들어 줘.
-마지막에 rowsecurity 점검 SQL도 붙여 줘.
+docs/TRD.md에 적힌 테이블들을 Supabase에 만들어 줘.
+모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘. TRD에 "누구나 보기"로 적힌 것만 누구나 보게 해 줘.
+SQL Editor에 한 번에 붙여 넣을 SQL로 줘.
 ```
 
-3. SQL Editor에서 실행한 뒤, 로그인을 연결합니다.
+3. 받은 SQL은 읽지 않아도 됩니다. **SQL Editor → New query**에 붙여 넣고 **Run** 한 뒤, 로그인을 연결합니다.
 
 ```text
 config.js의 Supabase 값으로 Google 로그인을 붙여 줘. 3일차 To-Do DB와 같은 방식으로,
-로그인하면 머리말에 "이름님"과 [로그아웃]을 보여 줘. redirectTo는 지금 주소로 해 줘.
+로그인하면 머리말에 "이름님"과 [로그아웃]을 보여 줘. 로그인 뒤에는 지금 보던 페이지로 돌아오게 해 줘.
 ```
 
-**기대 결과(점검 2):** 배포 URL에서 로그인 → 이름 표시 → 로그아웃이 됩니다. 테스트 담당이 아래 **자물쇠 점검** SQL을 실행해 결과가 전부 `true`인 화면을 강사에게 보여 줍니다.
+**기대 결과(점검 2):** 배포 URL에서 로그인 → 이름 표시 → 로그아웃이 됩니다. 테스트 담당이 Supabase **Advisors → Security Advisor**를 열어 "Table publicly accessible" 경고가 **없는** 화면을 강사에게 보여 줍니다. **Table Editor**의 테이블 이름 옆에도 자물쇠가 열렸다는 경고 표시(예: Unrestricted)가 없어야 합니다.
 
 ## STEP 3. 핵심 기능 + 디자인 (다음 1시간)
 
@@ -113,14 +116,14 @@ plan_setup의 다음 태스크를 해 줘. PRD의 해당 수용 기준을 먼저
 
 ## 완성본 예시
 
-막히면 비슷한 완성본의 해당 함수만 비교해 봅니다. 통째로 복사하지 않습니다.
+막히면 비슷한 완성본을 열어 같은 화면이 어떻게 동작하는지 비교해 봅니다. 통째로 복사하지 않습니다.
 
 | 예시 | 코드와 문서 위치(강의 예제 저장소) | 3일차에서 비슷한 것 |
 |---|---|---|
 | 1. 롤링페이퍼 | `examples/capstone/rolling-paper/` (`app/`, `docs/`, `README.md`) | To-Do DB |
 | 5. 퀴즈 게임 + 랭킹 | `examples/capstone/quiz-ranking/` (`app/`, `docs/`, `README.md`) | 두더지 랭킹 |
 
-두 예시의 테이블·자물쇠 SQL은 저장소 루트의 `supabase/capstone.sql`에 있습니다.
+두 예시의 테이블은 저장소 루트의 `supabase/capstone.sql`에 자물쇠까지 들어 있습니다. AI가 만든 SQL이 계속 실패할 때 강사와 함께 쓰는 **예비안**입니다.
 
 ## 막혔을 때
 
@@ -129,12 +132,12 @@ Supabase **Authentication → URL Configuration → Redirect URLs**에 지금 �
 :::
 
 ::: tip 막혔나요? 저장이 안 되고 Console에 401·403(권한 오류)이 보여요
-- 자물쇠는 켰는데 그 동작(추가·삭제 등)의 정책이 없는 경우입니다. 자물쇠의 기본은 "아무도 접근 못 함"입니다.
-- 정책 표와 비교해 빠진 정책만 요청합니다.
+- 자물쇠는 잠겼는데 그 동작(추가·삭제 등)을 여는 열쇠(정책)가 없는 경우입니다. 자물쇠를 잠그면 기본은 아무도 못 들어갑니다.
+- 오류 문구를 붙여 AI에게 빠진 열쇠만 부탁하고, 받은 SQL을 SQL Editor에서 **Run** 합니다.
 
 ```text
 [messages] 테이블에 저장이 안 돼. Console 오류는 "(오류 문구 붙여 넣기)"야.
-docs/TRD.md의 정책 표와 지금 정책을 비교해서 빠진 정책만 만들어 줘. 자물쇠는 끄지 마.
+docs/TRD.md와 비교해서 빠진 것만 고쳐 줘. 자물쇠는 끄지 마. SQL Editor에 붙여 넣을 SQL로 줘.
 ```
 :::
 
