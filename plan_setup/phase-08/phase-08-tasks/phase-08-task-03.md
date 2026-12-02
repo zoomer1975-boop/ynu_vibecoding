@@ -13,5 +13,5 @@ verification: [lint, unit, e2e, task_validation]
 # phase-08-task-03 2일차 코드 설명 차시 재구성과 프롬프트 쉬운 말
 
 - 관련 요구: NFR-009, FR-001(2일차 1차시 목표), FR-002
-- 범위: docs-site/day1/*.md, docs-site/day2/html-css-js.md, docs-site/day2/mole.md, docs-site/day4/ai-design.md, docs-site/skills/index.md
+- 범위(08-01 결과로 보강): docs-site/setup/index.md, docs-site/prompting/index.md, docs-site/day4/harness-concepts.md, docs-site/day1/*.md, docs-site/day2/html-css-js.md, docs-site/day2/mole.md, docs-site/day4/ai-design.md, docs-site/skills/index.md
 - 메모: 스킬 파일(SKILL.md)은 마크다운 지시서라 코드가 아니다. 스킬 페이지에서는 보여 줘도 되는지 검사 예외로 둘지 08-01과 맞춘다.

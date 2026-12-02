@@ -25,7 +25,7 @@ def ok_deck():
     prs = L.new_presentation()
     L.title_slide(prs, "제목", "부제", "노트")
     L.bullets_slide(prs, "글머리", "핵심", ["하나", "둘"], "노트", "DAY 1")
-    L.code_slide(prs, "코드", "const a = 1;", "노트", "DAY 1")
+    L.code_slide(prs, "코드", "# 터미널\nclaude --version\n로또 추첨기를 만들어 줘", "노트", "DAY 1")
     return prs
 
 
@@ -112,6 +112,40 @@ class CheckSlidesTest(unittest.TestCase):
         self.assertTrue(any("d1-s7 links.slides 'day1' ≠ 실제 장 범위 'day1:8-8'" in p for p in problems), problems)
         self.assertTrue(any("d1-s3 links.slides 'day1:4-5' ≠ 실제 장 범위 'day1:4-4'" in p for p in problems), problems)
         self.assertEqual(len([p for p in problems if "links.slides" in p]), 2, problems)
+
+    # NFR-009: code 장에는 프롬프트·터미널 명령만 (PRD 추가 1)
+    def code_problems(self, code):
+        prs = ok_deck()
+        L.code_slide(prs, "코드", code, "노트", "DAY 1")
+        return [p for p in check_slides.check_deck(self.save(prs), SESSIONS) if "4장 'code-block'" in p]
+
+    def test_code_slide_prompt_and_terminal_pass(self):
+        for code in [
+            "로그인 버튼을 누르면 Google 로그인 화면으로 갔다가\n지금 보던 페이지로 돌아오게 해 줘",
+            "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘",
+            "irm https://claude.ai/install.ps1 | iex\ncd C:\\vibe\\hello\ncode .\ngit push -u origin main",
+            "# Google Cloud → 승인된 리디렉션 URI\nhttps://<프로젝트>.supabase.co/auth/v1/callback",
+        ]:
+            self.assertEqual(self.code_problems(code), [], code)
+
+    def test_code_slide_forbidden_name_fails(self):
+        problems = self.code_problems("redirectTo는 지금 주소로 하고 onAuthStateChange로 이름을 보여 줘")
+        self.assertTrue(any("금지 이름 redirectTo" in p for p in problems), problems)
+        self.assertTrue(any("금지 이름 onAuthStateChange" in p for p in problems), problems)
+
+    def test_code_slide_code_shapes_fail(self):
+        cases = {
+            "create table public.todos (id bigint);": "SQL 문",
+            "select tablename\n  from pg_tables;": "SQL select",
+            "function drawLotto() {": "JS function",
+            "const sb = 1": "JS 변수",
+            "list.sort((a, b) => a - b)": "JS =>",
+            '<button id="go">뽑기</button>': "HTML 태그",
+            ".btn {\n  color: #fff;\n}": "CSS·JS 줄 끝",
+        }
+        for code, label in cases.items():
+            problems = self.code_problems(code)
+            self.assertTrue(any(f"코드 모양({label}" in p for p in problems), (code, problems))
 
 
 class PracticeLabelTest(unittest.TestCase):

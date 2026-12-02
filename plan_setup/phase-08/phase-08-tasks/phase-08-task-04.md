@@ -14,5 +14,5 @@ verification: [lint, unit, task_validation]
 # phase-08-task-04 강사 자료·스킬 예제·종합 제작 예시 정렬
 
 - 관련 요구: FR-041, FR-020, FR-019, NFR-010
-- 범위: instructor/, examples/07-skill-sample/, examples/capstone/, examples/0*/README.md
+- 범위(08-01 결과로 보강): docs-site/capstone/idea.md·prd.md·trd.md(NFR-009·010 검사 대상), instructor/, examples/07-skill-sample/, examples/capstone/, examples/0*/README.md
 - 메모: 강사용 자료는 SQL을 담아도 된다(NFR-009 예외). 다만 수강생에게 읽히는 단계로 쓰지 않는다.

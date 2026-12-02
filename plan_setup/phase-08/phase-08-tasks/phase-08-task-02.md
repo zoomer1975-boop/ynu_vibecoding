@@ -16,5 +16,6 @@ verification: [lint, unit, e2e, task_validation]
 # phase-08-task-02 3일차 Supabase를 AI에게 맡기고 보안 3가지만
 
 - 관련 요구: FR-014(대체 기준), FR-015~017(가이드 절차), NFR-010
-- 범위: docs-site/day3/*.md, docs-site/_partials/lock-check.md, docs-site/capstone/build.md, docs-site/capstone/presentation.md
+- 범위(08-01 결과로 보강): docs-site/day3/*.md(verification 포함), docs-site/_partials/lock-check.md, docs-site/capstone/build.md, docs-site/capstone/presentation.md
+- 사전 조사: [supabase-facts](../../../harness_setup/evidence/phase-08-task-02/supabase-facts.md). Security Advisor를 1차 확인 수단으로 쓴다. Table Editor 'Unrestricted' 표시는 문서 미확인이라 보조로만 쓴다.
 - 메모: 기능 수용 기준(로그인, 저장, A·B 분리)은 바뀌지 않는다. 캡처 이미지는 화면 결과이므로 유지한다. 시간표(목표와 시간 표)의 단계 시간 합은 배정 시간과 같게 맞춘다.

@@ -165,3 +165,18 @@
   - 코드 비노출 원칙: 강의 전체에 적용
 - PRD에 `추가 1`을 넣었다(NFR-009, NFR-010 신설, FR-002·014~017·NFR-002 기준 일부 대체, 원래 위치에 포인터). 시간 배분은 바꾸지 않는다는 가정을 명시했다.
 - phase-08(태스크 6개, pending)을 추가했다. 구현은 사용자 승인 뒤에 한다.
+
+## 2026-12-02 Loop 재개 (사용자 "루프재개") — phase-08
+- 재개 점검: 미커밋 변경 없음, in_progress 없음. 살아 있는 탭은 이전 조정자 세션(유휴)뿐이다.
+- 08-01 워커(Opus 5.5) 구현 결과
+  - tests/unit/beginner.test.mjs 66건: 통과 35, 실패 31(의도된 실패)
+  - 슬라이드 규칙과 단위 테스트 17건 OK
+  - unit:slides FAIL(의도). 기존 161건 통과
+- 조정자 재실행: lint PASS, unit 227(실패 31은 모두 beginner), 기존 161 PASS, slides unittest OK, unit:slides FAIL(의도)
+- 조정자 결정
+  - day3 위험 시연 장도 code 장 예외 없음. 시연 코드는 노트와 강사 대본으로 옮긴다
+  - 미배정 페이지 배정: setup·prompting → 08-03, day3/verification → 08-02, capstone idea·prd·trd → 08-04
+  - capstone/plan의 yaml 허용은 유지한다
+- 사전 조사(공식 문서): Security Advisor 규칙 0013_rls_disabled_in_public("Table publicly accessible")을 확인했다. Table Editor의 'Unrestricted' 표시는 문서에서 확인하지 못했다(사람 확인 대상). 근거: evidence/phase-08-task-02/supabase-facts.md
+- 08-01 독립 검증(Sonnet 5.5)을 배정했다.
+- phase-08-task-01 **completed**: 독립 검증 PASS(기준 4/4, 양성·음성 직접 확인). 증거 evidence/phase-08-task-01/
