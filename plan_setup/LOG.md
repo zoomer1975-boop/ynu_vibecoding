@@ -153,3 +153,15 @@
   - 프로젝트 ①: 테이블 todos·scores·leaderboard가 없다(PGRST205) → schema.sql 미적용. Google 제공자 비활성(external.google=false). 테스트 사용자 A 로그인 invalid_credentials, B는 성공
   - 프로젝트 ②: messages·quiz_scores·quiz_leaderboard가 없다 → capstone.sql 미적용. Google 제공자 비활성
   - 판정: 03-04는 계속 blocked. 해소 조건은 위 4가지를 강사가 조치하는 것이다
+
+## 2026-12-02 검증 + 요구 변경(초보자 눈높이 전환)
+- 사용자 요청으로 지금까지의 작업을 다시 검증했다. lint PASS, unit 161/161, unit:slides PASS(5덱), 기본 base 문서 빌드 PASS, e2e local 99/99.
+  - e2e를 처음 실행했을 때 docs-site 20건이 실패했다. 원인은 조정자가 기본 base(/ynu_vibecoding/)로 빌드한 것이었다(제품 결함 아님). Git Bash에서는 `MSYS_NO_PATHCONV=1 DOCS_BASE=/docs-site/.vitepress/dist/`로 다시 빌드해야 하고, 그 뒤 99/99로 통과했다.
+  - e2e:db는 03-04가 차단 상태라 실행하지 않았다(통과로 세지 않음).
+- 요구 변경을 사용자가 결정했다(질문 응답 4개)
+  - Supabase: 수강생은 프로젝트 생성과 키 복사만 하고, SQL·연결은 AI에게 맡긴다
+  - Google OAuth: 현행 유지
+  - 보안: 핵심 3가지만 다루고 위험 시연은 유지, pg_tables SQL은 제거
+  - 코드 비노출 원칙: 강의 전체에 적용
+- PRD에 `추가 1`을 넣었다(NFR-009, NFR-010 신설, FR-002·014~017·NFR-002 기준 일부 대체, 원래 위치에 포인터). 시간 배분은 바꾸지 않는다는 가정을 명시했다.
+- phase-08(태스크 6개, pending)을 추가했다. 구현은 사용자 승인 뒤에 한다.
