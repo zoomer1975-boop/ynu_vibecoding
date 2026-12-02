@@ -38,7 +38,7 @@
 | FR-002 | e2e: 모든 체크포인트 콘솔 오류 0개. lint: 토큰 |
 | FR-010~012 | unit(순수 함수) + e2e(화면 흐름) |
 | FR-013, 015 실로그인 | 사람 확인 + ego lite 캡처(03-04). e2e는 로그인 버튼과 redirect 호출까지만 관찰 |
-| FR-014, NFR-008 | lint(RLS SQL) + `supabase/rls-check.mjs`(db) + 강사 프로젝트 `pg_tables.rowsecurity` |
+| FR-014, NFR-008 | lint(RLS SQL) + `supabase/rls-check.mjs`(db) + 강사 프로젝트 `pg_tables.rowsecurity`(강사만, `check.sql`). 수강생 확인 수단은 대시보드 Security Advisor(사람 확인, docs/UNVERIFIED.md) |
 | FR-016, 017 | e2e local(가로채기) + e2e db(@db, 실제 저장·다시 조회) |
 | FR-018~023 | lint(SKILL.md) + e2e(가이드 페이지) + task_validation(문서 기준 관찰) |
 | FR-030~032 | e2e: VitePress 빌드 결과, 1366px·390px 가로 스크롤 없음, 복사 버튼 |

@@ -13,4 +13,4 @@
 | [phase-08-task-03](phase-08-tasks/phase-08-task-03.md) | 2일차 코드 설명 차시 재구성 + 1·2·4일차 프롬프트 쉬운 말 | completed | phase-08-task-01 |
 | [phase-08-task-04](phase-08-tasks/phase-08-task-04.md) | 강사 대본·체크리스트·사전 안내문, 스킬 예제, 종합 제작 예시 문서, 예제 README | completed | phase-08-task-01 |
 | [phase-08-task-05](phase-08-tasks/phase-08-task-05.md) | 커리큘럼 원본 + 슬라이드 5덱 반영·재빌드·렌더 확인 | completed | phase-08-task-02, phase-08-task-03 |
-| [phase-08-task-06](phase-08-tasks/phase-08-task-06.md) | 전 산출물 일치 점검과 전체 게이트 | pending | phase-08-task-04, phase-08-task-05 |
+| [phase-08-task-06](phase-08-tasks/phase-08-task-06.md) | 전 산출물 일치 점검과 전체 게이트 | completed | phase-08-task-04, phase-08-task-05 |

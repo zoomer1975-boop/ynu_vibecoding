@@ -91,7 +91,7 @@
 - [ ] 시연 3의 `signInWithPassword` 비밀번호는 **화면 공유를 잠시 끄고** 입력한다. 입력 뒤 콘솔 기록에 비밀번호가 남으므로 시연이 끝나면 콘솔을 지운다(콘솔 지우기 버튼) — 확인: 화면 공유 재개 전 콘솔에 비밀번호 줄이 보이지 않는다.
 - [ ] **정리:** 시연이 끝나면 (3) `drop table if exists public.demo_unlocked;`를 실행하고 바로 `check.sql`을 실행한다 — 확인: `check.sql` 결과에 `demo_unlocked`가 없고 남은 행이 모두 `true`다.
 - [ ] 리허설 뒤에도 같은 정리를 했다(강의 당일 시연 전에 테이블이 남아 있으면 (1)이 "already exists"로 실패) — 확인: Table Editor에 `demo_unlocked`가 없다.
-- [ ] (리허설 (1) 직후 — 정리 전에) 대시보드에서 RLS가 꺼진 테이블에 표시되는 경고(테이블 배지, Security Advisor)를 캡처해 `docs-site/public/captures/rls-warning-*.png`로 저장한다. 문구는 추측하지 않고 캡처 그대로 쓴다 — 확인: 캡처 파일이 있고 3일차 슬라이드 warning 장 문구와 맞다 **[리허설에서 확인]**.
+- [ ] (리허설 (1) 직후 — 정리 전에) 대시보드에서 RLS가 꺼진 테이블에 표시되는 경고(Table Editor의 테이블 이름 옆 표시, **Advisors → Security Advisor**의 경고)를 캡처해 `docs-site/public/captures/rls-warning-*.png`로 저장한다. 문구는 추측하지 않고 캡처 그대로 쓴다 — 확인: 캡처 파일이 있고 3일차 슬라이드 warning 장 문구와 맞다 **[리허설에서 확인]**.
 - [ ] `node supabase/rls-check.mjs`가 남긴 0점짜리 `rls-check` 점수 행을 SQL Editor에서 지운다(스크립트가 출력한 삭제 SQL 사용, 반 전체 랭킹 시연 전에) — 확인: `select count(*) from public.scores where player_name = 'rls-check';` 결과가 0이다.
 
 ## 7. 하네스·Loop 시연 (4일차, `demo/harness-demo`)
@@ -111,6 +111,12 @@
 - [ ] **플러그인 설치 범위 화면 캡처:** `/plugin marketplace add GangJaeYu/harness_loop_full_korean` → `/plugin install harness-loop-fullstack-kor@harness-loop-fullstack-kor`에서 열리는 설치 범위 선택 화면을 캡처한다(TD-008) — 확인: 캡처가 플러그인 가이드에 들어갔고, `idea-brainstorm` 스킬이 호출된다.
 - [ ] **opencode 재확인(TD-009, 2026-12-15 무렵):** Windows 설치 방법과 무료 모델 목록·조건(카드 필요 여부, 학습 사용 여부)을 다시 본다 — 확인: `docs-site/opencode/` 가이드의 설치 절차와 무료 모델 이름이 그날 공식 문서와 같다.
 - [ ] **대시보드 RLS 경고 화면 캡처:** 6절 시연 1 상태의 캡처를 3일차 슬라이드·가이드 "🔒 자물쇠 점검"과 대조한다 — 확인: 캡처의 실제 문구로 슬라이드·가이드가 맞춰졌다.
+- [ ] **대시보드 표시 이름 실기 확인(PRD 추가 1):** 위 캡처에서 세 가지를 본다. ① Table Editor에서 RLS가 꺼진 테이블 이름 옆 표시가 "Unrestricted"인지 ② Security Advisor의 경고 제목이 "Table publicly accessible"인지 ③ 왼쪽 메뉴 경로가 "Advisors → Security Advisor"인지 — 확인: 세 가지가 가이드(`/day3/supabase-security`, `_partials/lock-check.md`, `/day3/todo-db`·`/day3/mole-ranking` STEP 5, `/capstone/build`·`/capstone/presentation`)·3일차·5일차 슬라이드·`supabase-rls-guard` 스킬 문구와 같다. 다르면 리허설 기록에 실제 문구를 적고 문구 수정을 요청했다.
+- [ ] **Connect 대화상자 확인:** 새 프로젝트에서 **Connect** 버튼을 눌러 Project URL과 Publishable key(공개 키)가 한 화면에 보이는지 본다 — 확인: 두 값을 그 화면에서 복사했다. 한 화면에 없으면 Settings → API Keys 경로로 가이드 `/day3/google-oauth` 준비 1을 고치도록 요청했다.
+- [ ] **AI가 만든 테이블 SQL 확인(STEP 0):** 새 Supabase 프로젝트와 깨끗한 폴더에서 `/day3/todo-db`·`/day3/mole-ranking` STEP 0 프롬프트를 글자 그대로 Claude Code에 넣고, 받은 SQL을 SQL Editor에서 Run 한다. 그다음 체크포인트 `examples/04-todo-db/final`·`examples/05-mole-ranking/final`(그 프로젝트 값을 넣은 강사 PC 사본)을 연다 — 확인: Security Advisor에 RLS 경고가 없고, 할 일 추가·완료·삭제와 점수 저장·랭킹 표시가 오류 없이 된다(테이블·열 이름 `todos`의 content·done·user_id, `scores`의 player_name·score·user_id, `leaderboard`의 best_score가 체크포인트와 맞음). 다른 계정으로 로그인하면 남의 할 일이 안 보인다. 어긋나면 SQL과 오류를 리허설 기록에 적었다.
+- [ ] **Security Advisor의 다른 경고:** 위 STEP 0 결과에서 RLS 경고 말고 다른 경고(예: 랭킹 뷰에 대한 경고)가 뜨는지 본다 — 확인: 뜬 경고 제목을 리허설 기록에 적었고, 뜬다면 3일차에 "자물쇠 경고는 'Table publicly accessible'만 본다"고 말할지, AI에게 고쳐 달라고 할지 정했다.
+- [ ] **2일차 "웹의 세 가지 재료" 시간 리허설:** `/day2/html-css-js`의 비유 설명, F12로 글자 바꿔 보기, 실습 1~4, 정답 정리, 되돌리기를 가이드대로 진행한다 — 확인: 리허설 기록의 "2일차 웹의 세 가지 재료" 행에 배정 2시간 대비 실측과, 실습별로 AI 요청이 몇 번 만에 원하는 결과가 나왔는지 적었다.
+- [ ] **스킬 실험 다시 돌리기(`supabase-rls-guard` 새 버전):** `/skills/` 가이드대로 스킬이 있을 때 테이블을 부탁한다 — 확인: AI 답 끝에 Security Advisor 확인 안내가 붙고, 점검 SQL(`pg_tables`)을 실행하라는 안내가 없다. 결과를 `examples/07-skill-sample/experiment/`에 새 날짜로 남겼다.
 - [ ] **깨끗한 Windows 계정 설치(FR-031, TD-008):** 새 Windows 사용자 계정에서 `/setup/` 가이드대로 설치해 본다. 한글 사용자 폴더 이름 사례도 본다 — 확인: `claude --version`과 로그인까지 끝났고, 가이드 "설치가 안 될 때" 5·6·8번 문구를 실제 화면과 맞췄다.
 - [ ] **Google 실로그인·휴대폰:** 3·4절의 로그인·휴대폰 확인을 리허설 때 한 번 더 한다 — 확인: 휴대폰에서 배포한 랭킹 예제에 로그인하고 점수가 저장된다.
 
@@ -156,3 +162,6 @@
 | Claude Design 1회 사용량·경로 | — | | |
 | 하네스 시연 | 15분 이내 | | |
 | 위험 시연(만들기~정리) | 3일차 보안 파트 안 | | |
+| 대시보드 표시 이름(Unrestricted·Table publicly accessible·메뉴 경로) | — | | |
+| 2일차 웹의 세 가지 재료 | 2시간 | | |
+| AI가 만든 STEP 0 SQL(todo-db·mole-ranking)과 체크포인트 동작 | — | | |

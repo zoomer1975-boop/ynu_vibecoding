@@ -213,3 +213,13 @@
 - 조정자가 curriculum.test.mjs의 PRD_TABLE 차시 이름 1줄을 갱신했다. 근거는 PRD 추가 1의 대체 조항이다. PRD §2 표에는 대체 포인터를 넣었다. IDEA.md는 기록이라 그대로 두었다.
 - 조정자 재실행: lint PASS, unit 227/227, unit:slides PASS, slides test OK, 로컬 빌드 PASS, e2e local 99/99. 독립 검증(Sonnet 5.5)을 배정했다.
 - phase-08-task-05 **completed**: 독립 검증 PASS(5/5). 임시 재빌드한 덱이 저장소 pptx와 일치했다.
+- 08-06 워커를 배정했다(Opus 5.5). 범위는 일치 점검, UNVERIFIED·checklist 갱신, 게이트(e2e 제외)다.
+- 08-06 구현 결과
+  - 일치 점검에서 고친 곳: checklist §6 배지 표현, 1일차 정리의 "내일 코드 읽기"(가이드·슬라이드 day1 재빌드, 44장 유지)
+  - 범위 밖 현행 문서의 옛 서술 수정: ARCHITECTURE §6-1, TRD TD-001, HARNESS 41줄, 01-lotto README. 원칙에 맞아 수용했다.
+  - UNVERIFIED는 22항목에서 28항목이 됐다(#23~28 추가, #1·6·7 갱신). checklist §8에 확인 방법을 넣었다.
+- 조정자 최종 재실행: lint PASS, unit 227/227, unit:slides PASS(5덱), slides test OK, 기본 빌드 PASS, 로컬 빌드 PASS, e2e local 99/99, 계획 검사 38 tasks 오류 0. e2e:db는 03-04 차단으로 미실행했다(통과 아님).
+- 08-06 독립 검증(Sonnet 5.5)을 배정했다.
+- phase-08-task-06 **completed**: 독립 검증 PASS(3/3, 검증자가 직접 실행한 e2e 99/99).
+- **phase-08 완료(6/6)**: PRD 추가 1(초보자 눈높이 전환)을 전 산출물에 반영했다. 통합 회귀는 lint PASS, unit 227, slides 5덱 PASS, e2e 99/99, 빌드 2종 PASS. e2e:db는 미실행(03-04 차단)이다.
+  - 검증 참고: examples/01-lotto·03-mole README의 강사용 "코드 읽기 포인트" 소제목은 남겨 두었다.

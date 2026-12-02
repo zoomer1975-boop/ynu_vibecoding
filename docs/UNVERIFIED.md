@@ -1,9 +1,9 @@
 # 미검증·사람 확인 목록
 
-> 작성: 2026-12-02 (phase-07-task-02) · 기준 커밋 78e9fa7 + 이 태스크 변경 · 근거: [PRD](PRD.md) NFR-001·NFR-006·OQ-004, [HARNESS 한계](../harness_setup/HARNESS.md), `harness_setup/evidence/*/validation.md`, `plan_setup/LOG.md`
+> 작성: 2026-12-02 (phase-07-task-02) · 갱신: 2026-12-02 (phase-08-task-06, PRD 추가 1 반영: #1·#6·#7 고침, #23~#28 추가) · 기준 커밋 c67285a + 이 태스크 변경 · 근거: [PRD](PRD.md) NFR-001·NFR-006·OQ-004·추가 1(NFR-009·NFR-010), [HARNESS 한계](../harness_setup/HARNESS.md), `harness_setup/evidence/*/validation.md`, `harness_setup/evidence/phase-08-task-02/supabase-facts.md`, `plan_setup/LOG.md`
 > 확인 방법의 정본은 [강사 체크리스트](../instructor/checklist.md)다. 아래 "체크리스트" 열의 절·항목 이름으로 찾는다. 확인을 마치면 체크리스트에 표시하고 맨 아래 "리허설 기록"에 결과를 적는다.
 
-자동 게이트(lint·unit·e2e·슬라이드 검사)는 모두 통과했다([gates.md](../harness_setup/evidence/phase-07-task-02/gates.md)). 아래 항목은 자동 게이트로 판정할 수 없거나, 외부 계정이 없어 아직 판정하지 못한 것이다. 모두 **강사**가 확인한다.
+자동 게이트(lint·unit·e2e·슬라이드 검사)는 모두 통과했다([gates.md](../harness_setup/evidence/phase-07-task-02/gates.md)). PRD 추가 1 반영 뒤 lint·unit 227건·슬라이드 검사·가이드 빌드 2종을 다시 통과했다([phase-08-task-06 handoff](../harness_setup/evidence/phase-08-task-06/handoff.md), e2e는 조정자가 따로 실행). 아래 항목은 자동 게이트로 판정할 수 없거나, 외부 계정이 없어 아직 판정하지 못한 것이다. 모두 **강사**가 확인한다.
 
 ## 1. 외부 서비스 실연동 — 차단 상태 (phase-03-task-04 `blocked`)
 
@@ -11,13 +11,13 @@
 
 | # | 무엇을 | 왜 자동 확인 못 했나 | 언제·어떻게 | 체크리스트 |
 |---|---|---|---|---|
-| 1 | 실제 Supabase에서 RLS 동작: 모든 테이블 `rowsecurity = true`, 테스트 사용자 B가 A의 할 일·점수를 못 보거나 못 고침, 비로그인 쓰기 거부 (FR-014·016·017, NFR-008) | 강사 프로젝트와 `.env.local`이 없다. 로컬 e2e는 가짜 Supabase라 RLS·키 검사를 흉내 내지 않는다(HARNESS 한계). lint는 SQL 파일에 `enable row level security`가 있는지만 본다 | ① 생성 직후. `check.sql` → `rls-check.mjs` PASS → 조정자에게 알려 `e2e:db` 실행 | §2 ① `schema.sql`·`check.sql`·`.env.local`·`rls-check` |
+| 1 | 실제 Supabase에서 RLS 동작: 모든 테이블의 자물쇠가 잠김(강사는 `check.sql`, 수강생은 Security Advisor에 RLS 경고 없음으로 확인 — PRD 추가 1), 테스트 사용자 B가 A의 할 일·점수를 못 보거나 못 고침, 비로그인 쓰기 거부 (FR-014·016·017, NFR-008) | 강사 프로젝트와 `.env.local`이 없다. 로컬 e2e는 가짜 Supabase라 RLS·키 검사를 흉내 내지 않는다(HARNESS 한계). lint는 SQL 파일에 `enable row level security`가 있는지만 본다 | ① 생성 직후. `check.sql` → `rls-check.mjs` PASS → 조정자에게 알려 `e2e:db` 실행 | §2 ① `schema.sql`·`check.sql`·`.env.local`·`rls-check` |
 | 2 | Google 실로그인: 로컬(5500)과 배포 URL에서 로그인 → 이름 표시 → 로그아웃 (FR-015). OAuth 복귀 뒤 세션 생성 | 실제 Google 계정 로그인은 자동화하지 않는다. e2e는 로그인 버튼과 redirect 호출까지만 본다 | OAuth 설정 직후 한 번, 리허설 때 한 번 더. ego lite로 로그인 전·후 캡처 | §3 전체, §3 "실제 Google 로그인 화면 캡처", §8 "Google 실로그인·휴대폰" |
 | 3 | GitHub Pages로 가이드 사이트 배포(FR-030). Actions `docs` 워크플로 성공, 확정 주소 | 이 PC에 gh CLI가 없어 Pages 설정을 바꿀 수 없다. 워크플로 구성만 검증됨(05-01), 실행은 안 함 | 저장소 Settings → Pages → GitHub Actions 후 push | §4 "Settings → Pages", "수강생 안내문 가이드 주소 확정" |
 | 4 | 2일차 배포 실습: 두더지 final을 강사 GitHub Pages에 올려 휴대폰으로 열기, 이전 커밋 되돌리기 (FR-013) | 실제 배포는 강사 계정 작업 | Pages 설정 뒤 | §4 "2일차 배포 실습용 예제" |
 | 5 | 종합 제작 완성본 2개(롤링페이퍼, 퀴즈 + 랭킹)의 실DB·배포 URL 동작 (FR-019) | 프로젝트 ② `vibe-capstone` 미생성. 로컬 e2e(가짜 Supabase)는 통과 | ② 생성 뒤(12/09) | §2 ②, §9 5일차 |
-| 6 | 3일차 위험 시연(RLS 끈 테이블 조회·삭제 → 잠금 → 차단)을 실제 프로젝트에서 리허설, 시연 뒤 정리 | 실제 DB 필요 | 3일차 전 리허설 | §6 전체 |
-| 7 | 대시보드 RLS 경고 화면 캡처(테이블 배지, Security Advisor)와 슬라이드·가이드 "🔒 자물쇠 점검" 대조 | 대시보드 화면은 강사 계정에서만 보인다 | §6 리허설 (1) 직후, 정리 전 | §6 "대시보드 경고 캡처", §8 "대시보드 RLS 경고 화면 캡처" |
+| 6 | 3일차 위험 시연(RLS 끈 테이블 조회·삭제 → 잠금 → 차단, 게임 랭킹 점수 조작)을 실제 프로젝트에서 리허설, 시연 뒤 정리. 대본 정본은 `instructor/danger-demo.md`(슬라이드·가이드에는 시연 코드 없음) | 실제 DB 필요 | 3일차 전 리허설 | §6 전체 |
+| 7 | 대시보드 RLS 경고 화면 캡처(Table Editor의 테이블 이름 옆 표시, Security Advisor 경고)와 슬라이드·가이드 "🔒 자물쇠 점검" 대조. 수강생 확인 수단은 Security Advisor가 1차, Table Editor 표시가 보조다(PRD 추가 1). 표시 이름 자체는 #23 | 대시보드 화면은 강사 계정에서만 보인다 | §6 리허설 (1) 직후, 정리 전 | §6 "대시보드 경고 캡처", §8 "대시보드 RLS 경고 화면 캡처" |
 | 8 | 무료 프로젝트 일시정지 복구에 걸리는 시간 | 1주 미사용 뒤에만 재현된다 | 리허설 때 한 번 재고, 강의 전날 복구 | §2 "일시정지 복구" |
 
 ## 2. 기기·화면
@@ -53,6 +53,19 @@
 | # | 무엇을 | 왜 자동 확인 못 했나 | 언제·어떻게 | 체크리스트 |
 |---|---|---|---|---|
 | 22 | 개발 언어 "대표 서비스(알려진 사례)"(FR-023, 5일차 4~9장, `/capstone/trd`) | 웹 자료로 확인했으나 회사 자료가 바뀔 수 있다. 확인 상태: Instagram(Python·Django, 2016 공식 글), Google의 Kotlin 우선(2019 I/O) — 1차 자료. Netflix·PayPal(Node.js) — 2차 자료라 "공개한 적이 있다"로 완화. **Swift는 06-05까지 서비스가 아니라 "Apple이 2014년에 발표"라는 발표 사실이었다.** 07-02에서 "Lyft가 2015년에 아이폰 앱을 Swift로 새로 만들었다고 공개"로 바꿨다(Lyft 발표를 다룬 The Next Web 2015-07 보도, 2차 자료) | 슬라이드 발표 전 강사가 한 번 읽고, 의심스러우면 "대표 서비스: 강사 확인"으로 바꾼다 | (체크리스트 항목 없음) |
+
+## 5-1. PRD 추가 1(초보자 눈높이 전환) 이후 확인할 것 — phase-08-task-06
+
+가이드·슬라이드·강사 자료는 "Supabase는 AI에게, 수강생은 가입·프로젝트 생성·주소와 공개 키 복사·SQL 붙여 넣기 실행·경고 확인만" 방향으로 바뀌었다. 대시보드 표시 이름은 공식 문서(`supabase-facts.md`)로 일부만 확인했다. AI가 만든 SQL은 실행해 보지 않았다.
+
+| # | 무엇을 | 왜 자동 확인 못 했나 | 언제·어떻게 | 체크리스트 |
+|---|---|---|---|---|
+| 23 | 대시보드 표시 이름 실기 확인: ① Table Editor에서 RLS 꺼진 테이블 옆 표시 "Unrestricted" ② Security Advisor 경고 제목 "Table publicly accessible" ③ 메뉴 경로 "Advisors → Security Advisor". 가이드(`/day3/*`, lock-check, capstone)·3·5일차 슬라이드·`supabase-rls-guard` 스킬·강사 자료가 이 문구를 쓴다 | ②·③은 공식 문서(database-advisors)로만 확인했고, ①은 문서에 없다(가이드는 "예: Unrestricted" 보조로만 씀, 보안 3가지 표준 문구 ③에는 그대로 있음). 대시보드는 강사 계정에서만 보이고 개편으로 바뀔 수 있다 | 리허설 §6 위험 시연 (1) 직후, 정리 전에 캡처. 다르면 표준 문구와 가이드·슬라이드를 함께 고친다 | §6 "대시보드 경고 캡처", §8 "대시보드 표시 이름 실기 확인" |
+| 24 | 2일차 1차시 새 구성 "웹의 세 가지 재료(HTML·CSS·JS)"(비유 → F12로 글자 바꿔 보기 → 실습 1~4 → 정답 정리 → 되돌리기)가 배정 2시간에 맞는지 (FR-001, NFR-006) | 코드 읽기 차시를 "AI에게 바꿔 달라고 하고 결과 확인"으로 새로 썼다(08-03·08-05). 사람이 따라 해야 시간과 AI 응답 횟수를 잴 수 있다 | 리허설. 실습마다 실측을 적고 넘치면 실습 4를 줄인다 | §8 "2일차 웹의 세 가지 재료 시간 리허설" |
+| 25 | AI가 STEP 0 프롬프트(`/day3/todo-db`, `/day3/mole-ranking`)로 만든 SQL에 ① 모든 테이블 RLS와 본인 것만 보이는 정책이 실제로 들어가는지 ② 테이블·열 이름이 체크포인트 코드와 맞는지(`todos`: content·done·user_id, `scores`: player_name·score·user_id, `leaderboard`: best_score) ③ 그 SQL로 체크포인트 final이 동작하는지 (FR-015·016·017, NFR-010) | Claude Code로 실제 생성·실행을 하지 않았다. 결과가 확률적이다. 프롬프트는 테이블 이름만 고정하고 열 이름은 말로 묘사했다. 어긋나면 체크포인트 합류 때 404·400이 난다(가이드 막혔나요에 `schema.sql` 예비안 있음) | 리허설. 새 프로젝트에서 프롬프트를 글자 그대로 넣고 Run → final 사본으로 동작 확인. 열 이름이 자주 어긋나면 프롬프트에 열 이름을 말로 더 적는다 | §8 "AI가 만든 테이블 SQL 확인(STEP 0)" |
+| 26 | Supabase **Connect** 대화상자에서 Project URL과 Publishable key가 한 화면에 보이는지 (`/day3/google-oauth` 준비 1, 3일차 슬라이드) | 공식 문서(api-keys)는 Connect 대화상자와 Settings → API Keys를 위치로 적지만, 한 화면에 둘 다 보이는지는 화면으로 확인하지 않았다 | 리허설. 새 프로젝트에서 Connect를 눌러 본다 | §8 "Connect 대화상자 확인" |
+| 27 | Security Advisor에 RLS 말고 다른 경고(예: 랭킹 뷰에 대한 경고, 함수 경고)가 뜰 때 수강생이 자물쇠 경고로 오해하지 않는지 | 가이드는 "Table publicly accessible"만 통과 기준으로 쓴다. AI가 만든 뷰·함수에 따라 다른 경고가 뜰 수 있는데, 실제 SQL을 실행해 보지 않았다 | #25와 같이. 뜬 경고 제목을 기록하고 3일차 안내 문장을 정한다 | §8 "Security Advisor의 다른 경고" |
+| 28 | 스킬 예시 `supabase-rls-guard` 새 버전(보안 3가지, 점검 SQL 없음)으로 스킬 실험을 다시 돌리지 않았다 (FR-020) | `examples/07-skill-sample/experiment/`는 2026-12-01 옛 버전(`pg_tables` 점검 SQL 지시) 결과다. 사용량을 아끼려고 08-04에서 다시 실행하지 않았고, README 머리에 옛 결과임을 밝혔다 | 리허설 때 `/skills/` 가이드대로 한 번. 새 결과를 새 날짜로 남긴다 | §8 "스킬 실험 다시 돌리기" |
 
 ## 6. 자동 검사의 알려진 한계 (판정에는 영향 없음)
 

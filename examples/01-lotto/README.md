@@ -104,5 +104,5 @@ Pretendard 글꼴은 인터넷(CDN)에서 받아 온다. 인터넷이 끊기면 
 
 ## 강사용 메모
 
-- 코드 구조: `script.js` 위쪽은 화면과 상관없는 함수(`drawLotto()` 등), 아래쪽 `DOMContentLoaded` 안은 화면 연결 코드다. 2일차에 이 코드를 읽으며 설명할 때 이 구분을 짚어 준다.
+- 코드 구조: `script.js` 위쪽은 화면과 상관없는 함수(`drawLotto()` 등), 아래쪽 `DOMContentLoaded` 안은 화면 연결 코드다. 강사 참고용이다. 2일차에는 수강생에게 코드를 읽히지 않는다(PRD 추가 1).
 - 자동 검사: `tests/unit/lotto.test.mjs`(drawLotto 1,000회), `tests/e2e/lotto.ego.mjs`(체크포인트별 화면 확인).

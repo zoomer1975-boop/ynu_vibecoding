@@ -1,6 +1,6 @@
 ---
 id: phase-08-task-06
-status: pending
+status: completed
 phase: "08"
 depends_on: [phase-08-task-04, phase-08-task-05]
 acceptance_criteria:
