@@ -180,3 +180,18 @@
 - 사전 조사(공식 문서): Security Advisor 규칙 0013_rls_disabled_in_public("Table publicly accessible")을 확인했다. Table Editor의 'Unrestricted' 표시는 문서에서 확인하지 못했다(사람 확인 대상). 근거: evidence/phase-08-task-02/supabase-facts.md
 - 08-01 독립 검증(Sonnet 5.5)을 배정했다.
 - phase-08-task-01 **completed**: 독립 검증 PASS(기준 4/4, 양성·음성 직접 확인). 증거 evidence/phase-08-task-01/
+- 조정자가 curriculum.yaml의 d2-s1 목표 2개와 d3-s1 목표 3번을 PRD 추가 1에 맞게 바꾸고 curriculum.md를 다시 생성했다. 차시 이름·시간은 그대로다. curriculum·consistency 16/16.
+- 08-02·03·04 워커 3개를 동시에 배정했다(Opus 5.5). 담당 폴더는 겹치지 않고, e2e는 조정자가 직렬로 실행한다.
+- 08-03 워커가 기존 검사와 새 검사의 충돌을 보고했다: docs-site.test는 1~3일차 페이지에 `<<<`가 있어야 하고, beginner.test는 `<<<`를 금지한다. 조정자 결정과 반영:
+  - docs-site.test의 "코드 포함 필수" 조건을 삭제하고 경로 유효성 검사만 남겼다. 근거는 PRD 추가 1이 이 기준을 대체한 것이다(NFR-009).
+  - beginner.test는 `.md` 지시서(SKILL.md) 포함을 예외로 두고, 검사기 자체 테스트 2건을 추가했다.
+  - 접힘 안으로 옮긴 체크포인트 코드는 삭제하도록 08-03과 08-02에 지시했다.
+  - lint PASS. beginner+docs-site 87/87(작업 트리 기준).
+- 08-03 구현 완료(조정자 결정 반영 포함). 조정자 재실행: lint PASS, unit 227/227, 로컬 빌드 PASS, e2e docs-site 27/27. 독립 검증(Sonnet 5.5)을 배정했다. 무거운 작업은 이 검증자의 e2e 하나다.
+- 08-02 구현 완료. 위험 시연 링크를 danger-demo.md로 바꿨다. 랭킹 점수 조작 시연 코드는 danger-demo.md에 없어서 가이드의 강사용 접힘에 남아 있다.
+- 08-04 구현 완료. danger-demo.md를 새로 만들었고, checklist·student-notice·스킬·종합 제작 예시·README에 보안 3가지를 반영했다. lint PASS, unit 227.
+- 조정자 지시
+  - 08-04: 랭킹 점수 조작 시연을 danger-demo.md로 옮기고, 종합 제작 예시 TRD의 정책 SQL 표와 함수 이름을 말로 쓴 접근 규칙으로 바꾸게 했다(강의 전체 원칙, 범위 확장).
+  - 08-02: 위 작업이 끝나면 랭킹 페이지 접힘을 링크로 바꾼다.
+- 08-02 워커가 lint를 동시에 돌리다 Node 오류가 한 번 났고, 재실행하니 PASS였다. 원인은 확인하지 않았다. 앞으로 lint 판정은 조정자의 직렬 재실행을 기준으로 한다.
+- phase-08-task-03 **completed**: 독립 검증 PASS(3/3, e2e docs-site 27/27). 검증 참고로 2일차 일차 제목의 '코드 읽기'를 08-05에 배정했다.

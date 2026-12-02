@@ -72,8 +72,8 @@ days:
         title: HTML/CSS/JS 설명
         hours: 2
         goals:
-          - 1일차에 만든 코드에서 HTML, CSS, JS가 각각 어디인지 찾을 수 있다
-          - 글자, 색, 버튼 동작을 바꾸려면 어느 부분을 고쳐야 하는지 말할 수 있다
+          - 웹페이지가 HTML(뼈대), CSS(옷), JS(동작) 세 가지 재료로 만들어진다는 것을 비유로 설명할 수 있다
+          - 글자, 색, 버튼 동작을 바꿔 달라고 AI에게 요청하고 결과를 화면에서 확인할 수 있다
         links: { slides: "day2:2-13", guide: /day2/html-css-js, examples: [examples/01-lotto, examples/02-todo] }
       - id: d2-s2
         title: 두더지 잡기
@@ -112,7 +112,7 @@ days:
         goals:
           - 데이터베이스와 테이블이 무엇인지, 공개 키와 비밀 키가 어떻게 다른지 안다
           - RLS(자물쇠)가 꺼진 테이블은 공개 키만 있으면 누구나 읽고 지울 수 있다는 것을 시연으로 확인한다
-          - 테이블을 만들 때마다 RLS를 켜고 정책을 만들도록 AI에게 요청하고, 모든 테이블이 잠겼는지 점검할 수 있다
+          - 사람이 챙길 보안 3가지(비밀 키 붙여 넣지 않기, AI에게 RLS 켜 달라고 말하기, 대시보드 경고 확인)를 말할 수 있다
         links: { slides: "day3:2-18", guide: /day3/supabase-security, examples: [] }
       - id: d3-s2
         title: Google OAuth

@@ -17,4 +17,5 @@ verification: [lint, unit, e2e, task_validation]
 - 관련 요구: FR-001, FR-040, NFR-009, NFR-010
 - 범위: curriculum/curriculum.yaml(+생성 md), slides/content/*.yaml, slides/out/*.pptx, docs-site 차시 연결 표
 - 조정자 결정(2026-12-02): day3 10~14장 강사 위험 시연도 code 장 예외 없음. 시연 코드는 발표자 노트와 instructor 대본으로 옮기고, 장은 결과(화면·말)로 바꾼다. 대상 장 목록은 [08-01 handoff](../../../harness_setup/evidence/phase-08-task-01/handoff.md).
+- 08-03 검증 참고: 2일차 일차 제목 "코드 읽기, 게임 만들기, 배포"의 "코드 읽기"를 새 방향에 맞게 바꾼다(curriculum.yaml days[1].title → 2일차 가이드 5쪽 머리 줄·슬라이드 표지·curriculum.md 함께).
 - 메모: 장 수가 바뀌면 curriculum의 슬라이드 장 범위와 가이드 연결이 같이 바뀐다. 한 태스크에서 맞춘다.

@@ -115,7 +115,8 @@ function parseGuide(md) {
       return;
     }
     if (hidden) return;
-    if (/^\s*<<<\s/.test(line)) includes.push(i + 1);
+    // 예외: 마크다운 지시서(.md, 예: SKILL.md) 포함은 코드가 아니다(허용 펜스 markdown과 같은 근거, 조정자 결정 2026-12-02)
+    if (/^\s*<<<\s/.test(line) && !/^\s*<<<\s+\S+\.md(\{[^}]*\})?\s*$/.test(line)) includes.push(i + 1);
     kept.push(line);
   });
   return { fences, includes, text: kept.join("\n") };
@@ -165,6 +166,8 @@ test("검사기: 허용 펜스·강사용 details는 통과, 코드 펜스·언�
   assert.deepEqual(nameProblems(ok), []);
   const bad = ["```js", "x", "```", "```", "y", "```", "::: details 답 보기", "<<< @/../a.js", ":::"].join("\n");
   assert.deepEqual(codeProblems(bad), ["1줄: 코드 블록 언어 'js'", "4줄: 코드 블록 언어 '(없음)'", "8줄: 코드 파일 포함(<<<)"]);
+  assert.deepEqual(codeProblems("<<< @/../examples/x/SKILL.md"), [], ".md 지시서 포함은 허용");
+  assert.deepEqual(codeProblems("<<< @/../examples/x/config.js"), ["1줄: 코드 파일 포함(<<<)"], ".js 포함은 실패");
 });
 
 test("검사기: 금지 이름은 본문·프롬프트 어디서든 잡고, 파일 이름·개념어는 통과", () => {

@@ -155,16 +155,15 @@ cd $HOME\vibe
 
 ## 9. Live Server로 첫 페이지 열기
 
-1. VS Code 왼쪽 탐색기에서 **새 파일** 아이콘을 눌러 `index.html`을 만듭니다.
-2. 아래 내용을 붙여 넣고 저장(`Ctrl+S`)합니다.
+1. `hello` 폴더를 연 VS Code에서 터미널(`` Ctrl+` ``)을 열고 `claude`를 실행합니다.
+2. 아래 프롬프트를 붙여 넣습니다. Claude Code가 파일을 만들어도 되는지 물으면 허락합니다.
 
-```html
-<!doctype html>
-<html lang="ko">
-  <head><meta charset="utf-8"><title>첫 페이지</title></head>
-  <body><h1>안녕하세요, 바이브코딩!</h1></body>
-</html>
+```text
+이 폴더에 index.html 파일 하나로 첫 웹페이지를 만들어 줘.
+화면 가운데에 큰 글씨로 "안녕하세요, 바이브코딩!"이라고만 보이면 돼.
 ```
+
+   왼쪽 탐색기에 `index.html`이 생기면 됩니다. 파일 안 내용은 읽지 않아도 됩니다.
 
 3. VS Code 오른쪽 아래 상태 표시줄의 **Go Live**를 누릅니다.
 4. 브라우저가 열리고 주소가 `http://127.0.0.1:5500/index.html`이면 성공입니다. 파일을 고치고 저장하면 브라우저가 저절로 새로고침됩니다.

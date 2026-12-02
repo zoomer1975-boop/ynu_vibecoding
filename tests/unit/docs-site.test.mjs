@@ -136,21 +136,17 @@ test("04·05 실습 페이지(To-Do DB, 게임 랭킹) 끝에 자물쇠 점검 �
   assert.ok(existsSync(join(SITE_DIR, "_partials/lock-check.md")), "자물쇠 점검 블록 파일");
 });
 
-test("코드 포함(<<<) 경로가 실제 파일을 가리키고, 1~3일차 실습 코드는 examples/ 포함 방식을 쓴다", () => {
+// PRD 추가 1(NFR-009, 2026-12-02)로 "1~3일차 페이지에 코드 포함 필수" 기준은 대체됐다. 남은 포함이 있으면 경로만 검사한다.
+test("코드 포함(<<<)이 남아 있다면 경로가 실제 파일을 가리킨다", () => {
   const all = day123.map((x) => x.file);
-  let count = 0;
   for (const file of all) {
     for (const m of read(file).matchAll(/^<<<\s+(\S+)/gm)) {
       const raw = m[1].replace(/\{[^}]*\}$/, "").replace(/#[\w-]+$/, "");
       assert.ok(raw.startsWith("@/"), `${file}: ${m[1]}은 @/로 시작해야 합니다`);
       const target = join(SITE_DIR, raw.slice(2));
       assert.ok(existsSync(target), `${file}: 포함 경로가 없습니다 ${m[1]} → ${target}`);
-      count++;
     }
   }
-  assert.ok(count >= 5, `1~3일차 코드 포함 수: ${count}`);
-  for (const file of ["day1/lotto.md", "day1/todo.md", "day2/mole.md", "day2/html-css-js.md", "day3/google-oauth.md"])
-    assert.ok(/^<<< @\/\.\.\/(examples|supabase)\//m.test(read(file)), `${file}: examples/ 또는 supabase/ 코드 포함이 있어야 합니다`);
 });
 
 test("1~3일차 페이지의 캡처 이미지(/captures/…)가 public/에 있다", () => {
