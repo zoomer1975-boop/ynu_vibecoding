@@ -12,7 +12,7 @@
 | # | 무엇을 | 왜 자동 확인 못 했나 | 언제·어떻게 | 체크리스트 |
 |---|---|---|---|---|
 | 1 | 실제 Supabase에서 RLS 동작: 모든 테이블의 자물쇠가 잠김(강사는 `check.sql`, 수강생은 Security Advisor에 RLS 경고 없음으로 확인 — PRD 추가 1), 테스트 사용자 B가 A의 할 일·점수를 못 보거나 못 고침, 비로그인 쓰기 거부 (FR-014·016·017, NFR-008) | 강사 프로젝트와 `.env.local`이 없다. 로컬 e2e는 가짜 Supabase라 RLS·키 검사를 흉내 내지 않는다(HARNESS 한계). lint는 SQL 파일에 `enable row level security`가 있는지만 본다 | ① 생성 직후. `check.sql` → `rls-check.mjs` PASS → 조정자에게 알려 `e2e:db` 실행 | §2 ① `schema.sql`·`check.sql`·`.env.local`·`rls-check` |
-| 2 | Google 실로그인: 로컬(5500)과 배포 URL에서 로그인 → 이름 표시 → 로그아웃 (FR-015). OAuth 복귀 뒤 세션 생성 | 실제 Google 계정 로그인은 자동화하지 않는다. e2e는 로그인 버튼과 redirect 호출까지만 본다 | OAuth 설정 직후 한 번, 리허설 때 한 번 더. ego lite로 로그인 전·후 캡처 | §3 전체, §3 "실제 Google 로그인 화면 캡처", §8 "Google 실로그인·휴대폰" |
+| 2 | Google 실로그인: ~~로컬(5500)~~ **로컬은 2026-12-02 확인됨**(evidence/phase-03-task-04/oauth/). 남은 것은 **배포 URL**에서 로그인 → 이름 표시 → 로그아웃이다(FR-015). 예제 앱이 Pages에 배포된 적이 없어, 리허설 때 강사가 앱을 배포하고 그 주소를 Redirect URLs에 넣은 뒤 확인한다 | 실제 Google 계정 로그인은 자동화하지 않는다. e2e는 로그인 버튼과 redirect 호출까지만 본다 | OAuth 설정 직후 한 번, 리허설 때 한 번 더. ego lite로 로그인 전·후 캡처 | §3 전체, §3 "실제 Google 로그인 화면 캡처", §8 "Google 실로그인·휴대폰" |
 | 3 | GitHub Pages로 가이드 사이트 배포(FR-030). Actions `docs` 워크플로 성공, 확정 주소 | 이 PC에 gh CLI가 없어 Pages 설정을 바꿀 수 없다. 워크플로 구성만 검증됨(05-01), 실행은 안 함 | 저장소 Settings → Pages → GitHub Actions 후 push | §4 "Settings → Pages", "수강생 안내문 가이드 주소 확정" |
 | 4 | 2일차 배포 실습: 두더지 final을 강사 GitHub Pages에 올려 휴대폰으로 열기, 이전 커밋 되돌리기 (FR-013) | 실제 배포는 강사 계정 작업 | Pages 설정 뒤 | §4 "2일차 배포 실습용 예제" |
 | 5 | 종합 제작 완성본 2개(롤링페이퍼, 퀴즈 + 랭킹)의 실DB·배포 URL 동작 (FR-019) | 프로젝트 ② `vibe-capstone` 미생성. 로컬 e2e(가짜 Supabase)는 통과 | ② 생성 뒤(12/09) | §2 ②, §9 5일차 |
