@@ -148,3 +148,8 @@
   - .env.local 있음(키 8개, 공개 키는 sb_publishable_ 형식)
   - rls-check FAIL: 테스트 사용자 A 로그인이 invalid_credentials다(B는 성공). 사용자 A의 이메일·비밀번호 확인이 필요하다
   - GitHub Pages: 마지막 Actions 실행(push 23:11Z)은 configure-pages 단계에서 실패했다(Pages를 켜기 전에 실행된 것). 이번 push로 다시 실행된다
+- GitHub Pages: 키 명칭 변경 push(b009aba)로 Actions가 다시 실행돼 success. https://zoomer1975-boop.github.io/ynu_vibecoding/ 응답 200. ego로 홈(1366·390), 3일차 보안(390), 1일차 로또(1366)를 확인했다. 깨진 이미지·오류·가로 스크롤 0건(사람 확인 항목 "배포"는 휴대폰 실기기 확인만 남음).
+- 03-04 실제 프로젝트 점검(공개 키로 볼 수 있는 범위, 값은 출력하지 않음):
+  - 프로젝트 ①: 테이블 todos·scores·leaderboard가 없다(PGRST205) → schema.sql 미적용. Google 제공자 비활성(external.google=false). 테스트 사용자 A 로그인 invalid_credentials, B는 성공
+  - 프로젝트 ②: messages·quiz_scores·quiz_leaderboard가 없다 → capstone.sql 미적용. Google 제공자 비활성
+  - 판정: 03-04는 계속 blocked. 해소 조건은 위 4가지를 강사가 조치하는 것이다

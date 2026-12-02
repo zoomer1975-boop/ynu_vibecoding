@@ -11,7 +11,7 @@
 - 진행 중: 없음 (2026-12-02 Loop 1차 종료)
 - 완료(30/32개, 태스크 파일 status 기준): 01-01, 01-02, 01-03, 02-01, 02-02, 02-03, 03-01, 03-02, 03-03, 03-05, 03-06, 04-01, 04-02, 04-03, 04-04, 04-05, 04-06, 05-01, 05-02, 05-03, 05-04, 05-05, 06-01, 06-02, 06-03, 06-04, 06-05, 07-01, 07-02, 07-04
 - 남은 것
-  - phase-03-task-04 **blocked**: 강사 Supabase 프로젝트 ①(schema.sql 적용, 테스트 사용자 A·B, Google 제공자), `.env.local`, GitHub Pages 설정(Settings → Pages → GitHub Actions). 해소되면 `node supabase/rls-check.mjs`, `npm run e2e:db`(db 스펙 작성 포함), 사람 확인(Google 로그인·휴대폰)으로 판정한다
+  - phase-03-task-04 **blocked**(12/02 점검: .env.local·Pages 준비됨. 남은 것: ① schema.sql 적용, ② capstone.sql 적용, ①② Google 제공자 켜기, 테스트 사용자 A 이메일·비밀번호 확인):  강사 Supabase 프로젝트 ①(schema.sql 적용, 테스트 사용자 A·B, Google 제공자), `.env.local`, GitHub Pages 설정(Settings → Pages → GitHub Actions). 해소되면 `node supabase/rls-check.mjs`, `npm run e2e:db`(db 스펙 작성 포함), 사람 확인(Google 로그인·휴대폰)으로 판정한다
   - phase-07-task-03 **pending(날짜 조건)**: 2026-12-15 무렵 opencode 설치법과 무료 모델 목록을 다시 확인한다
 - 사람 확인 목록: [docs/UNVERIFIED.md](../docs/UNVERIFIED.md)(22항목), 강사 체크리스트 instructor/checklist.md
 - 재개 방법: 이 세션이나 새 세션에서 "루프 재개"라고 하면 loop_setup/LOOP.md의 재개 절차를 따른다. 03-04는 .env.local이 생기면 시작하고, 07-03은 12/15 무렵 시작한다
