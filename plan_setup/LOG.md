@@ -203,3 +203,13 @@
 - phase-08-task-02 **completed**: 독립 검증 PASS(6/6, e2e docs-site 27/27). Unrestricted 표시 등 미확인 U-1~U-6은 08-06에서 UNVERIFIED에 넣는다.
 - 08-05 워커를 배정했다(Opus 5.5). 이 태스크에 한해 curriculum.yaml 수정을 허용했다(단독 소유). 2일차 머리 줄도 함께 고친다.
 - phase-08-task-04 **completed**: 다른 새 검증 탭에서 재검증 PASS(4/4). 첫 검증 FAIL 1건(topics.md)은 1회 수정으로 해소했다.
+- 08-05 1차 구현: 덱 장 수 변화 없음(44/39/52/60/33). unit 227, unit:slides PASS, slides test 17, lint PASS.
+- 조정자 결정
+  - 2일차 1차시 이름을 "웹의 세 가지 재료(HTML·CSS·JS)"로 바꾼다. 앞서 "차시 이름 유지"라고 한 조정자 지시가 수용 기준과 어긋났으므로 기준을 따른다. 경로는 유지한다.
+  - code 레이아웃의 비코드 장(메뉴 경로, 폴더 구조, SKILL.md, 한글 양식)은 유지한다. markdown 지시서 예외와 같은 근거다.
+  - docs-site/index.md 수정은 수용한다.
+  - capstone/plan.md의 점검 SQL 문구와 sample.yaml 노트 정리를 08-05 범위에 추가했다.
+- 08-05 결정 반영을 마쳤다. 2일차 1차시 이름 변경, plan.md·sample.yaml 정리, wrap-up·web-basics의 링크 글자 수정.
+- 조정자가 curriculum.test.mjs의 PRD_TABLE 차시 이름 1줄을 갱신했다. 근거는 PRD 추가 1의 대체 조항이다. PRD §2 표에는 대체 포인터를 넣었다. IDEA.md는 기록이라 그대로 두었다.
+- 조정자 재실행: lint PASS, unit 227/227, unit:slides PASS, slides test OK, 로컬 빌드 PASS, e2e local 99/99. 독립 검증(Sonnet 5.5)을 배정했다.
+- phase-08-task-05 **completed**: 독립 검증 PASS(5/5). 임시 재빌드한 덱이 저장소 pptx와 일치했다.

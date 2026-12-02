@@ -105,7 +105,7 @@ slides:
       - "장점: 원하는 것만 적으면 DB가 찾아 줌 / 단점: 화면은 못 만들고, 자물쇠를 안 켜면 데이터가 드러남"
       - "알려진 사례: PostgreSQL·MySQL 같은 DB, 우리가 쓴 Supabase(PostgreSQL)"
     notes: |
-      create table, enable row level security, select tablename, rowsecurity … 가 모두 SQL이다.
+      3일차에 AI가 만들어 준 테이블 SQL과 자물쇠 규칙이 모두 SQL이다. 우리는 읽지 않고 SQL Editor에 붙여 넣어 Run 했다.
       거의 모든 DB가 비슷한 문법을 쓴다. 단점의 "자물쇠를 안 켜면 데이터가 통째로 드러난다"는 3일차 위험 시연과 연결한다.
 
   - layout: bullets
@@ -136,7 +136,7 @@ slides:
   - layout: practice
     title: TRD 만들기
     footer: 팀 실습
-    prompt: "/harness-loop-fullstack-kor:trd-generator docs/PRD.md 기준으로 기술 결정을 정리해 줘. 빌드 없는 HTML/CSS/JS + Supabase(공개 키) + Google 로그인 + GitHub Pages로 만든다. 테이블마다 열 표와, 읽기·추가·수정·삭제를 누가 하는지 정책 표를 넣어 줘. 모든 테이블은 create table 바로 다음 줄에 RLS를 켠다. 고르지 않은 대안과 이유도 한 줄씩 적어 줘."
+    prompt: "/harness-loop-fullstack-kor:trd-generator docs/PRD.md 기준으로 기술 결정을 정리해 줘. 빌드 없는 HTML/CSS/JS + Supabase(공개 키) + Google 로그인 + GitHub Pages로 만든다. 테이블마다 열 표와, 읽기·추가·수정·삭제를 누가 하는지 정책 표를 넣어 줘. 모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘. 비밀 키(Secret key)는 쓰지 않는다. 고르지 않은 대안과 이유도 한 줄씩 적어 줘."
     checkpoint: examples/capstone/rolling-paper/docs
     guide: /capstone/trd
     notes: |
@@ -182,7 +182,7 @@ slides:
     code: |
       ① 화면 뼈대 + GitHub Pages 첫 배포
       ② Google 로그인 (이름 표시·로그아웃)
-      ③ 테이블 만들기 + 자물쇠 잠금 + 정책
+      ③ 테이블 부탁(RLS 켜고 본인 것만) + 경고 확인
       ④ 저장·목록·삭제 같은 핵심 기능
       ⑤ 디자인 (어제 배운 Claude Design 요청)
     notes: |
@@ -230,7 +230,7 @@ slides:
       첫 45분     화면 뼈대 + 첫 배포
                   → 점검 1: 휴대폰에서 배포 URL이 열린다
       다음 45분   Google 로그인 + 테이블·자물쇠
-                  → 점검 2: 로그인→이름 표시, 자물쇠 SQL 전부 true
+                  → 점검 2: 로그인→이름 표시, 자물쇠 경고 없음
       다음 1시간  핵심 기능 + 디자인
                   → 점검 3: PRD 핵심 수용 기준 2~3개가 된다
       마지막 30분 새 기능 금지, 오류 고치기·발표 연습
@@ -266,15 +266,16 @@ slides:
   - layout: warning
     title: 테이블을 만들면 바로 자물쇠
     footer: 구현 · 보안
-    message: 테이블 SQL과 자물쇠·정책을 한 번에 요청해요
+    message: 테이블은 AI가 만들어도, 이 세 가지는 사람이 챙겨요
     bullets:
-      - "\"모든 테이블에 RLS를 켜고 필요한 정책만 만들어 줘\""
-      - "실행 뒤 점검 SQL — rowsecurity 전부 true"
-      - 화면 코드에는 공개 키만, 비밀 키는 어디에도 없이
+      - "① 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다"
+      - "② AI에게 DB를 부탁할 때 \"모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘\"를 꼭 말한다"
+      - "③ 대시보드 경고(Table Editor의 Unrestricted 표시, Security Advisor)로 확인한다"
     notes: |
-      점검 2에 해당한다. 테스트 담당이 SQL Editor에서 select tablename, rowsecurity from pg_tables where schemaname = 'public'; 을 실행해 결과를 강사에게 보여 준다.
-      어제 만든 supabase-rls-guard 스킬을 팀 폴더 .claude/skills에 복사해 두면 SQL을 요청할 때마다 도움을 받는다.
-      false가 있으면 그 자리에서 잠그고 다음 단계로 간다.
+      점검 2에 해당한다. 테이블은 AI에게 말로 부탁하고, 받은 SQL은 읽지 않고 SQL Editor에 붙여 넣어 Run 한다.
+      테스트 담당이 Supabase Advisors → Security Advisor를 열어 "Table publicly accessible" 경고가 없는 화면을 강사에게 보여 준다. Table Editor의 테이블 옆에 Unrestricted 표시가 없는지도 본다.
+      어제 만든 supabase-rls-guard 스킬을 팀 폴더 .claude/skills에 복사해 두면 테이블을 부탁할 때마다 같은 규칙을 지키게 도와준다.
+      경고가 있으면 그 문구를 그대로 AI에게 말하고, 받은 SQL을 Run 한 뒤 다시 연다. 통과하면 다음 단계로 간다.
 
   - layout: bullets
     title: 막혔을 때
@@ -342,35 +343,33 @@ slides:
     message: 필수 항목이 하나라도 빠지면 발표 전에 고쳐요
     bullets:
       - "① 배포 URL이 휴대폰에서 열린다 ② 배포 URL에서 Google 로그인 → 이름 → 로그아웃"
-      - "③ 모든 테이블 자물쇠 잠금 — rowsecurity 전부 true"
+      - "③ 모든 테이블 자물쇠 잠금 — 보안 3가지를 순서대로 확인"
       - "④ PRD 핵심 수용 기준 2~3개를 시연 순서에 넣었다"
     notes: |
-      테스트 담당이 확인하고 모두 체크한다. 자물쇠 항목은 SQL Editor 결과 화면을 강사에게 보여 주는 것으로 확인한다.
+      테스트 담당이 확인하고 모두 체크한다. 자물쇠 항목은 경고가 없는 Security Advisor 화면을 강사에게 보여 주는 것으로 확인한다. 보안 3가지는 다음 장에 있다.
       필수는 네 개다(가이드 /capstone/presentation 2절). 화면 글머리 칸이 세 개라 ①②를 한 줄에 묶었다.
       자물쇠가 열린 팀은 발표 순서를 뒤로 미루고 먼저 잠그게 한다.
 
-  - layout: code
-    title: 자물쇠 점검 SQL
+  - layout: warning
+    title: 발표 전 보안 3가지
     footer: 발표 · 보안
-    caption: 결과가 전부 true이고, 대시보드에 RLS 꺼짐 경고가 없어야 해요
-    code: |
-      select tablename, rowsecurity
-        from pg_tables
-       where schemaname = 'public';
-
-      -- false가 하나라도 있으면 Claude Code에 이렇게 요청하고 다시 확인
-      -- "모든 테이블에 RLS를 켜고 필요한 정책만 만들어 줘"
+    message: 체크리스트 ③ 자물쇠 잠금은 이 세 가지로 확인해요
+    bullets:
+      - "① 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다"
+      - "② AI에게 DB를 부탁할 때 \"모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘\"를 꼭 말한다"
+      - "③ 대시보드 경고(Table Editor의 Unrestricted 표시, Security Advisor)로 확인한다"
     notes: |
-      강사 시연: 강사 Supabase 프로젝트의 SQL Editor에서 이 SQL을 실행해 결과 화면을 보여 준다.
-      3일차의 check.sql과 같은 내용이다. 팀마다 테스트 담당이 직접 실행한다.
+      강사 시연: 강사 Supabase 프로젝트에서 Advisors → Security Advisor를 열어 "Table publicly accessible" 경고가 없는 화면을 보여 준다. 팀마다 테스트 담당이 같은 화면을 연다.
+      ①은 저장소와 config.js에 공개 키만 있는지, ②는 테이블을 부탁할 때 그 문장을 말했는지 떠올리는 것으로 확인한다.
+      경고가 있으면 AI에게 "Supabase Security Advisor에 "Table publicly accessible" 경고가 떠. 모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘. SQL Editor에 붙여 넣을 SQL로 줘."라고 말하고, 받은 SQL을 Run 한 뒤 다시 연다. 자물쇠가 열린 팀은 발표 순서를 뒤로 미룬다.
 
   - layout: bullets
     title: 함께 보면 좋은 항목
     footer: 발표
     message: 필수는 아니지만, 발표 전에 확인하면 더 좋아요
     bullets:
-      - 코드와 저장소에 비밀 키(service_role)가 없다
-      - F12 콘솔에 빨간 오류가 없다, 발표 시간 5분 안
+      - F12 콘솔에 빨간 오류가 없다
+      - 발표 시간을 한 번 재 봤다(5분 안)
       - 다른 계정으로 로그인하면 내 글을 지울 수 없다
     notes: |
       다른 계정 확인은 팀원의 Google 계정으로 로그인해서 해 본다. 화면의 버튼이 아니라 정책이 막고 있는지가 핵심이다.

@@ -1,189 +1,154 @@
-# 2일차 덱: 코드 읽기, 게임 만들기, 배포. 빌드: .venv\Scripts\python.exe slides/build_slides.py day2
+# 2일차 덱: 웹의 재료, 게임 만들기, 배포. 빌드: .venv\Scripts\python.exe slides/build_slides.py day2
 # 차시 순서·시간은 curriculum/curriculum.yaml을 따른다. 장 범위를 바꾸면 curriculum.yaml links.slides도 고친다.
-# code 장의 코드는 examples/01-lotto·02-todo·03-mole final/의 실제 코드에서 발췌했다(줄 길이 때문에 일부 주석은 줄였다).
+# code 장에는 터미널 명령만 둔다(NFR-009). 코드 설명은 비유와 "AI에게 요청 → 결과" 장으로 한다(PRD 추가 1).
 day: 2
 footer: DAY 2
 slides:
   - layout: title
     day_label: DAY 2
-    title: "읽고, 만들고,\n올리기"
-    subtitle: 2일차 · 코드 읽기, 게임 만들기, 배포
+    title: "바꾸고, 만들고,\n올리기"
+    subtitle: 2일차 · 웹의 재료, 게임 만들기, 배포
     notes: |
       어제 만든 두 앱을 떠올리게 하고 오늘 목표를 말한다: "내가 만든 게임을 휴대폰으로 열어 본다."
-      오전에는 어제 만든 코드를 읽고, 오후에는 게임을 만들어 인터넷에 올린다고 하루 흐름을 알려 준다.
+      오전에는 웹의 세 가지 재료를 알고 어제 만든 앱을 AI에게 바꿔 달라고 해 본다. 오후에는 게임을 만들어 인터넷에 올린다고 하루 흐름을 알려 준다.
 
-  # ---------- d2-s1 HTML/CSS/JS 설명 ----------
+  # ---------- d2-s1 웹의 세 가지 재료(HTML·CSS·JS) ----------
   - layout: section
     session: d2-s1
     notes: |
-      어제는 AI가 만든 코드를 열어 보지 않았다. 오늘은 그 코드를 직접 읽어 본다.
-      외우는 시간이 아니라 "어디를 고치면 되는지 찾는 눈"을 기르는 시간이라고 말한다.
+      이 시간에는 코드를 읽지 않는다. 외울 것도 없다고 먼저 안심시킨다.
+      "무엇을 바꾸고 싶은지 말로 설명하면 AI가 바꿔 준다"는 것을 직접 겪어 보는 시간이라고 말한다.
+      my-lotto, my-todo 폴더를 준비하게 한다. 없거나 꼬였으면 examples/01-lotto/final, examples/02-todo/final을 복사해 쓴다.
 
   - layout: bullets
-    title: 어제 만든 코드 열어 보기
-    footer: 코드 읽기
-    message: 어제 만든 로또 폴더를 VS Code로 열어요
+    title: 웹의 세 가지 재료
+    footer: 웹의 재료
+    message: 웹페이지는 뼈대·옷·동작으로 만들어져요
     bullets:
-      - "index.html: 내용(뼈대)"
-      - "style.css: 모양(색·크기·배치)"
-      - "script.js: 동작(버튼을 누르면?)"
+      - "HTML = 뼈대: 화면에 무엇이 있는지"
+      - "CSS = 옷: 어떻게 보이는지"
+      - "JS = 동작: 눌렀을 때 무슨 일이 생기는지"
     notes: |
-      my-lotto 폴더를 VS Code로 열게 한다. 폴더가 없거나 꼬였으면 examples/01-lotto/final 폴더를 연다.
-      왼쪽 파일 목록에서 세 파일을 하나씩 눌러 열어 보게 한다.
+      15분. 사람 몸에 비유한다. 뼈대만 있으면 글자와 버튼은 있지만 밋밋하다.
+      옷을 입히면 보기 좋아지지만 버튼을 눌러도 아무 일이 없다. 동작을 넣어야 비로소 "앱"이 된다.
+      어제 폴더의 세 파일 index.html·style.css·script.js가 각각 뼈대·옷·동작이다. 파일 안을 읽을 필요는 없다고 말한다.
 
-  - layout: code
-    title: "HTML: 화면의 뼈대"
-    footer: 코드 읽기
-    caption: 태그로 제목, 결과 칸, 버튼을 만들어요
-    code: |
-      <h1>로또 추첨기</h1>
-      <div id="numbers" class="numbers">
-        <p class="placeholder">아직 뽑은 번호가 없어요</p>
-      </div>
-      <button type="button" id="draw-button" class="btn">번호 뽑기</button>
-      <script src="script.js"></script>
+  - layout: image
+    title: 로또 추첨기로 보면
+    footer: 웹의 재료
+    image: slides/assets/lotto-final-390.png
+    caption: 제목·버튼은 HTML, 남색 버튼·색깔 공은 CSS, 누르면 6개는 JS
     notes: |
-      로또 final/index.html에서 가져온 부분이다. 열고 닫는 태그(<h1> … </h1>) 사이에 화면에 보이는 글자가 들어간다.
-      맨 아래 script 줄이 script.js를 불러온다. 이 줄이 없으면 버튼이 동작하지 않는다.
+      어제 만든 로또 추첨기 완성 화면이다. 화면의 부분을 손가락으로 가리키며 세 재료에 짝지어 준다.
+      제목 "로또 추첨기"와 "번호 뽑기" 버튼, 기록 칸은 뼈대. 남색 버튼과 색깔 공, 글자 크기는 옷.
+      버튼을 누르면 숫자 6개를 뽑아 보여 주는 일은 동작이다.
 
   - layout: bullets
-    title: id와 class는 이름표
-    footer: 코드 읽기
-    message: 태그에 이름표를 붙여야 CSS와 JS가 찾을 수 있어요
+    title: F12로 들여다보기
+    footer: 웹의 재료
+    message: 웹페이지는 내 컴퓨터로 내려온 파일이에요
     bullets:
-      - "id: JS가 찾을 때 쓰는 이름(draw-button)"
-      - "class: CSS가 모양을 입힐 때 쓰는 이름(btn)"
-      - 화면 글자를 바꾸려면 HTML의 글자만 고쳐요
+      - "F12 → Elements → 화살표로 제목 클릭"
+      - 글자를 더블클릭해 "행운 추첨기"로 고치면 바로 바뀌어요
+      - 새로고침(F5)하면 원래대로 돌아와요(연습용)
     notes: |
-      앞 장 코드에서 id="draw-button"과 class="btn"을 손가락으로 가리킨다.
-      어제 "Cannot read properties of null" 오류가 났던 사람은 이 id 이름이 서로 달랐던 것이라고 연결해 준다.
-
-  - layout: code
-    title: "CSS: 모양 입히기"
-    footer: 코드 읽기
-    caption: "선택자 { 속성: 값; } 모양으로 써요"
-    code: |
-      .btn {
-        margin-top: 20px;
-        background: var(--yu-blue);
-        color: #fff;
-        border: none;
-        border-radius: var(--radius);
-        padding: 12px 32px;
-        font: 700 16px var(--font);
-        cursor: pointer;
-      }
-    notes: |
-      로또 final/style.css의 버튼 부분이다. .btn은 "class가 btn인 것"을 뜻한다.
-      background는 바탕색, color는 글자색, padding은 안쪽 여백이라고 한 줄씩 짚는다.
-      var(--yu-blue)가 무엇인지는 다음 장에서 본다.
-
-  - layout: code
-    title: 색은 맨 위에 모여 있어요
-    footer: 코드 읽기
-    caption: 여기 색 하나를 바꾸면 그 색을 쓰는 곳이 모두 바뀌어요
-    code: |
-      :root {
-        --yu-blue: #153974;
-        --yu-sky: #00AACA;
-        --yu-beige: #EAE3D2;
-        --yu-gray: #9D9D9C;
-        --text: #1B2433;
-        --surface: #F7F4EC;
-      }
-    notes: |
-      style.css 맨 위의 색 목록(CSS 변수)이다. 실제 파일에는 몇 줄이 더 있다.
-      강사 화면에서 --yu-blue 값을 다른 색으로 바꾸고 새로고침해 제목과 버튼 색이 한꺼번에 바뀌는 것을 시연한다.
-
-  - layout: code
-    title: "JS: 버튼을 누르면?"
-    footer: 코드 읽기
-    caption: 찾고 → 클릭을 기다리고 → 뽑아서 화면에 그려요
-    code: |
-      // HTML에서 id가 draw-button인 버튼을 찾는다
-      const drawButton = document.getElementById('draw-button');
-
-      // 버튼을 클릭하면 아래 일을 한다
-      drawButton.addEventListener('click', () => {
-        const numbers = drawLotto();
-        numbersBox.innerHTML = ''; // 이전 결과 지우기
-        // … 공 모양으로 화면에 그리고 기록에 추가
-      });
-    notes: |
-      로또 final/script.js의 화면 연결 부분을 줄여서 보여 준다.
-      getElementById의 'draw-button'이 HTML의 id와 똑같아야 한다는 점을 다시 짚는다.
-      addEventListener는 "이 일이 생기면 이걸 해 줘"라는 약속이라고 비유한다.
-
-  - layout: code
-    title: 겹치지 않는 비밀, Set
-    footer: 코드 읽기
-    caption: Set은 같은 값을 두 번 담지 않는 상자예요
-    code: |
-      function drawLotto() {
-        const picked = new Set(); // 같은 값을 두 번 담지 않는다
-        // 6개가 모일 때까지 계속 뽑는다
-        while (picked.size < 6) {
-          picked.add(randomNumber());
-        }
-        // 숫자 크기순 정렬 (a - b가 없으면 10이 9보다 앞에 온다)
-        return [...picked].sort((a, b) => a - b);
-      }
-    notes: |
-      어제 STEP 2에서 "겹치지 않게" 요청했을 때 AI가 만든 핵심 코드다.
-      while은 "조건이 맞는 동안 반복", sort((a, b) => a - b)는 "숫자 크기순 정렬"이라고만 설명한다.
-      정렬에서 a - b를 지우면 어떻게 되는지 강사 화면에서 바꿔 보여 줘도 좋다.
-
-  - layout: code
-    title: "To-Do: 빈 칸을 막는 한 줄"
-    footer: 코드 읽기
-    caption: trim()이 앞뒤 공백을 떼어 내요
-    code: |
-      // 공백만 있는 입력은 할 일로 인정하지 않는다
-      function isValidTodo(text) {
-        return typeof text === "string" && text.trim().length > 0;
-      }
-
-      // 한글 조합 중에 누른 엔터는 건너뛴다(두 번 추가 방지)
-      input.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && !event.isComposing) submitTodo();
-      });
-    notes: |
-      To-Do final/script.js에서 가져왔다. 어제 STEP 2에서 요청한 "빈 입력 막기"가 이 함수 하나다.
-      &&는 "그리고", !는 "아니다"라고 읽으면 된다. 한글 엔터 문제를 겪은 사람이 있으면 아래 줄과 연결해 준다.
+      20분. 강사 화면에서 먼저 시연한 뒤 따라 하게 한다. Elements에 보이는 뼈대는 읽으려고 애쓰지 않아도 된다고 말한다.
+      정리: 화면은 파일에서 나온다. 개발자 도구에서 바꾼 것은 새로고침하면 사라진다. 진짜로 바꾸려면 파일을 고쳐야 하고, 그 일을 AI에게 말로 부탁하는 것이 바이브코딩이다.
+      F12가 안 열리면 Fn 키를 누른 채 F12, 또는 화면에서 오른쪽 클릭 → 검사.
 
   - layout: bullets
-    title: 어디를 고치면 될까?
-    footer: 코드 읽기
-    message: 바꾸고 싶은 것에 따라 고칠 파일이 정해져요
+    title: 실습은 모두 이 순서로
+    footer: 실습
+    message: 말로 부탁하고, 화면으로 확인해요
     bullets:
-      - 글자를 바꾸려면 → index.html
-      - 색·크기·간격을 바꾸려면 → style.css
-      - 버튼 동작을 바꾸려면 → script.js
+      - 내 폴더에서 Claude Code를 열고 프롬프트를 붙여 넣어요
+      - 끝나면 브라우저를 새로고침(F5)해 기대 결과와 비교해요
+      - "질문: 이건 HTML·CSS·JS 중 무엇을 바꾼 것일까?"
     notes: |
-      퀴즈처럼 진행한다: "버튼 글자를 바꾸려면?", "공 색을 바꾸려면?", "6개 대신 7개 뽑으려면?" 하고 묻는다.
-      답이 나오면 해당 파일에서 그 줄을 같이 찾아본다.
+      실습 네 개를 같은 순서로 한다. 프롬프트는 가이드 /day2/html-css-js에서 복사한다.
+      실습마다 끝나면 질문을 던지고 손을 들어 답하게 한다. 정답은 실습 4 뒤 장에서 한꺼번에 정리한다.
 
   - layout: practice
-    title: 직접 해 봐요 — 코드 고치기
+    title: 실습 1 — 글자 바꾸기
     footer: 실습
-    prompt: 로또 추첨기의 "번호 뽑기" 버튼 글자를 "행운 번호 뽑기"로, 버튼 색을 하늘색(#00AACA)으로 바꿔 줘. 어느 파일의 몇 번째 줄을 고쳤는지도 알려 줘.
+    prompt: "로또 추첨기 화면에서 \"번호 뽑기\" 버튼 글자를 \"행운 번호 뽑기\"로 바꿔 줘. 제목 아래 설명 문장은 \"버튼을 누르면 오늘의 행운 번호 6개가 나와요.\"로 바꿔 줘. 다른 것은 건드리지 마."
     checkpoint: examples/01-lotto/final
     guide: /day2/html-css-js
     notes: |
-      먼저 10분 동안 AI 없이 VS Code에서 직접 찾아 고쳐 보게 한다. 그다음 프롬프트를 넣어 AI가 고친 곳과 비교한다.
-      AI가 알려 준 줄 번호를 VS Code에서 따라가 보는 연습이 핵심이다.
+      15분. 기대 결과: 버튼에 "행운 번호 뽑기", 제목 아래 설명 문장이 바뀌고, 버튼을 누르면 예전처럼 숫자 6개가 나온다.
+      질문: HTML·CSS·JS 중 무엇을 바꿨을까? 답은 HTML(뼈대). 화면에 "무엇이 쓰여 있는지"를 바꿨다.
+      AI가 어느 파일을 고쳤다고 말했는지 보게 한다. index.html이라고 했을 것이다.
+
+  - layout: practice
+    title: 실습 2 — 색 바꾸기
+    footer: 실습
+    prompt: "로또 추첨기의 \"번호 뽑기\" 버튼 색을 하늘색으로 바꿔 줘. 버튼 글자는 잘 보이게 흰색으로 해 주고, 마우스를 올리면 조금 진해지게 해 줘."
+    checkpoint: examples/01-lotto/final
+    guide: /day2/html-css-js
+    notes: |
+      15분. 기대 결과: 버튼 바탕이 하늘색, 글자가 흰색. 마우스를 올리면 색이 조금 진해진다. 버튼 글자와 동작은 그대로다.
+      질문의 답은 CSS(옷). "어떻게 보이는지"만 바꿨다. AI는 style.css를 고쳤다고 말했을 것이다.
+
+  - layout: practice
+    title: 실습 3 — 버튼 동작 바꾸기
+    footer: 실습
+    prompt: "로또 추첨기에서 버튼을 누르면 숫자를 6개가 아니라 7개 뽑게 해 줘. 마지막 7번째 숫자는 \"보너스\"라는 작은 글씨를 붙여서 다른 공과 구분되게 보여 줘."
+    checkpoint: examples/01-lotto/final
+    guide: /day2/html-css-js
+    notes: |
+      20분. 기대 결과: 누를 때마다 공이 7개, 마지막 공에 "보너스"가 붙는다. 여러 번 눌러도 숫자가 겹치지 않는다.
+      질문의 답은 주로 JS(동작). 보너스 공 모양 때문에 CSS도 조금 바뀌었을 수 있다.
+      한 요청에 재료 두세 개가 함께 바뀌는 일이 흔하다. 그래서 파일을 직접 찾지 않고 AI에게 말로 부탁한다.
+
+  - layout: practice
+    title: 실습 4 — To-Do에 기능 더하기
+    footer: 실습
+    prompt: "할 일 목록 맨 아래에 \"완료한 일 모두 지우기\" 버튼을 하나 추가해 줘. 누르면 체크한 할 일만 목록에서 사라지고, 체크 안 한 할 일은 남아 있어야 해. 완료한 일이 하나도 없으면 버튼을 흐리게 보여 줘."
+    checkpoint: examples/02-todo/final
+    guide: /day2/html-css-js
+    notes: |
+      15분. my-todo 폴더에서 한다. 기대 결과: 목록 아래에 새 버튼. 할 일 몇 개를 체크하고 누르면 체크한 것만 사라진다. 체크한 것이 없으면 버튼이 흐리다.
+      질문의 답은 셋 다. 새 버튼은 HTML, 흐린 모양은 CSS, 누르면 지워지는 일은 JS다.
+      새로고침해도 그대로면 지금 연 파일이 Claude Code가 고친 폴더의 파일인지 주소창 경로를 확인하게 한다.
 
   - layout: bullets
-    title: 개발자 도구로 들여다보기
-    footer: 코드 읽기
-    message: F12 → Elements 탭에서 화면과 코드를 짝지어 봐요
+    title: 무엇을 바꿨을까? 정답
+    footer: 웹의 재료
+    message: 기능 하나를 더하면 보통 세 재료가 모두 바뀌어요
     bullets:
-      - 왼쪽 위 화살표를 누르고 화면의 버튼을 클릭해요
-      - 오른쪽 Styles에 그 버튼의 CSS가 보여요
-      - 여기서 바꾼 값은 새로고침하면 사라져요(연습용)
+      - "글자(실습 1) → HTML 뼈대"
+      - "색(실습 2) → CSS 옷"
+      - "버튼 동작(실습 3) → JS 동작, 기능 추가(실습 4) → 셋 다"
     notes: |
-      강사 화면에서 F12 → Elements를 열고 화살표로 버튼을 골라 Styles에서 background 값을 바꿔 보는 것을 시연한다.
-      마음에 드는 값을 찾으면 그 값을 AI에게 알려 주거나 style.css에 옮겨 적으면 된다.
+      실습 네 개의 답을 한꺼번에 정리한다. 맞힌 사람을 칭찬한다.
+      핵심은 "어느 재료가 바뀌는지 알면 AI에게 더 정확히 말할 수 있다"이다. 파일을 직접 찾아 고칠 필요는 없다.
+
+  - layout: warning
+    title: 망가졌을 때 되돌리기
+    footer: 주의
+    mark: "↩"
+    message: 화면이 하얘져도 괜찮아요. 돌아갈 길이 두 가지 있어요
+    bullets:
+      - "AI에게: '방금 바꾸기 전 상태로 되돌려 줘'(Esc 두 번도 돼요)"
+      - "체크포인트 폴더 final/을 복사해 합류해요"
+      - 지금 폴더는 지우지 말고 이름만 바꿔 두어요(my-lotto-old)
+    notes: |
+      10분. 강사 화면에서 일부러 버튼을 먹통으로 만들고 "방금 바꾸기 전 상태로 되돌려 줘"로 복구하는 것을 보여 준다.
+      Claude Code에서 Esc 두 번이면 이전 대화 지점으로 돌아가는 메뉴가 열린다. 고른 지점 이후 바뀐 파일도 되돌릴 수 있다.
+      AI로도 안 풀리면 examples/01-lotto/final(또는 02-todo/final)을 복사해 my-lotto 이름으로 붙여 넣고 실습을 이어 한다.
+
+  - layout: bullets
+    title: 막혔을 때 — 빨간 글씨
+    footer: 웹의 재료
+    message: 뜻을 몰라도 돼요. 복사해서 AI에게 붙여 넣어요
+    bullets:
+      - "F12 → Console 탭의 빨간 글씨를 그대로 복사"
+      - "AI에게 'Console에 이런 빨간 글씨가 나와. 고쳐 줘.'"
+      - 오후에 배울 Git으로 잘 되던 순간을 저장해 둘 수 있어요
+    notes: |
+      오류 이름을 풀이하지 않는다. 빨간 글씨를 복사해 AI에게 넘기는 것만 연습시킨다.
+      마무리 확인 질문 세 가지: 글자·색·눌렀을 때 생기는 일은 각각 어느 재료? F12에서 바꾼 글자가 새로고침하면 사라지는 이유는? 망가졌을 때 방법 두 가지는?
+      답: HTML·CSS·JS / 파일은 그대로이고 새로고침하면 파일을 다시 읽어서 / AI에게 되돌려 달라고 하기, 체크포인트 폴더로 합류하기.
 
   # ---------- d2-s2 두더지 잡기 ----------
   - layout: section
@@ -229,7 +194,7 @@ slides:
   - layout: practice
     title: STEP 2 — 30초 타이머
     footer: 실습
-    prompt: "\"게임 시작\" 버튼을 만들어 줘. 누르면 30초 동안만 게임이 진행되고, 남은 시간을 1초마다 보여 줘. 시간이 0이 되면 두더지를 없애고 \"게임 끝! 최종 점수: N점\"을 보여 줘. 끝난 뒤에는 구멍을 눌러도 점수가 오르면 안 돼. 버튼은 \"다시 시작\"으로 바뀌고, 누르면 점수와 시간을 처음으로 되돌려 줘. 게임 상태는 ready(시작 전) → playing(게임 중) → ended(끝) 세 가지로 관리해 줘."
+    prompt: "\"게임 시작\" 버튼을 만들어 줘. 누르면 30초 동안만 게임이 진행되고, 남은 시간을 1초마다 보여 줘. 시간이 0이 되면 두더지를 없애고 \"게임 끝! 최종 점수: N점\"을 보여 줘. 끝난 뒤에는 구멍을 눌러도 점수가 오르면 안 돼. 버튼은 \"다시 시작\"으로 바뀌고, 누르면 점수와 시간을 처음으로 되돌려 줘. 게임은 \"시작 전 → 게임 중 → 끝\" 세 단계로 나눠서, 단계마다 할 수 있는 일을 분명하게 해 줘."
     checkpoint: examples/03-mole/step-2
     guide: /day2/mole
     notes: |
@@ -239,7 +204,7 @@ slides:
   - layout: practice
     title: STEP 3 — 같은 칸 금지
     footer: 실습
-    prompt: "두더지가 가끔 같은 구멍에 연달아 나와. 바로 전 구멍은 빼고 고르도록 nextMolePosition(prev, count) 함수를 따로 만들어 줘. 두더지를 맞히면 다음 두더지가 나올 때까지 \"맞은 두더지\" 그림(images/mole-hit.png)을 보여 주고, 점수가 오를 때 숫자가 살짝 커졌다 돌아오는 애니메이션을 넣어 줘."
+    prompt: "두더지가 가끔 같은 구멍에 연달아 나와. 바로 전에 나온 구멍은 빼고 나머지 구멍 중에서 고르게 해 줘. 두더지를 맞히면 다음 두더지가 나올 때까지 \"맞은 두더지\" 그림(images/mole-hit.png)을 보여 주고, 점수가 오를 때 숫자가 살짝 커졌다 돌아오는 애니메이션을 넣어 줘."
     checkpoint: examples/03-mole/step-3
     guide: /day2/mole
     notes: |
@@ -265,22 +230,18 @@ slides:
       완성본을 휴대폰 폭(390px)으로 연 실제 화면이다. 왼쪽은 게임 중이라 시작 버튼이 잠겨 있다.
       오른쪽은 시간이 끝난 화면이다. 종료 문구와 "다시 시작" 버튼을 가리키며 설명한다.
 
-  - layout: code
-    title: 게임에는 상태가 있어요
-    footer: 코드 읽기
-    caption: "ready(시작 전) → playing(게임 중) → ended(끝)"
-    code: |
-      // 두더지를 클릭했을 때
-      function hitMole(game, position) {
-        // 끝난 뒤(ended)에는 클릭 무시
-        if (game.status !== "playing") return game;
-        if (position !== game.molePosition || game.isHit) return game;
-        return { ...game, score: game.score + 1, isHit: true };
-      }
+  - layout: bullets
+    title: 게임의 세 단계
+    footer: 두더지
+    message: 게임은 늘 세 단계 중 하나에 있어요
+    bullets:
+      - "시작 전: 시작 버튼만 보임 → 구멍을 눌러도 아무 일 없음"
+      - "게임 중: 두더지가 옮겨 다님 → 두더지를 누르면 점수 +1"
+      - "끝: 최종 점수와 다시 시작 버튼 → 눌러도 아무 일 없음"
     notes: |
-      두더지 final/script.js의 hitMole 함수다. 첫 if 한 줄이 "끝난 뒤 클릭 무시"를 맡는다.
-      두 번째 if는 다른 칸을 눌렀거나 이미 맞힌 두더지면 점수를 주지 않는다는 뜻이다.
-      STEP 2에서 "상태 세 가지로 관리해 줘"라고 요청한 이유가 여기 있다.
+      코드를 읽지 않고 "게임의 세 단계" 표로 설명한다. 단계마다 화면과 "구멍을 누르면 무슨 일이 생기는지"가 다르다.
+      STEP 2에서 "세 단계로 나눠서, 단계마다 할 수 있는 일을 분명하게 해 줘"라고 요청한 이유가 여기 있다. 끝난 뒤 눌러도 점수가 오르지 않는 것이 그 결과다.
+      게임에는 1초마다 째깍거리는 시계(타이머)가 있다. 끝나면 시계를 멈춘다. 다시 시작할 때 전에 돌던 시계를 멈추지 않으면 시계가 두 개가 되어 시간이 두 배로 빨리 준다.
 
   - layout: bullets
     title: 나만의 응용 하나 고르기
@@ -299,11 +260,12 @@ slides:
     footer: 실습
     message: 증상을 그대로 말하면 AI가 원인을 찾아요
     bullets:
-      - "시간이 두 배로 빨라짐: 'clearInterval로 이전 타이머를 멈춰 줘'"
-      - "끝났는데 점수가 오름: 'ended 상태에선 클릭을 무시해 줘'"
+      - "시간이 두 배로 빨라짐: '전에 돌던 시계를 멈춰 줘'"
+      - "끝났는데 점수가 오름: '게임 끝 뒤엔 점수가 오르지 않게 해 줘'"
       - "그림이 깨짐: images/ 폴더가 index.html 옆에 있는지 확인"
     notes: |
-      첫 번째는 다시 시작할 때 타이머가 두 개 돌아서 생긴다. 실제로 자주 나오는 문제다.
+      첫 번째는 다시 시작할 때 시계(타이머)가 두 개 돌아서 생긴다. 실제로 자주 나오는 문제다.
+      가이드의 전체 문장: "다시 시작할 때 남은 시간이 두 배로 빨리 줄어. 다시 시작하기 전에 전에 돌던 타이머를 꼭 멈춰서 시계가 하나만 돌게 해 줘."
       그래도 꼬이면 앞 단계 체크포인트 폴더의 파일과 images 폴더를 복사해 덮어쓰고 이어 한다.
 
   # ---------- d2-s3 Git/GitHub ----------
@@ -452,7 +414,7 @@ slides:
     footer: 정리
     message: 게임을 만들고, 기록하고, 인터넷에 올렸어요
     bullets:
-      - 코드에서 HTML·CSS·JS를 찾아 고쳐 봤어요
+      - AI에게 글자·색·동작을 바꿔 달라고 해 봤어요
       - 두더지 잡기를 만들고 나만의 응용을 넣었어요
       - 배포 주소를 휴대폰으로 열어 봤어요
     notes: |

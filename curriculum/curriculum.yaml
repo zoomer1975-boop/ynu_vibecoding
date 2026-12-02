@@ -66,10 +66,10 @@ days:
         links: { slides: "day1:41-44", guide: /day1/wrap-up, examples: [] }
 
   - day: 2
-    title: 코드 읽기, 게임 만들기, 배포
+    title: 웹의 재료, 게임 만들기, 배포
     sessions:
       - id: d2-s1
-        title: HTML/CSS/JS 설명
+        title: 웹의 세 가지 재료(HTML·CSS·JS)
         hours: 2
         goals:
           - 웹페이지가 HTML(뼈대), CSS(옷), JS(동작) 세 가지 재료로 만들어진다는 것을 비유로 설명할 수 있다

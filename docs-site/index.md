@@ -55,11 +55,11 @@ title: "바이브코딩 실습 가이드"
 | [To-Do](/day1/todo) | 1시간 30분 |
 | [정리](/day1/wrap-up) | 30분 |
 
-### 2일차 · 코드 읽기, 게임 만들기, 배포 (6시간)
+### 2일차 · 웹의 재료, 게임 만들기, 배포 (6시간)
 
 | 차시 | 시간 |
 |---|---|
-| [HTML/CSS/JS 설명](/day2/html-css-js) | 2시간 |
+| [웹의 세 가지 재료(HTML·CSS·JS)](/day2/html-css-js) | 2시간 |
 | [두더지 잡기](/day2/mole) | 2시간 |
 | [Git/GitHub](/day2/git-github) | 45분 |
 | [배포](/day2/deploy) | 1시간 |
