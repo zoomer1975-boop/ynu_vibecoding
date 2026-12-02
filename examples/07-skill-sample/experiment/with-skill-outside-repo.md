@@ -7,6 +7,7 @@
 - 세션 시작 시 불러온 이 예제의 스킬: `supabase-rls-guard`, `team-design-rules`
 - 도구 호출: `Skill {"skill":"supabase-rls-guard"}`
 - 대화 턴 수: 3
+- 참고: 2026-12-01 스킬 버전의 결과다. 마지막 점검 SQL 줄은 지금 스킬에서는 대시보드 Security Advisor 확인 안내로 바뀌었다([README](README.md) 참고).
 
 ## 출력 원문
 

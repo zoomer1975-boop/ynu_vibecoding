@@ -22,7 +22,7 @@
 ### ① vibe-course (3일차 예제 검증 + 수강생 예비 프로젝트 + 반 전체 랭킹 시연)
 
 - [ ] 프로젝트 `vibe-course`를 만든다(지역은 가까운 곳, 예: Seoul 또는 Tokyo) — 확인: 대시보드 프로젝트 목록에 `vibe-course`가 보이고 상태가 활성이다.
-- [ ] SQL Editor에서 `supabase/schema.sql` 전체를 실행한다 — 확인: Table Editor에 `todos`·`scores` 테이블이 있고, 실행 결과에 오류가 없다.
+- [ ] (강사가 직접) 예비 프로젝트(수강생이 막혔을 때 config 값을 공유하는 ①)에 SQL Editor로 `supabase/schema.sql` 전체를 실행한다. 수강생은 이 파일을 실행하지 않는다(수강생은 AI가 만든 SQL을 자기 프로젝트에 붙여 넣는다, PRD 추가 1) — 확인: Table Editor에 `todos`·`scores` 테이블이 있고, 실행 결과에 오류가 없다.
 - [ ] SQL Editor에서 `supabase/check.sql`을 실행한다 — 확인: 결과의 모든 행이 `rowsecurity = true`다(`leaderboard`는 뷰라서 목록에 없는 것이 정상).
 - [ ] Authentication → Users에서 이메일·비밀번호 테스트 사용자 A·B를 만든다(실제 개인 메일 대신 강의 전용 주소) — 확인: Users 목록에 2명이 있고 둘 다 이메일 확인 완료 상태다.
 - [ ] 저장소 루트에 `.env.local.example`을 복사해 `.env.local`을 만들고 URL·Publishable key(공개 키)·테스트 사용자 A·B 값을 채운다. 비밀 키(service_role, `sb_secret_`)는 넣지 않는다 — 확인: `git status`에 `.env.local`이 나오지 않는다(git 제외됨).
@@ -74,7 +74,15 @@
 
 ## 6. 위험 시연 준비·리허설·정리 (3일차 보안 파트, `supabase/demo-unlocked.sql`)
 
-자물쇠(RLS)가 열린 테이블에서 남의 데이터를 조회·삭제하는 장면을 일부러 보여 준다(FR-014, ARCHITECTURE §6-1). **강사 프로젝트 ①에서만** 한다.
+자물쇠(RLS)가 열린 테이블에서 남의 데이터를 조회·삭제하는 장면을 일부러 보여 준다(FR-014, ARCHITECTURE §6-1). **강사 프로젝트 ①에서만** 한다. 3일차 슬라이드·가이드에는 시연 코드가 없으므로, 시연 SQL·Console 코드와 진행 순서(①~⑤)는 [danger-demo.md](danger-demo.md)를 띄워 놓고 따른다.
+
+시연 뒤 강조할 사람이 챙길 보안 3가지(가이드·슬라이드와 같은 순서):
+
+1. 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다.
+2. AI에게 DB를 부탁할 때 "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘"를 꼭 말한다.
+3. 대시보드 경고(Table Editor의 Unrestricted 표시, Security Advisor)로 확인한다.
+
+- [ ] `instructor/danger-demo.md`를 강사 PC 두 번째 화면(또는 인쇄본)으로 볼 수 있다 — 확인: 시연 중 수강생 화면에 대본이 보이지 않고, 강사는 ①~⑤ 코드를 바로 복사할 수 있다.
 
 - [ ] `demo-unlocked.sql` 2-2단계의 `test-a@example.com`을 **테스트 사용자 A의 실제 이메일**로 바꾼 사본을 강사 PC에만 둔다(저장소 파일은 그대로) — 확인: 사본의 insert 문에 A의 이메일이 들어 있다.
 - [ ] 콘솔에 붙여 넣을 `createClient('<SUPABASE_URL>', '<SUPABASE_PUBLISHABLE_KEY>')` 줄에 ① URL·**공개 키**를 채운 메모를 준비한다. 비밀 키는 쓰지 않는다 — 확인: 메모의 키가 `eyJ…`(anon) 또는 `sb_publishable_`로 시작하고 `sb_secret_`이 아니다.
@@ -122,7 +130,9 @@
 
 ### 3일차 (Supabase·보안, OAuth, 랭킹, To-Do DB)
 - [ ] 2절 "일시정지 복구"를 전날 했다 — 확인: 두 프로젝트 활성, `rls-check` PASS.
-- [ ] 6절 위험 시연 준비물(이메일 바꾼 SQL 사본, 공개 키 메모, 예제 페이지)이 있다 — 확인: 6절 체크가 모두 끝났다.
+- [ ] 6절 위험 시연 준비물(이메일 바꾼 SQL 사본, 공개 키 메모, 예제 페이지, `danger-demo.md`)이 있다 — 확인: 6절 체크가 모두 끝났다.
+- [ ] 보안 3가지(① 비밀 키는 어디에도 붙여 넣지 않기 ② AI에게 "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘" 말하기 ③ 대시보드 경고 확인)를 이 순서로 말할 준비가 됐다 — 확인: 3일차 슬라이드 warning 장과 가이드 `/day3/supabase-security`의 순서가 6절 목록과 같다.
+- [ ] 수강생이 자기 프로젝트에서 할 일이 "가입·프로젝트 생성·주소와 공개 키 복사·AI가 만든 SQL 붙여 넣어 실행·Security Advisor 확인"뿐임을 안내한다. `schema.sql`은 강사 예비 프로젝트에만 쓴다 — 확인: 3일차 가이드에 수강생이 `schema.sql`을 직접 실행하는 단계가 없다.
 - [ ] 예비 프로젝트 값(URL·공개 키)을 띄울 준비가 됐다 — 확인: 2절 ①의 전달 문구가 준비되어 있다.
 - [ ] `slides/out/day3.pptx`, `examples/04-todo-db`·`05-mole-ranking` — 확인: 각 final이 ① 값으로 로그인·저장된다.
 
@@ -134,7 +144,7 @@
 ### 5일차 (TRD, Plan, 구현, 발표)
 - [ ] `slides/out/day5.pptx`, 종합 제작 완성본 2개(롤링페이퍼, 퀴즈 + 랭킹)의 배포 URL — 확인: 두 URL이 휴대폰에서 열리고 로그인된다.
 - [ ] 발표 순서와 타이머(팀당 5~6분) — 확인: 발표 순서표가 있다.
-- [ ] 발표 체크리스트의 "모든 테이블 자물쇠 잠금"을 팀마다 확인할 방법 — 확인: 팀이 `check.sql` 결과 화면을 발표에 넣도록 안내했다.
+- [ ] 발표 체크리스트의 "모든 테이블 자물쇠 잠금"을 팀마다 확인할 방법 — 확인: 팀이 대시보드 경고 확인 화면(Security Advisor에 RLS 경고 없음)을 발표에 넣도록 안내했다. `check.sql`은 강사가 팀 프로젝트를 점검할 때만 쓴다.
 
 ## 리허설 기록
 

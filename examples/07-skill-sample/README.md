@@ -15,9 +15,15 @@
 | 스킬 | 언제 쓰이나 | 하는 일 |
 |---|---|---|
 | [team-design-rules](.claude/skills/team-design-rules/SKILL.md) | 화면·버튼·CSS를 만들거나 고칠 때 | YU Blue 버튼, Pretendard 서체, 모서리 6px, 버튼 hover·disabled, 390px 가로 스크롤 금지 |
-| [supabase-rls-guard](.claude/skills/supabase-rls-guard/SKILL.md) | Supabase 테이블 SQL을 쓸 때 | 🔒 모든 테이블에 RLS(자물쇠) 켜기, 정책·권한 함께 만들기, 마지막에 자물쇠 점검 SQL 안내 |
+| [supabase-rls-guard](.claude/skills/supabase-rls-guard/SKILL.md) | Supabase 테이블 SQL을 쓸 때 | 🔒 사람이 챙길 보안 3가지: 비밀 키 요구·출력 안 하기, 모든 테이블에 RLS(자물쇠)를 켜고 본인 것만 보이게, 마지막에 대시보드 Security Advisor 경고 확인 안내 |
 
-두 번째 스킬은 **실수를 막는 장치**입니다. "RLS 켜 줘"를 깜빡해도 스킬이 챙기도록 돕습니다(AI 응답은 매번 조금씩 다를 수 있어서, 마지막 자물쇠 점검은 꼭 직접 확인하세요).
+두 번째 스킬은 **실수를 막는 장치**입니다. 3일차에 배운 보안 3가지를 AI가 매번 챙기도록 돕습니다.
+
+1. 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다.
+2. AI에게 DB를 부탁할 때 "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘"를 꼭 말한다.
+3. 대시보드 경고(Table Editor의 Unrestricted 표시, Security Advisor)로 확인한다.
+
+"RLS 켜 줘"를 깜빡해도 스킬이 2번을 챙기도록 돕습니다. 다만 AI 응답은 매번 조금씩 다를 수 있으니 3번 대시보드 확인은 꼭 직접 하세요. SKILL.md 아래쪽의 SQL 예시는 AI가 보고 따라 하는 부분이라 읽지 않아도 됩니다.
 
 ## 폴더 위치
 
@@ -73,8 +79,8 @@ description: 우리 팀 웹앱의 디자인 규칙. 화면·버튼·CSS를 새�
 ## 정말 효과가 있을까? (확인 실험)
 
 같은 질문 "할 일 테이블 SQL을 써 줘"를 스킬이 있는 폴더와 없는 폴더에서 각각 보냈습니다.
-스킬이 있을 때만 Claude가 `supabase-rls-guard`를 호출했고, 마지막에 자물쇠 점검 SQL이 붙었습니다.
-자세한 결과는 [experiment/README.md](experiment/README.md)에 있습니다.
+스킬이 있을 때만 Claude가 `supabase-rls-guard`를 호출했고, 마지막에 자물쇠 점검 안내가 붙었습니다.
+자세한 결과는 [experiment/README.md](experiment/README.md)에 있습니다. (실험은 2026-12-01 스킬 버전으로 했습니다. 그때는 점검을 SQL로 안내했고, 지금 스킬은 대시보드 Security Advisor 확인으로 안내합니다.)
 
 ## 팀 실습 순서 (30~40분)
 
@@ -95,4 +101,4 @@ description: 우리 팀 웹앱의 디자인 규칙. 화면·버튼·CSS를 새�
 - **발표 자료 규칙:** "슬라이드 한 장에 글은 세 줄까지, 제목은 질문형으로"
 - **우리 앱 캐릭터:** "앱 마스코트 이름은 ○○, 빈 화면에는 마스코트가 안내하는 문구를 넣는다"
 
-> ⚠️ 스킬에 비밀번호나 비밀 키(`service_role` 키 등)를 적지 마세요. 스킬 파일은 Git으로 팀원과 공유되는 글입니다.
+> ⚠️ 스킬에 비밀번호나 비밀 키(Secret key, 예전 이름 `service_role`)를 적지 마세요. 스킬 파일은 Git으로 팀원과 공유되는 글입니다.

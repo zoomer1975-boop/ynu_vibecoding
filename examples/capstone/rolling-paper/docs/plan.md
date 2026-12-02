@@ -24,11 +24,11 @@ status: pending
 depends_on: []
 acceptance_criteria:
   - SQL 편집기에서 messages 테이블을 만들고 Table Editor에 열 6개가 보인다
-  - 자물쇠 점검 SQL(select tablename, rowsecurity from pg_tables where schemaname = 'public';) 결과가 전부 true다
+  - 대시보드 Security Advisor에 RLS 꺼짐 경고가 없다(Table Editor에도 자물쇠가 열렸다는 표시가 없다)
 verification: [손 검증]
 ```
 
-Claude Code 요청 예: "TRD의 TD-002·003대로 messages 테이블 SQL을 만들어 줘. **모든 테이블에 RLS를 켜고** 정책은 TD-003 표 3개만 만들어 줘."
+Claude Code 요청 예: "TRD의 TD-002·003대로 messages 테이블 SQL을 만들어 줘. **모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘.** 정책은 TD-003 표 3개만 만들어 줘. 비밀 키는 쓰지 마." 실행한 뒤 대시보드 Security Advisor에서 경고가 없는지 확인한다.
 
 ### task-02 로그인과 쪽지 벽
 

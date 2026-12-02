@@ -17,19 +17,15 @@
 ## 수업에서 쓰는 법
 
 - **4일차 기획(IDEA+PRD 2시간 15분, TRD+Plan 1시간 30분):** 막힌 팀에게 해당 문서만 보여 준다. 통째로 베끼지 말고 "이 정도 길이면 충분하다"는 기준으로 쓴다. 특히 PRD의 NFR-001(자물쇠 잠금)과 TRD의 TD-003 정책 표는 모든 팀이 같은 형식으로 적게 한다.
-- **5일차 구현:** 롤링페이퍼를 고른 팀이 막히면 `app/script.js`의 해당 함수만 비교해 본다. 다른 주제 팀은 구조(로그인 → 불러오기 → 쓰기 → 내 것만 지우기)를 참고한다. 3일차 `examples/04-todo-db/final`과 거의 같은 구조다.
-- **발표 시연 예:** 로그인 → 분홍 쪽지 붙이기 → 새로고침해도 남음 → 다른 계정에서는 [지우기]가 없음 → 자물쇠 점검 SQL 결과 전부 true.
+- **5일차 구현:** 롤링페이퍼를 고른 팀이 막히면 `app/` 폴더를 Live Server로 열어 완성본 화면과 동작을 비교해 보고, 다른 점을 AI에게 말로 설명한다. 다른 주제 팀은 구조(로그인 → 불러오기 → 쓰기 → 내 것만 지우기)를 참고한다. 3일차 `examples/04-todo-db/final`과 거의 같은 구조다.
+- **발표 시연 예:** 로그인 → 분홍 쪽지 붙이기 → 새로고침해도 남음 → 다른 계정에서는 [지우기]가 없음 → 대시보드 Security Advisor에 RLS 경고가 없는 화면.
 
 ## 로컬에서 실행
 
-1. Supabase SQL Editor에서 `supabase/capstone.sql`을 실행한다(강사 프로젝트 ② `vibe-capstone` 또는 팀 프로젝트).
-2. **자물쇠 점검:** 아래 결과가 전부 `true`인지 확인한다.
+1. (강사) Supabase SQL Editor에서 `supabase/capstone.sql`을 실행한다(강사 프로젝트 ② `vibe-capstone`). 팀 프로젝트는 이 파일 대신 AI에게 "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘"라고 말해 받은 SQL을 붙여 넣어 실행한다.
+2. **자물쇠 점검(대시보드 경고 확인):** 대시보드 **Advisors → Security Advisor**에 RLS 꺼짐 경고(Table publicly accessible)가 없는지 본다. Table Editor에서 테이블에 자물쇠가 열렸다는 표시(예: Unrestricted)가 없는지도 본다.
 
-   ```sql
-   select tablename, rowsecurity from pg_tables where schemaname = 'public';
-   ```
-
-3. `app/config.js`에 Project URL과 **공개 키**를 넣는다(service_role 키는 절대 넣지 않는다). 값을 넣기 전에는 화면 맨 위에 안내 띠가 보인다.
+3. `app/config.js`에 Project URL과 **공개 키**를 넣는다. 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다. 값을 넣기 전에는 화면 맨 위에 안내 띠가 보인다.
 4. VS Code에서 `app/index.html`을 Live Server로 연다(`http://127.0.0.1:5500/...`). `file://`로 열면 로그인할 수 없다.
 
 ## 배포(GitHub Pages)
@@ -47,11 +43,11 @@
 |---|---|
 | **필수** 배포 URL이 휴대폰에서 열린다 | 위 배포 4단계 |
 | **필수** 로그인 → 이름 표시 → 로그아웃 | 머리말에 "이름님"과 [로그아웃] (PRD FR-001) |
-| **필수 · 모든 테이블 자물쇠 잠금** | 자물쇠 점검 SQL 결과에서 messages 행이 `true` (PRD NFR-001) |
+| **필수 · 모든 테이블 자물쇠 잠금** | 대시보드 Security Advisor에 RLS 꺼짐 경고가 없다 (PRD NFR-001) |
 | **필수** PRD 수용 기준 2~3개를 시연에 넣음 | FR-002(붙이기), FR-003(새로고침 후 유지), FR-004(남의 쪽지 못 지움) |
 | 비밀 키 없음 | `app/config.js`에 공개 키만 (PRD NFR-002) |
 | 콘솔 빨간 오류 없음 | 개발자 도구 Console (PRD NFR-004) |
-| 다른 계정으로 내 글을 지울 수 없다 | 다른 Google 계정으로 로그인 → 내 쪽지에 [지우기] 없음. 정책 `for delete … using (auth.uid() = user_id)` |
+| 다른 계정으로 내 글을 지울 수 없다 | 다른 Google 계정으로 로그인 → 내 쪽지에 [지우기] 없음. 접근 규칙 "지우기는 내 것만"이 막는다 |
 | 발표 시간 5분 | 시연은 위 "발표 시연 예" 순서로 2분 |
 
 ## 막혔을 때
@@ -60,9 +56,9 @@
 |---|---|
 | 맨 위에 "config.js에 Supabase 주소와 공개 키를 넣어 주세요" | `app/config.js`가 자리표시 값 그대로다. Project URL과 공개 키를 넣는다 |
 | 로그인했는데 쪽지가 안 보이고 "쪽지를 불러오지 못했어요" | `capstone.sql`을 실행하지 않았거나 다른 프로젝트에 실행했다. Table Editor에 `messages`가 있는지 본다 |
-| [붙이기]를 누르면 "쪽지를 붙이지 못했어요" | 로그인이 풀렸거나 insert 정책이 없다. 정책 3개가 있는지 Authentication → Policies에서 본다 |
+| [붙이기]를 누르면 "쪽지를 붙이지 못했어요" | 로그인이 풀렸거나 "로그인한 본인만 쓰기" 규칙이 빠졌다. Authentication → Policies에 접근 규칙 3개가 있는지 본다 |
 | 로그인 뒤 localhost:3000 같은 엉뚱한 주소로 간다 | Redirect URLs에 지금 주소(로컬 또는 배포)를 추가한다 |
-| 자물쇠 점검에 `false`가 있다 | Claude Code에 "모든 테이블에 RLS를 켜고 필요한 정책만 만들어 줘"라고 요청한 뒤 다시 점검한다 |
+| Security Advisor에 RLS 꺼짐 경고가 있다 | 경고에 보이는 테이블 이름을 넣어 Claude Code에 "이 테이블에 RLS를 켜고 본인 것만 보이게 해 줘"라고 요청하고, 받은 SQL을 SQL Editor에서 실행한 뒤 다시 확인한다 |
 
 ## 자동 검사(강사용)
 

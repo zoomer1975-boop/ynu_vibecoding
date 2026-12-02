@@ -35,10 +35,11 @@
 ## 4. 비기능 요구
 
 - **NFR-001 (P0) 모든 테이블 자물쇠 잠금**
-  - 수용 기준: Supabase SQL 편집기에서 `select tablename, rowsecurity from pg_tables where schemaname = 'public';`을 실행하면 **rowsecurity가 전부 true**다. 대시보드에 RLS 꺼짐 경고가 없다.
+  - 사람이 챙길 보안 3가지를 이 순서로 지킨다. ① 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다(NFR-002). ② AI에게 DB를 부탁할 때 "모든 테이블에 RLS를 켜고 본인 것만 보이게 해 줘"를 꼭 말한다. ③ 대시보드 경고(Table Editor의 Unrestricted 표시, Security Advisor)로 확인한다.
+  - 수용 기준: Supabase 대시보드 **Security Advisor에 RLS 꺼짐 경고(Table publicly accessible)가 없다.** Table Editor에서 테이블에 자물쇠가 열렸다는 표시가 없다.
   - 수용 기준: 로그인하지 않은 공개 키 요청으로는 점수를 추가할 수 없다. 남의 점수(그리고 내 점수)를 고치거나 지우는 요청을 보내도 바뀌지 않는다.
   - 한계(수용): 점수는 브라우저가 계산하므로 본인이 점수를 부풀려 보내는 것은 막지 못한다. DB가 0~10점 범위만 막는다. 발표 때 설명한다. **팀 결정(예시)**
-- **NFR-002 (P0) 비밀 키 없음** — 저장소와 화면 코드에 service_role 키가 없다. config.js에는 공개 키만 있다.
+- **NFR-002 (P0) 비밀 키 없음** — 비밀 키(Secret key)는 어디에도 붙여 넣지 않는다. 저장소·화면 코드·AI 대화에 비밀 키가 없고, config.js에는 공개 키만 있다.
 - **NFR-003 (P1) 휴대폰 화면** — 390px 폭에서 가로 스크롤이 없고, 긴 이름도 랭킹 칸 안에서 줄이 바뀐다. 보기 버튼은 손가락으로 누르기 쉬운 크기(높이 44px 이상)다.
 - **NFR-004 (P1) 콘솔 오류 0** — 배포 URL에서 브라우저 콘솔에 빨간 오류가 없다.
 

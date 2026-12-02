@@ -201,3 +201,5 @@
 - 08-04 독립 검증 **FAIL**(기준 3: ops/topics.md에 auth.uid() 2건). 분류: 문서 불일치(대상 누락). 시도 1/3. 워커에게 수정과 전체 재검색을 지시했다. 재검증은 다른 새 검증 탭에서 한다.
 - 08-04 수정 완료(topics.md 2곳). 조정자 재실행: lint PASS, unit 227/227, 금지 식별자 0건. 다른 새 검증 탭(validation-worker-2)으로 재판정을 배정했다.
 - phase-08-task-02 **completed**: 독립 검증 PASS(6/6, e2e docs-site 27/27). Unrestricted 표시 등 미확인 U-1~U-6은 08-06에서 UNVERIFIED에 넣는다.
+- 08-05 워커를 배정했다(Opus 5.5). 이 태스크에 한해 curriculum.yaml 수정을 허용했다(단독 소유). 2일차 머리 줄도 함께 고친다.
+- phase-08-task-04 **completed**: 다른 새 검증 탭에서 재검증 PASS(4/4). 첫 검증 FAIL 1건(topics.md)은 1회 수정으로 해소했다.
