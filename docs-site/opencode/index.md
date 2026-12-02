@@ -7,7 +7,7 @@ title: "opencode(한도 소진 시 보조 도구)"
 Claude Pro 사용량 한도에 걸렸을 때 실습을 이어 가는 **보조 도구**입니다. 기본 도구는 언제나 Claude Code이고, opencode는 한도가 풀릴 때까지만 씁니다.
 
 ::: warning 이 페이지는 자주 바뀝니다
-opencode의 설치 방법과 무료 모델 목록은 자주 바뀝니다. **강의 1주 전(2026-12-15 무렵)에 강사가 다시 확인하고 고칩니다.** 화면이 이 안내와 다르면 강사에게 알려 주세요.
+opencode의 설치 방법과 무료 모델 목록은 자주 바뀝니다. 이 안내는 **2026-12-02**에 공식 문서로 확인한 내용입니다. 화면이 이 안내와 다르면 강사에게 알려 주세요.
 :::
 
 ::: danger 개인정보와 비밀 키를 넣지 마세요
@@ -29,28 +29,18 @@ opencode의 무료 모델 중 일부는 **입력한 내용을 학습에 쓸 수 
 
 ## 1. 설치 (Windows)
 
-Windows에서는 공식 사이트의 **데스크톱 설치 파일** 또는 **Windows용 zip**을 씁니다.
+1. [opencode.ai/download](https://opencode.ai/download)에서 Windows 데스크톱 앱 `opencode-desktop-win-x64.exe`(베타)를 내려받아 실행합니다.
+2. 데스크톱 앱이 안 맞으면 GitHub 릴리스(`anomalyco/opencode`)의 `opencode-windows-x64.zip`을 풀고, 그 폴더의 터미널에서 `opencode`를 실행합니다.
 
-1. 브라우저에서 [opencode.ai](https://opencode.ai/)의 다운로드 안내를 엽니다.
-2. **Windows 데스크톱 앱 설치 파일**을 내려받아 실행합니다. 데스크톱 앱이 안 맞으면 GitHub 릴리스 페이지(`anomalyco/opencode`)에서 Windows용 zip을 받아 압축을 풉니다.
-3. 데스크톱 앱이면 시작 메뉴에서 실행하고, zip이면 압축을 푼 폴더의 실행 파일을 엽니다.
-
-<!-- 캡처: opencode 다운로드 페이지의 Windows 항목 -->
-
-::: info 미검증
-정확한 버튼 이름, 실행 파일 이름, 터미널에서 `opencode` 명령으로 부르는 방법은 강의 1주 전 확인 때 이 자리에 채웁니다. 설치가 막히면 강사에게 알려 주세요.
-:::
+설치가 막히면 강사에게 알려 주세요.
 
 ## 2. 무료 모델 고르기
 
 1. opencode에서 실습 폴더(예: `C:\vibe\lotto`)를 엽니다.
-2. 모델 고르는 메뉴에서 **OpenCode Zen**의 **무료(free)** 라고 표시된 모델을 고릅니다.
-3. 무료 모델은 기간 한정인 것이 많습니다. 목록에서 사라졌으면 다른 무료 모델을 고릅니다.
-
-<!-- 캡처: 모델 선택 화면에서 free 표시 -->
+2. 입력 칸에 `/models`를 입력하고, 이름에 **Free**가 붙은 모델을 고릅니다. 목록은 자주 바뀌니 이름이 달라도 Free가 붙은 것을 고르면 됩니다.
 
 ::: info 미확인
-무료 모델을 쓰는 데 카드 등록이 필요한지는 아직 확인하지 못했습니다. 카드 정보를 요구하면 **입력하지 말고** 강사에게 알려 주세요. 그 경우에는 체크포인트 폴더로 이어 갑니다([환경 세팅 → 한도에 걸렸을 때](/setup/#usage-limit)).
+카드나 결제 정보를 요구하면 **입력하지 말고** 강사에게 알려 주세요. 그 경우에는 체크포인트 폴더로 이어 갑니다([환경 세팅 → 한도에 걸렸을 때](/setup/#usage-limit)).
 :::
 
 ## 3. 이어 쓰는 법
@@ -67,6 +57,8 @@ Claude Code에서 하던 요청을 그대로 이어서 보냅니다. opencode는
 - 한도가 풀리면 Claude Code로 돌아갑니다. 같은 폴더에서 `claude`를 실행하고 "지금 폴더의 파일을 읽고 이어서 하자"라고 시작하면 됩니다.
 
 ## 출처
+
+확인 날짜: 2026-12-02
 
 - opencode 문서: [opencode.ai/docs](https://opencode.ai/docs/)
 - OpenCode Zen(무료 모델 안내): [opencode.ai/docs/zen](https://opencode.ai/docs/zen/)

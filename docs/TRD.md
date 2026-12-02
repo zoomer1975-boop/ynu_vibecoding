@@ -76,10 +76,16 @@
 - **확인 방법:** 강사 리허설 때 깨끗한 Windows 계정에서 가이드 순서대로 설치해 본다(FR-031).
 
 ## TD-009 opencode(보조) — 잠정 (변동 큼)
-- **현재 상태:** 저장소는 `anomalyco/opencode`로 옮겨졌다. Windows는 패키지 관리자 설치를 지원하지 않으므로 공식 Windows zip 또는 데스크톱 설치 파일을 쓴다.
-- **무료 모델:** OpenCode Zen에 "무료" 모델이 여러 개 있다. 다만 일부는 기간 한정이고, 일부는 입력 데이터를 학습에 쓸 수 있다. 가이드에 "개인정보와 비밀 키를 넣지 말 것"이라는 경고를 넣는다.
-- 무료 모델에 카드가 필요한지는 **미확인**이다. (https://opencode.ai/docs/ , https://opencode.ai/docs/zen/)
-- **확인 방법:** 강의 1주 전(2026-12-15 무렵)에 설치 방법과 무료 모델 목록을 다시 확인하고 가이드를 갱신한다.
+- **확인 날짜:** 2026-12-02 (공식 출처 재확인, OQ-105. 원래 2026-12-15 무렵 예정이던 재확인을 앞당김)
+- **현재 상태:** 저장소는 `anomalyco/opencode`로 옮겨졌다(`github.com/sst/opencode` → 301 → `github.com/anomalyco/opencode`).
+- **설치(Windows):** 공식 문서에 "Windows package managers are not supported."라고 적혀 있다. 기본은 데스크톱 앱 설치 파일 `opencode-desktop-win-x64.exe`(ARM은 `-win-arm64.exe`, README 표기 "Desktop app (BETA)")이고, 대안은 GitHub 릴리스의 독립 실행 zip(`opencode-windows-x64.zip`, `-x64-baseline.zip`, `-arm64.zip`)이다. npm 패키지 `@opencode/cli`(2.4.3, os에 win32 포함)도 있으나 Windows 실기 설치는 **미확인**이라 가이드에 넣지 않는다. 구 패키지 `opencode-ai`(1.19.6, v1)는 쓰지 않는다. 터미널 실행 명령은 `opencode`(전체 화면 터미널 화면을 연다).
+- **사용자 결정(2026-12-02):** opencode는 한도 소진 시 대안이며, 가이드는 로그인 없이 무료 모델로 이어 가는 것만 보여 준다(설치 → `opencode` 실행 → `/models`에서 Free 모델 고르기 → 이어서 작업). 아래 로그인·Claude Agent 사실은 기록으로만 남기고 가이드에는 넣지 않는다.
+- **로그인·모델 선택(사실 기록):** 로그인은 `/connect` → OpenCode 선택 → OpenCode 계정 로그인이다(`opencode auth login`은 현재 문서에 없다). 모델은 `/models`로 고른다.
+- **무료 모델:** OpenCode Zen의 무료 모델 11개는 **전부 기간 한정**("for a limited time")이다. 기본은 zero-retention이지만 일부 모델은 예외로 입력 데이터를 학습에 쓸 수 있다. 가이드에 "개인정보와 비밀 키를 넣지 말 것"이라는 경고를 넣는다. 목록이 자주 바뀌므로 가이드에는 모델 이름을 고정하지 않고 "Free가 붙은 모델을 고른다"로 쓴다.
+- **Claude Agent 주의(사실 기록):** "Claude Agent runs Claude Code on your machine" — Claude 플랜을 쓰므로 Claude Pro와 **같은 한도**를 쓴다. 한도 소진 때는 Claude Agent가 아니라 무료(Free) 모델을 고른다.
+- 로그인 없이 무료 모델을 쓸 수 있는지는 공식 문서로 **확인되지 않았다**. **확인 방법:** 강의 전 새 PC에서 OpenCode 계정 없이 설치·`/models`로 Free 모델 선택·요청 한 번을 실제로 시험한다. 안 되면 가이드를 다시 정한다.
+- 무료 모델에 카드가 필요한지는 **여전히 미확인**이다. 시작 절차 1단계가 "add your billing details and credits"이고, 무료 모델이 예외인지는 명시가 없다. 위 실기 시험에서 함께 확인한다. 확인 전까지 가이드는 "카드나 결제를 요구하면 입력하지 말고 강사에게 알린다"를 유지한다.
+- **출처:** https://opencode.ai/docs/ , https://opencode.ai/download , https://opencode.ai/docs/zen/ , https://opencode.ai/docs/models/ , https://opencode.ai/docs/providers/ , https://opencode.ai/docs/cli/ , https://github.com/anomalyco/opencode
 
 ## TD-010 AI 디자인 도구: Claude Design — 확정 (사용자, 2026-12-01)
 - **선택:** 4일차 AI 디자인 실습은 Claude Design으로 To-Do 앱 리디자인 시안을 만들고, 그 결과를 Claude Code로 앱에 적용한다. Google Stitch 등 외부 도구는 쓰지 않는다.
@@ -108,7 +114,7 @@
 | OQ-102 | 해소 | 제작 PC에 Pretendard 설치 완료. 강의 PC는 체크리스트로 | FR-040 | 사용자 승인(2026-12-01) |
 | OQ-103 | 해소 | Supabase 가입·Google OAuth 모두 카드·결제 계정 불필요 | 무료 조건 | 사용자 확인(2026-12-01) |
 | OQ-104 | 해소(문서) | Pro 사용 가능 — 확인 / 사용량은 Claude Code·채팅과 공유(별도 한도 없음) — 확인 / Export(.zip·standalone HTML)와 "Handoff to Claude Code", Claude Code `/design` — 확인 (https://support.claude.com/en/articles/14604416-get-started-with-claude-design). `/design` 별도 설정 필요 여부 — 미확인. claude.ai/design 단독 사이트는 2026-12-14 종료 | FR-018 | 공식 문서 확인 완료(2026-12-01). 화면 경로는 리허설 1회로 맞춤 |
-| OQ-105 | 사실 확인 | opencode 무료 모델 목록과 조건 변동 | NFR-005 | 2026-12-15 무렵 재확인 |
+| OQ-105 | 해소(일부 미확인) | opencode 무료 모델 목록과 조건 변동 | NFR-005 | 2026-12-02 공식 출처 재확인(TD-009, phase-07-task-03). 로그인 없이 무료 모델 사용·카드 필요 여부는 강의 전 실기 확인 |
 | OQ-004 | 실험 | (PRD에서 이어짐) Pro 한도가 하루 실습을 감당하는지 | NFR-005 | 리허설 측정 |
 
 ## 변경 기록

@@ -1,6 +1,6 @@
 ---
 id: phase-03-task-04
-status: blocked
+status: in_progress
 phase: "03"
 depends_on: [phase-03-task-02, phase-03-task-03, phase-03-task-05, phase-03-task-06]
 blocked_by: ["강사 Supabase 프로젝트 ① 생성·schema 적용, .env.local(URL·공개 키·테스트 사용자 A/B), Google OAuth 클라이언트, GitHub push·Pages 승인 필요"]
