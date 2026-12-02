@@ -22,7 +22,7 @@ AI가 만든 SQL이나 SQL 편집기로 만든 테이블은 RLS가 자동으로 
    - 필요 없는 동작(예: 점수 수정·삭제)은 정책을 만들지 않는다. 만들지 않은 동작은 막힌다.
    - 사용자 행을 구분할 `user_id uuid not null default auth.uid() references auth.users(id)` 열을 넣는다.
 3. **권한(grant)을 정책과 맞춰 준다.** 개인 데이터는 `authenticated`에만, 공개 조회는 `anon, authenticated`에 `select`만.
-4. **비밀 키를 프런트엔드에 넣지 않는다.** 브라우저 코드에는 공개 키(anon/publishable)만 쓴다. `service_role` 키(비밀 키)는 RLS를 무시하므로 HTML·JS·저장소에 절대 넣지 않는다.
+4. **비밀 키를 프런트엔드에 넣지 않는다.** 브라우저 코드에는 Publishable key(공개 키)만 쓴다. `service_role` 키(비밀 키)는 RLS를 무시하므로 HTML·JS·저장소에 절대 넣지 않는다.
 5. **마지막에 자물쇠 점검을 안내한다.** SQL을 실행한 뒤 아래 SQL을 실행해 모든 행의 `rowsecurity`가 `true`인지 확인하라고 사용자에게 알려 준다.
    ```sql
    select tablename, rowsecurity from pg_tables where schemaname = 'public';

@@ -44,7 +44,7 @@
 - **대안:** Vercel Hobby는 비상업 용도로 무료다. 하지만 별도 계정이 필요하고 미리보기 주소가 계속 바뀌어 리디렉트 설정이 복잡하다. Netlify도 마찬가지다.
 - **주의:** GitHub Pages 주소에는 저장소 이름 경로(`/<저장소>/`)가 붙는다. Supabase Redirect URL에 이 경로까지 넣어야 한다. 대표 오류로 가이드에 넣는다.
 - **출처:** https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits , https://supabase.com/docs/guides/auth/redirect-urls
-- **공개 저장소와 키:** Supabase 공개 키(anon/publishable)는 공개돼도 되는 키이고, 보호는 RLS가 맡는다. service_role 키는 어디에도 넣지 않는다(NFR-003). 저장소에 비밀 키 패턴이 없는지 검사한다.
+- **공개 저장소와 키:** Supabase Publishable key(공개 키)는 공개돼도 되는 키이고, 보호는 RLS가 맡는다. service_role 키는 어디에도 넣지 않는다(NFR-003). 저장소에 비밀 키 패턴이 없는지 검사한다.
 - **확인 방법:** 강사 계정으로 예제 하나를 GitHub Pages에 올려 휴대폰에서 열리는지, 로그인이 되는지 확인한다(push와 배포는 강사 확인 후, PRD 6절).
 
 ## TD-005 실습 가이드 사이트: VitePress — 확정
@@ -110,3 +110,10 @@
 | OQ-104 | 해소(문서) | Pro 사용 가능 — 확인 / 사용량은 Claude Code·채팅과 공유(별도 한도 없음) — 확인 / Export(.zip·standalone HTML)와 "Handoff to Claude Code", Claude Code `/design` — 확인 (https://support.claude.com/en/articles/14604416-get-started-with-claude-design). `/design` 별도 설정 필요 여부 — 미확인. claude.ai/design 단독 사이트는 2026-12-14 종료 | FR-018 | 공식 문서 확인 완료(2026-12-01). 화면 경로는 리허설 1회로 맞춤 |
 | OQ-105 | 사실 확인 | opencode 무료 모델 목록과 조건 변동 | NFR-005 | 2026-12-15 무렵 재확인 |
 | OQ-004 | 실험 | (PRD에서 이어짐) Pro 한도가 하루 실습을 감당하는지 | NFR-005 | 리허설 측정 |
+
+## 변경 기록
+- 2026-12-02: Supabase API 키 명칭을 현행으로 바꿨다(공식 문서 https://supabase.com/docs/guides/api/api-keys).
+  - 클라이언트 키는 **Publishable key**(`sb_publishable_…`), 서버 키는 **Secret key**(`sb_secret_…`)다.
+  - 예전 `anon`·`service_role` 키는 2027년 초 폐지 예정이고, 지금은 두 체계가 함께 동작한다.
+  - 대시보드 위치는 Settings → API Keys다.
+  - 코드·설정 이름을 `SUPABASE_ANON_KEY`에서 `SUPABASE_PUBLISHABLE_KEY`로 통일했다(`CAPSTONE_*` 포함). 비로그인 요청의 Postgres 역할 이름은 여전히 `anon`이라 SQL의 `to anon`은 그대로 둔다.

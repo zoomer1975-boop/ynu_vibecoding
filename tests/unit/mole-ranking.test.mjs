@@ -19,7 +19,7 @@ for (const step of STEPS) {
     assert.equal(isPlaceholderConfig("abcd.supabase.co", "sb_publishable_example"), true);
     assert.equal(isPlaceholderConfig(undefined, undefined), true);
     assert.equal(isPlaceholderConfig("https://abcd.supabase.co", "sb_publishable_example"), false);
-    assert.equal(isPlaceholderConfig("http://127.0.0.1:4173/__mock-supabase", "mock-anon-key"), false);
+    assert.equal(isPlaceholderConfig("http://127.0.0.1:4173/__mock-supabase", "mock-publishable-key"), false);
   });
 
   test(`${step}: redirectUrl은 ? 와 # 를 뺀 지금 페이지 주소를 돌려준다`, () => {
@@ -101,6 +101,6 @@ for (const step of STEPS) {
     const ctx = loadScript(fileURLToPath(new URL(`../../examples/05-mole-ranking/${step}/config.js`, import.meta.url)));
     // const로 선언한 값은 vm 전역 객체 속성이 아니라서 같은 문맥에서 꺼낸다
     assert.equal(vm.runInContext("SUPABASE_URL", ctx), "여기에_프로젝트_URL");
-    assert.equal(vm.runInContext("SUPABASE_ANON_KEY", ctx), "여기에_공개_키");
+    assert.equal(vm.runInContext("SUPABASE_PUBLISHABLE_KEY", ctx), "여기에_공개_키");
   });
 }

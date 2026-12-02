@@ -51,10 +51,10 @@ title: "Google OAuth"
 3. 강의 저장소의 `supabase/schema.sql` 내용을 **전부** 복사해 붙여 넣고 **Run**.
    - 할 일 `todos`, 점수 `scores` 테이블과 랭킹 `leaderboard`가 만들어집니다. 테이블마다 만든 바로 다음 줄에서 자물쇠(RLS)가 잠깁니다.
    - 같은 SQL을 다시 실행하면 `already exists` 오류가 납니다. 이미 만들어졌다는 뜻이니 넘어가세요.
-4. **Project Settings → API**(또는 **API Keys**)에서 두 값을 복사해 메모장에 둡니다.
+4. **Settings → API Keys**에서(Project URL은 **Connect** 버튼이나 Settings → Data API에서도 볼 수 있어요) 두 값을 복사해 메모장에 둡니다.
    - **Project URL**: `https://<프로젝트>.supabase.co`
-   - **공개 키**: `anon`(또는 `publishable`) 키
-   - ⚠️ `service_role`(또는 `secret`) 키는 **절대** 복사하지 않습니다. 이 키는 자물쇠를 무시합니다.
+   - **Publishable key**(공개 키, `sb_publishable_…`로 시작) — 예전 이름은 `anon` key
+   - ⚠️ **Secret key**(`sb_secret_…`, 예전 이름 `service_role`)는 **절대** 복사하지 않습니다. 이 키는 자물쇠를 무시합니다.
 
 ::: details supabase/schema.sql 전체 보기
 <<< @/../supabase/schema.sql
@@ -91,7 +91,7 @@ Google 화면의 메뉴 이름은 가끔 바뀝니다. 이름이 조금 다르�
 
 ```text
 이 To-Do 앱에 Supabase를 연결하려고 해. config.js 파일을 새로 만들고
-const SUPABASE_URL = "여기에_프로젝트_URL"; const SUPABASE_ANON_KEY = "여기에_공개_키"; 두 줄을 넣어 줘.
+const SUPABASE_URL = "여기에_프로젝트_URL"; const SUPABASE_PUBLISHABLE_KEY = "여기에_공개_키"; 두 줄을 넣어 줘.
 index.html은 config.js → supabase-js CDN(https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2) → script.js 순서로 불러와 줘.
 config.js 값이 아직 "여기에_…" 그대로면 화면 위쪽에 "config.js에 Supabase 주소와 공개 키를 넣어 주세요" 띠를 보여 주고,
 Supabase에는 아무 요청도 보내지 마. 자리표시인지 검사하는 건 isPlaceholderConfig(url, key) 함수로 따로 만들어 줘.
@@ -112,7 +112,7 @@ Supabase에는 아무 요청도 보내지 마. 자리표시인지 검사하는 �
 ![STEP 1 기대 결과(값 넣은 뒤): 안내 띠 없이 Supabase 연결 준비 완료](/captures/todo-db-step-1-ready.png)
 
 ::: warning 옆 사람과 서로 확인
-`config.js`에 넣은 키가 **공개 키(anon·publishable)** 인지 확인합니다. `service_role`·`secret`이 보이면 바로 지우세요.
+`config.js`에 넣은 키가 **Publishable key(공개 키)** 인지 확인합니다. `service_role`·`secret`이 보이면 바로 지우세요.
 :::
 
 ## STEP 2. Google 로그인·로그아웃과 이름 표시

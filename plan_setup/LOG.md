@@ -137,3 +137,14 @@
 - 최종 게이트(c24b025): lint PASS, unit 161, slides 5덱 PASS, slides test 14, e2e 99/99. e2e:db는 실행하지 않았고 통과가 아니다.
 - 독립 검증 중 FAIL 2건은 원인을 고친 뒤 다른 새 세션의 재검증으로 통과했다(02-01 favicon, 05-02).
 - 검증 참고에서 파생한 보완 태스크 4개를 추가해 완료했다: 03-05, 03-06, 06-05, 07-04.
+
+## 2026-12-02 사용자 요청: Supabase 키 명칭 변경 + 남은 작업 확인
+- 공식 문서로 확인한 뒤 SUPABASE_ANON_KEY를 SUPABASE_PUBLISHABLE_KEY로 바꿨다.
+  - 범위: 코드·config·테스트·가이드·슬라이드·문서 45개 파일, .env.local 키 이름(값은 그대로)
+  - 대시보드 경로는 Settings → API Keys, 키 설명은 Publishable/Secret(예전 anon/service_role)으로 고쳤다
+  - day3 슬라이드 37장 코드 줄을 나눠 다시 빌드하고 렌더를 확인했다
+  - lint PASS, unit 161, slides PASS
+- 03-04 확인:
+  - .env.local 있음(키 8개, 공개 키는 sb_publishable_ 형식)
+  - rls-check FAIL: 테스트 사용자 A 로그인이 invalid_credentials다(B는 성공). 사용자 A의 이메일·비밀번호 확인이 필요하다
+  - GitHub Pages: 마지막 Actions 실행(push 23:11Z)은 configure-pages 단계에서 실패했다(Pages를 켜기 전에 실행된 것). 이번 push로 다시 실행된다

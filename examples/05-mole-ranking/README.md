@@ -28,8 +28,8 @@
 
 1. [`supabase/schema.sql`](../../supabase/schema.sql)을 이미 실행했다면 `scores` 테이블과 `leaderboard` 뷰가 벌써 있습니다. Supabase 대시보드 **Table Editor**에서 `scores`가 보이는지 확인하세요.
    - 아직 실행하지 않았다면 **SQL Editor → New query**에 `schema.sql` 전체를 붙여 넣고 **Run**.
-2. `config.js`에는 04-todo-db에서 쓴 **Project URL과 공개 키(anon/publishable)** 를 그대로 넣습니다.
-   - ⚠️ `service_role`(또는 `secret`) 키는 **절대** 넣지 마세요. 이 키는 자물쇠를 무시합니다.
+2. `config.js`에는 04-todo-db에서 쓴 **Project URL과 Publishable key(공개 키)** 를 그대로 넣습니다.
+   - ⚠️ **Secret key**(`sb_secret_…`, 예전 이름 `service_role`)는 **절대** 넣지 마세요. 이 키는 자물쇠를 무시합니다.
 3. 2일차 `03-mole/final` 폴더를 복사해서 시작합니다(그림 `images/` 포함).
 
 ## 단계별 진행
@@ -57,7 +57,7 @@ create table 바로 다음 줄에 enable row level security를 넣고, 정책은
 
 ```text
 이 두더지 잡기 게임에 Supabase를 연결하고 Google 로그인을 붙이려고 해.
-config.js 파일을 만들고 const SUPABASE_URL = "여기에_프로젝트_URL"; const SUPABASE_ANON_KEY = "여기에_공개_키"; 두 줄을 넣어 줘.
+config.js 파일을 만들고 const SUPABASE_URL = "여기에_프로젝트_URL"; const SUPABASE_PUBLISHABLE_KEY = "여기에_공개_키"; 두 줄을 넣어 줘.
 index.html은 config.js → supabase-js CDN(https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2) → script.js 순서로 불러와 줘.
 config.js 값이 "여기에_…" 그대로면 위쪽에 "config.js에 Supabase 주소와 공개 키를 넣어 주세요" 띠를 보여 주고 Supabase에는 요청하지 마. 게임은 그대로 되게 해 줘.
 오른쪽 위에 [Google로 로그인] 버튼을 두고, 로그인하면 "이름님"과 [로그아웃]을 보여 줘.
@@ -118,7 +118,7 @@ best_score 큰 순서로 10개 불러와서 "순위 · 이름 · 점수" 목록�
 
 ```js
 // 로그인한 상태라면 이 요청도 "본인 추가" 정책을 통과한다
-await supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY).from("scores").insert({ score: 999, player_name: "조작" });
+await supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY).from("scores").insert({ score: 999, player_name: "조작" });
 ```
 
 - 자물쇠(RLS)가 막아 주는 것: **비로그인 저장**, **남의 계정(user_id)으로 저장**, **남의 기록 수정·삭제**(정책이 없으니 본인 것도 못 고침), 0~1000 밖의 점수(check 제약).

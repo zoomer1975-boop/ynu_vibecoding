@@ -25,7 +25,7 @@
 - [ ] SQL Editor에서 `supabase/schema.sql` 전체를 실행한다 — 확인: Table Editor에 `todos`·`scores` 테이블이 있고, 실행 결과에 오류가 없다.
 - [ ] SQL Editor에서 `supabase/check.sql`을 실행한다 — 확인: 결과의 모든 행이 `rowsecurity = true`다(`leaderboard`는 뷰라서 목록에 없는 것이 정상).
 - [ ] Authentication → Users에서 이메일·비밀번호 테스트 사용자 A·B를 만든다(실제 개인 메일 대신 강의 전용 주소) — 확인: Users 목록에 2명이 있고 둘 다 이메일 확인 완료 상태다.
-- [ ] 저장소 루트에 `.env.local.example`을 복사해 `.env.local`을 만들고 URL·공개 키(anon/publishable)·테스트 사용자 A·B 값을 채운다. 비밀 키(service_role, `sb_secret_`)는 넣지 않는다 — 확인: `git status`에 `.env.local`이 나오지 않는다(git 제외됨).
+- [ ] 저장소 루트에 `.env.local.example`을 복사해 `.env.local`을 만들고 URL·Publishable key(공개 키)·테스트 사용자 A·B 값을 채운다. 비밀 키(service_role, `sb_secret_`)는 넣지 않는다 — 확인: `git status`에 `.env.local`이 나오지 않는다(git 제외됨).
 - [ ] 터미널에서 `node supabase/rls-check.mjs`를 실행한다 — 확인: 마지막 줄이 `[rls-check] PASS`이고 7개 항목이 보인다(1~6 자동 ok, 7번은 check.sql 수동 확인). 종료 코드 3이면 `.env.local` 값이 빠진 것이다.
 - [ ] Authentication → Providers에서 Google을 켜고 3절에서 만든 클라이언트 ID·보안 비밀을 넣는다 — 확인: Providers 목록에서 Google이 Enabled다.
 - [ ] 예비 프로젝트 값 배포 방법을 정한다. 수강생 프로젝트가 막혔을 때 `config.js`에 넣을 **URL과 공개 키만** 준다(TD-003) — 확인: 3일차 슬라이드 또는 가이드 페이지에 넣을 문구를 준비했고, 비밀 키가 그 문구에 없다. **[결정]** 전달 경로(화면 표시, 메신저 공지 등).
@@ -34,7 +34,7 @@
 ### ② vibe-capstone (종합 제작 완성본 2개)
 
 - [ ] 프로젝트 `vibe-capstone`을 만들고 `supabase/capstone.sql`을 실행한다 — 확인: Table Editor에 완성본 테이블이 보이고 `check.sql` 결과가 모두 `true`다.
-- [ ] `.env.local`의 `CAPSTONE_SUPABASE_URL`·`CAPSTONE_SUPABASE_ANON_KEY`를 채운다 — 확인: `.env.local`의 두 줄이 비어 있지 않고, `git status`에 `.env.local`이 나오지 않는다. 완성본 DB 검증 명령은 04-03·04-04 검증 절차를 따른다.
+- [ ] `.env.local`의 `CAPSTONE_SUPABASE_URL`·`CAPSTONE_SUPABASE_PUBLISHABLE_KEY`를 채운다 — 확인: `.env.local`의 두 줄이 비어 있지 않고, `git status`에 `.env.local`이 나오지 않는다. 완성본 DB 검증 명령은 04-03·04-04 검증 절차를 따른다.
 - [ ] ②에도 Google 제공자와 URL 설정(3절)을 같이 한다 — 확인: 완성본 배포 URL에서 Google 로그인 → 이름 표시가 된다.
 
 ### 일시정지 복구 (중요)
@@ -77,7 +77,7 @@
 자물쇠(RLS)가 열린 테이블에서 남의 데이터를 조회·삭제하는 장면을 일부러 보여 준다(FR-014, ARCHITECTURE §6-1). **강사 프로젝트 ①에서만** 한다.
 
 - [ ] `demo-unlocked.sql` 2-2단계의 `test-a@example.com`을 **테스트 사용자 A의 실제 이메일**로 바꾼 사본을 강사 PC에만 둔다(저장소 파일은 그대로) — 확인: 사본의 insert 문에 A의 이메일이 들어 있다.
-- [ ] 콘솔에 붙여 넣을 `createClient('<SUPABASE_URL>', '<SUPABASE_ANON_KEY>')` 줄에 ① URL·**공개 키**를 채운 메모를 준비한다. 비밀 키는 쓰지 않는다 — 확인: 메모의 키가 `eyJ…`(anon) 또는 `sb_publishable_`로 시작하고 `sb_secret_`이 아니다.
+- [ ] 콘솔에 붙여 넣을 `createClient('<SUPABASE_URL>', '<SUPABASE_PUBLISHABLE_KEY>')` 줄에 ① URL·**공개 키**를 채운 메모를 준비한다. 비밀 키는 쓰지 않는다 — 확인: 메모의 키가 `eyJ…`(anon) 또는 `sb_publishable_`로 시작하고 `sb_secret_`이 아니다.
 - [ ] supabase-js CDN이 들어 있는 예제 페이지(예: `examples/04-todo-db/final`)를 Live Server로 열어 콘솔에서 `supabase` 객체가 보이는지 본다 — 확인: 콘솔에 `typeof supabase.createClient` 입력 시 `'function'`이 나온다.
 - [ ] **리허설:** (1) 만들기 → 콘솔 시연 1 → **대시보드 경고 캡처(아래 항목)** → (2)의 2-1만 실행 → 콘솔 시연 2 → 2-2 실행 → 콘솔 시연 3 → (3) 정리를 한 번 끝까지 해 본다. SQL은 단계별로 선택해 실행한다(파일 전체 한 번에 실행 금지) — 확인: 시연 1에서 3행 조회·1행 삭제 성공, 시연 2에서 `[]`, 시연 3에서 A의 행 1개만 보인다.
 - [ ] 시연 3의 `signInWithPassword` 비밀번호는 **화면 공유를 잠시 끄고** 입력한다. 입력 뒤 콘솔 기록에 비밀번호가 남으므로 시연이 끝나면 콘솔을 지운다(콘솔 지우기 버튼) — 확인: 화면 공유 재개 전 콘솔에 비밀번호 줄이 보이지 않는다.

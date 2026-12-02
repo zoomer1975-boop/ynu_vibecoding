@@ -66,7 +66,7 @@ test("비밀 키: service_role JWT를 잡고 anon JWT는 통과", () => {
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const jwt = (role) => `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ role, iss: "supabase", ref: "abcdefghij" })}.signaturepartxx`;
   assert.equal(checkSecrets(`const k = "${jwt("service_role")}";`).length, 1);
-  assert.equal(checkSecrets(`const SUPABASE_ANON_KEY = "${jwt("anon")}";`).length, 0);
+  assert.equal(checkSecrets(`const SUPABASE_PUBLISHABLE_KEY = "${jwt("anon")}";`).length, 0);
   assert.equal(checkSecrets(`key = ${"sb_" + "secret_"}abcdefghijklmnop`).length, 1);
   assert.equal(checkSecrets(`service_role 키는 절대 넣지 마세요`).length, 0);
 });

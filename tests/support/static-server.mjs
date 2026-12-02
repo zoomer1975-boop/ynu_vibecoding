@@ -19,13 +19,13 @@
 // 가짜 Supabase 확장(phase-03-task-03, 두더지 랭킹):
 //   /rest/v1/scores                       메모리 저장소(/__reset 때 비움)
 //     GET  → 행 전체          POST → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
-//     POST를 공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
+//     POST를 공개 키(Bearer mock-publishable-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
 //   GET  /rest/v1/leaderboard             scores에서 사용자별 최고 점수 상위 10개 [{ player_name, best_score }], best_score 내림차순
 // 가짜 Supabase 확장(phase-04-task-03, 종합 제작 롤링페이퍼):
 //   /rest/v1/messages                     메모리 저장소(/__reset 때 비움)
 //     GET    → 행 전체, created_at 내림차순(같으면 id 내림차순)
 //     POST   → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
-//              공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
+//              공개 키(Bearer mock-publishable-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음)
 //     DELETE → ?id=eq.N 행 중 user_id가 MOCK_USER.id인 것만 지우고 지운 행 배열(남의 행은 그대로, 200 [] = RLS "본인 삭제" 흉내)
 //   GET /__seed?table=messages&user_id=…&author_name=…&content=…&color=…
 //                                         테스트 전용: 다른 사람 쪽지를 미리 심는다(요청 기록에는 남기지 않음). 심은 행을 돌려준다
@@ -33,7 +33,7 @@
 // 가짜 Supabase 확장(phase-04-task-04, 종합 제작 퀴즈 랭킹):
 //   /rest/v1/quiz_scores                  메모리 저장소(/__reset 때 비움)
 //     GET  → 행 전체          POST → 본문(객체 또는 배열)을 추가. user_id는 MOCK_USER.id, 201 + 추가된 행 배열
-//     POST를 공개 키(Bearer mock-anon-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음). 수정·삭제는 405
+//     POST를 공개 키(Bearer mock-publishable-key, 비로그인)로 보내면 401(RLS "본인 추가" 정책 흉내, 저장하지 않음). 수정·삭제는 405
 //   GET  /rest/v1/quiz_leaderboard        quiz_scores에서 (quiz_id, user_id, player_name)별 최고 점수 [{ quiz_id, player_name, best_score }]
 //                                         ?quiz_id=eq.X 로 거르고, best_score 내림차순, ?limit=N 개(기본 전부)
 //   GET /__seed?table=quiz_scores&user_id=…&quiz_id=…&player_name=…&score=…
@@ -117,7 +117,7 @@ function mockSupabase(req, res, sub, params, body) {
 function mockScores(req, res, body) {
   if (req.method === "GET") return json(res, 200, scores);
   if (req.method !== "POST") return json(res, 405, { message: "not allowed" });
-  if ((req.headers.authorization || "") === "Bearer mock-anon-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "scores"' });
+  if ((req.headers.authorization || "") === "Bearer mock-publishable-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "scores"' });
   const parsed = body ? JSON.parse(body) : null;
   const added = (Array.isArray(parsed) ? parsed : [parsed]).map((row) => ({ id: nextScoreId++, user_id: MOCK_USER.id, player_name: row.player_name, score: row.score, created_at: new Date().toISOString() }));
   scores.push(...added);
@@ -134,7 +134,7 @@ function addMessage(row, userId) {
 function mockMessages(req, res, params, body) {
   if (req.method === "GET") return json(res, 200, [...messages].sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id));
   if (req.method === "POST") {
-    if ((req.headers.authorization || "") === "Bearer mock-anon-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "messages"' });
+    if ((req.headers.authorization || "") === "Bearer mock-publishable-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "messages"' });
     const parsed = body ? JSON.parse(body) : null;
     return json(res, 201, (Array.isArray(parsed) ? parsed : [parsed]).map((row) => addMessage(row, MOCK_USER.id)));
   }
@@ -157,7 +157,7 @@ function addQuizScore(row, userId) {
 function mockQuizScores(req, res, body) {
   if (req.method === "GET") return json(res, 200, quizScores);
   if (req.method !== "POST") return json(res, 405, { message: "not allowed" });
-  if ((req.headers.authorization || "") === "Bearer mock-anon-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "quiz_scores"' });
+  if ((req.headers.authorization || "") === "Bearer mock-publishable-key") return json(res, 401, { code: "42501", message: 'new row violates row-level security policy for table "quiz_scores"' });
   const parsed = body ? JSON.parse(body) : null;
   return json(res, 201, (Array.isArray(parsed) ? parsed : [parsed]).map((row) => addQuizScore(row, MOCK_USER.id)));
 }
@@ -213,7 +213,7 @@ createServer(async (req, res) => {
   }
   if (mode.config === "mock" && path.endsWith("/config.js")) {
     res.setHeader("content-type", TYPES[".js"]);
-    return res.end(`const SUPABASE_URL = "${BASE}/__mock-supabase";\nconst SUPABASE_ANON_KEY = "mock-anon-key";\n`);
+    return res.end(`const SUPABASE_URL = "${BASE}/__mock-supabase";\nconst SUPABASE_PUBLISHABLE_KEY = "mock-publishable-key";\n`);
   }
   let p = normalize(join(ROOT, decodeURIComponent(path)));
   if (!p.startsWith(ROOT) || /[\\/](\.env\.local|\.git|node_modules)([\\/]|$)/.test(p)) { res.statusCode = 403; return res.end(); }

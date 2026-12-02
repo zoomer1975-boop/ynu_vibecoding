@@ -9,7 +9,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "script",
-      globals: { ...globals.browser, supabase: "readonly", SUPABASE_URL: "readonly", SUPABASE_ANON_KEY: "readonly" },
+      globals: { ...globals.browser, supabase: "readonly", SUPABASE_URL: "readonly", SUPABASE_PUBLISHABLE_KEY: "readonly" },
     },
     rules: {
       ...js.configs.recommended.rules,

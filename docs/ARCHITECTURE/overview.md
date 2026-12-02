@@ -82,7 +82,7 @@ vibeCodingLecture/
 3. 그래서 unit 검사는 Node `vm`에서 `document` 자리표시 객체로 파일을 불러와 순수 함수만 호출할 수 있다. 빌드나 모듈 문법이 필요 없다.
 4. 핵심 줄에는 한국어 주석을 단다. 식별자는 영어로 쓴다(NFR-007).
 
-**`config.js` (DB 실습):** `const SUPABASE_URL = "여기에_프로젝트_URL";`, `const SUPABASE_ANON_KEY = "여기에_공개_키";`
+**`config.js` (DB 실습):** `const SUPABASE_URL = "여기에_프로젝트_URL";`, `const SUPABASE_PUBLISHABLE_KEY = "여기에_공개_키";`
 - 저장소에는 자리표시 값만 둔다.
 - 자리표시 값 그대로면 화면 위쪽에 "config.js에 Supabase 주소와 공개 키를 넣어 주세요" 안내 띠를 띄우고 DB 호출을 하지 않는다. 초보자가 가장 먼저 막히는 지점이라서다.
 - 막혔을 때는 이 두 값만 강사 예비 프로젝트 값으로 바꾸면 합류할 수 있다(TD-003).

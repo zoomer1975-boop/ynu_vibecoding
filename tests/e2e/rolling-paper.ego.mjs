@@ -47,7 +47,7 @@ async function plantSession(page) {
 async function rest(h, method, query, token, body) {
   const res = await fetch(h.url(`/__mock-supabase/rest/v1/messages${query}`), {
     method,
-    headers: { apikey: "mock-anon-key", authorization: `Bearer ${token}`, "content-type": "application/json" },
+    headers: { apikey: "mock-publishable-key", authorization: `Bearer ${token}`, "content-type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
   });
   return { status: res.status, body: await res.json() };
@@ -134,7 +134,7 @@ await suite("rolling-paper", (test) => {
     // 앱 버튼을 거치지 않고 남의 쪽지를 지우려 해도 지워지지 않는다(본인 삭제 정책), 비로그인 추가는 401
     const token = mockAccessToken();
     expect.deepEqual(await rest(h, "DELETE", `?id=eq.${other.id}`, token), { status: 200, body: [] }, "남의 쪽지 직접 삭제 시도");
-    expect.equal((await rest(h, "POST", "", "mock-anon-key", { author_name: "익명", content: "몰래", color: "yellow" })).status, 401, "비로그인 추가");
+    expect.equal((await rest(h, "POST", "", "mock-publishable-key", { author_name: "익명", content: "몰래", color: "yellow" })).status, 401, "비로그인 추가");
     const left = (await rest(h, "GET", "", token)).body;
     expect.deepEqual(left.map((m) => m.author_name), ["박친구"], "서버에 남은 쪽지");
 

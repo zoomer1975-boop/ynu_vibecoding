@@ -86,7 +86,7 @@ test("(e') rls-check.mjs: 값이 일부만 있어도 판정 불가이고 값은 
   const url = "https://unit-test-project.example.invalid";
   const key = "fake-anon-key-for-unit-test-1234567890";
   const pw = "fake-password-for-unit-test";
-  writeFileSync(f, `SUPABASE_URL=${url}\nSUPABASE_ANON_KEY=${key}\nTEST_USER_A_EMAIL=a@example.invalid\nTEST_USER_A_PASSWORD=${pw}\n`);
+  writeFileSync(f, `SUPABASE_URL=${url}\nSUPABASE_PUBLISHABLE_KEY=${key}\nTEST_USER_A_EMAIL=a@example.invalid\nTEST_USER_A_PASSWORD=${pw}\n`);
   const r = runCheck(f);
   const out = r.stdout + r.stderr;
   assert.equal(r.status, 3, out);
@@ -105,7 +105,7 @@ test("rls-check.mjs: database.md 확인 항목 7개를 모두 검사 항목으�
 const rlsCheck = await import(new URL("../../supabase/rls-check.mjs", import.meta.url).href);
 const fakeEnv = {
   SUPABASE_URL: "https://unit.example.invalid",
-  SUPABASE_ANON_KEY: "fake-anon",
+  SUPABASE_PUBLISHABLE_KEY: "fake-anon",
   TEST_USER_A_EMAIL: "a@x.invalid",
   TEST_USER_A_PASSWORD: "pa",
   TEST_USER_B_EMAIL: "b@x.invalid",

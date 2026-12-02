@@ -49,7 +49,7 @@ title: "Supabase·DB 개념·보안"
 | **Table Editor** | 테이블을 엑셀처럼 봅니다 |
 | **SQL Editor** | SQL(DB에 내리는 명령)을 붙여 넣고 실행합니다 |
 | **Authentication** | Google 로그인 같은 로그인 방법을 켭니다 |
-| **Project Settings → API Keys** | 웹페이지에 넣을 주소와 공개 키를 봅니다 |
+| **Settings → API Keys** | 웹페이지에 넣을 주소와 공개 키를 봅니다 |
 
 웹페이지는 **주소(Project URL)와 공개 키** 두 값만 있으면 Supabase에 연결됩니다. 실습에서는 이 두 값을 `config.js`에 넣습니다.
 
@@ -57,7 +57,7 @@ title: "Supabase·DB 개념·보안"
 
 | | 공개 키 | 비밀 키 |
 |---|---|---|
-| 대시보드 이름 | `anon` 또는 `publishable` | `service_role` 또는 `secret` |
+| 대시보드 이름 | **Publishable key**(`sb_publishable_…`, 예전 `anon`) | **Secret key**(`sb_secret_…`, 예전 `service_role`) |
 | 어디에 넣나 | 웹페이지의 `config.js` | **어디에도 넣지 않습니다** |
 | 누가 볼 수 있나 | 누구나(`F12`로 보입니다) | 관리자만 |
 | 자물쇠(RLS) | 자물쇠를 **지킵니다** | 자물쇠를 **무시합니다**(만능 열쇠) |

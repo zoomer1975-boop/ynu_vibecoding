@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 1) config.js가 자리표시 값이면 안내 띠만 보여 주고 DB에는 아무 요청도 하지 않는다
-  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_ANON_KEY)) {
+  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)) {
     banner.hidden = false;
     loginSection.hidden = false;
     loginButton.disabled = true;
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 2) Supabase 연결 준비(공개 키만 쓴다)
-  const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   // 목록 배열을 보고 화면을 처음부터 다시 그린다
   function render() {

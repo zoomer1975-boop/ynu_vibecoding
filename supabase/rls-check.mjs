@@ -10,7 +10,7 @@ import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const REQUIRED = ["SUPABASE_URL", "SUPABASE_ANON_KEY", "TEST_USER_A_EMAIL", "TEST_USER_A_PASSWORD", "TEST_USER_B_EMAIL", "TEST_USER_B_PASSWORD"];
+export const REQUIRED = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "TEST_USER_A_EMAIL", "TEST_USER_A_PASSWORD", "TEST_USER_B_EMAIL", "TEST_USER_B_PASSWORD"];
 const CHECK_SQL = "select tablename, rowsecurity from pg_tables where schemaname = 'public';";
 
 function readEnvFile(path) {
@@ -41,7 +41,7 @@ export const desc = (r) =>
 
 export function makeClient(env, fetchImpl = globalThis.fetch) {
   const BASE = env.SUPABASE_URL.replace(/\/$/, "");
-  const KEY = env.SUPABASE_ANON_KEY;
+  const KEY = env.SUPABASE_PUBLISHABLE_KEY;
   async function call(method, path, { token, body } = {}) {
     const headers = { apikey: KEY, "Content-Type": "application/json", Prefer: "return=representation" };
     // 사용자 토큰이 있으면 그 권한으로, 없으면 비로그인(anon). 새 형식 공개 키(JWT 아님)는 apikey 헤더만 보낸다.

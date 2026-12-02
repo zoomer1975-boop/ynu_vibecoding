@@ -27,7 +27,7 @@ for (const step of STEPS) {
     assert.equal(isPlaceholderConfig(undefined, undefined), true);
     // 진짜 모양의 값(예시 값일 뿐 실제 프로젝트 아님)과 e2e 가짜 주소
     assert.equal(isPlaceholderConfig("https://abcd.supabase.co", "sb_publishable_example"), false);
-    assert.equal(isPlaceholderConfig("http://127.0.0.1:4173/__mock-supabase", "mock-anon-key"), false);
+    assert.equal(isPlaceholderConfig("http://127.0.0.1:4173/__mock-supabase", "mock-publishable-key"), false);
   });
 
   test(`${step}: isValidTodo는 빈 입력과 공백만 있는 입력을 거부한다`, () => {
@@ -81,6 +81,6 @@ test("final: 오류 문구가 상황별로 있다", () => {
 test("모든 체크포인트의 config.js는 자리표시 값 그대로다(비밀 키·실제 주소 없음)", () => {
   for (const step of STEPS) {
     const ctx = loadScript(fileURLToPath(new URL(`../../examples/04-todo-db/${step}/config.js`, import.meta.url)));
-    assert.deepEqual(readConst(ctx, "[SUPABASE_URL, SUPABASE_ANON_KEY]"), ["여기에_프로젝트_URL", "여기에_공개_키"], step);
+    assert.deepEqual(readConst(ctx, "[SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY]"), ["여기에_프로젝트_URL", "여기에_공개_키"], step);
   }
 });

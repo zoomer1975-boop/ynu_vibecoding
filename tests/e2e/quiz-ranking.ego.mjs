@@ -156,7 +156,7 @@ await suite("quiz-ranking", (test) => {
     // 앱을 거치지 않은 비로그인(공개 키) 추가는 401(RLS 본인 추가 흉내)
     const res = await fetch(h.url("/__mock-supabase/rest/v1/quiz_scores"), {
       method: "POST",
-      headers: { apikey: "mock-anon-key", authorization: "Bearer mock-anon-key", "content-type": "application/json" },
+      headers: { apikey: "mock-publishable-key", authorization: "Bearer mock-publishable-key", "content-type": "application/json" },
       body: JSON.stringify({ quiz_id: "vibe-basics", player_name: "익명", score: 10 }),
     });
     expect.equal(res.status, 401, "비로그인 추가");

@@ -74,7 +74,7 @@ create table 바로 다음 줄에 enable row level security를 넣고, 정책은
 
 ```text
 이 두더지 잡기 게임에 Supabase를 연결하고 Google 로그인을 붙이려고 해.
-config.js 파일을 만들고 const SUPABASE_URL = "여기에_프로젝트_URL"; const SUPABASE_ANON_KEY = "여기에_공개_키"; 두 줄을 넣어 줘.
+config.js 파일을 만들고 const SUPABASE_URL = "여기에_프로젝트_URL"; const SUPABASE_PUBLISHABLE_KEY = "여기에_공개_키"; 두 줄을 넣어 줘.
 index.html은 config.js → supabase-js CDN(https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2) → script.js 순서로 불러와 줘.
 config.js 값이 "여기에_…" 그대로면 위쪽에 "config.js에 Supabase 주소와 공개 키를 넣어 주세요" 띠를 보여 주고 Supabase에는 요청하지 마. 게임은 그대로 되게 해 줘.
 오른쪽 위에 [Google로 로그인] 버튼을 두고, 로그인하면 "이름님"과 [로그아웃]을 보여 줘.
@@ -144,7 +144,7 @@ best_score 큰 순서로 10개 불러와서 "순위 · 이름 · 점수" 목록�
 
 ```js
 // 로그인한 상태라면 이 요청도 "본인 추가" 정책을 통과한다
-await supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY).from("scores").insert({ score: 999, player_name: "조작" });
+await supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY).from("scores").insert({ score: 999, player_name: "조작" });
 ```
 
 | 자물쇠(RLS)가 막아 주는 것 | 자물쇠가 막지 못하는 것 |
@@ -161,7 +161,7 @@ await supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY).from("scores").inse
 1. 내 게임 페이지에 로그인한 상태에서 `F12` Console에 아래 요청을 한 줄씩 보내 봅니다. 혹시 정책이 잘못돼 있어도 피해가 한 줄로 끝나도록 **표 전체가 아니라 기록 한 줄만** 대상으로 합니다. 첫 줄은 `config.js`의 주소와 공개 키로 연결을 하나 새로 만듭니다(같은 브라우저라 로그인 상태도 그대로 씁니다).
 
 ```js
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const otherId = 12; // Table Editor → scores에서 고른 "남의 기록" id 하나로 바꾸기
 
 // 남의 기록 한 줄 지우기 시도

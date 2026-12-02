@@ -27,9 +27,9 @@ insert into public.demo_unlocked (owner_name, memo) values
 
 -- ▶ 브라우저 콘솔 시연 1 (자물쇠 열림)
 --   supabase-js CDN이 들어 있는 예제 페이지를 열고 개발자 도구 콘솔에 붙여 넣는다.
---   URL과 공개 키(anon/publishable)만 쓴다. 비밀 키는 절대 쓰지 않는다.
+--   URL과 Publishable key(공개 키)만 쓴다. 비밀 키는 절대 쓰지 않는다.
 --
---   const sb = supabase.createClient('<SUPABASE_URL>', '<SUPABASE_ANON_KEY>');
+--   const sb = supabase.createClient('<SUPABASE_URL>', '<SUPABASE_PUBLISHABLE_KEY>');
 --   await sb.from('demo_unlocked').select('*');
 --     // → 3행이 모두 보인다. 로그인도 안 했는데 남의 메모가 다 보인다!
 --   await sb.from('demo_unlocked').delete().eq('id', 1).select();

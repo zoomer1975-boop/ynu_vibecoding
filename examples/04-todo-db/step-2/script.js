@@ -139,14 +139,14 @@ document.addEventListener("DOMContentLoaded", () => {
   render();
 
   // config.js가 자리표시 값이면 안내 띠만 보이고 Supabase에는 요청하지 않는다
-  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_ANON_KEY)) {
+  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)) {
     banner.hidden = false;
     loginSection.hidden = false;
     loginButton.disabled = true;
     return;
   }
 
-  const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   // 로그인 상태에 맞춰 화면을 바꾼다. 로그아웃이면 목록을 숨기고 로그인 버튼을 보인다
   function applySession(session) {

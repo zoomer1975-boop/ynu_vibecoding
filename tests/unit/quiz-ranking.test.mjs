@@ -110,7 +110,7 @@ test("isPlaceholderConfig·redirectUrl", () => {
 test("config.js는 자리표시 값(비밀 키 없음)", () => {
   const config = readFileSync(new URL("../../examples/capstone/quiz-ranking/app/config.js", import.meta.url), "utf8");
   assert.match(config, /const SUPABASE_URL = "여기에_프로젝트_URL";/);
-  assert.match(config, /const SUPABASE_ANON_KEY = "여기에_공개_키";/);
+  assert.match(config, /const SUPABASE_PUBLISHABLE_KEY = "여기에_공개_키";/);
 });
 
 test("capstone.sql 퀴즈 구획: quiz_scores가 잠겨 있고 정책은 누구나 조회·본인 추가뿐, 점수 범위 = 문제 수", () => {

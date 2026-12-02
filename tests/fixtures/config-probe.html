@@ -7,7 +7,7 @@
 <script>
   // 하네스 자체 검사용: config.js 교체와 가짜 Supabase 응답 확인
   document.getElementById("url").textContent = SUPABASE_URL;
-  fetch(SUPABASE_URL + "/rest/v1/todos?select=*", { headers: { apikey: SUPABASE_ANON_KEY } })
+  fetch(SUPABASE_URL + "/rest/v1/todos?select=*", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } })
     .then((r) => { document.getElementById("status").textContent = String(r.status); });
 </script>
 </body>

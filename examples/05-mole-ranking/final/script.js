@@ -229,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
   render();
 
   // config.js가 자리표시 값이면 안내 띠만 보이고 Supabase에는 요청하지 않는다(게임은 그대로 된다)
-  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_ANON_KEY)) {
+  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)) {
     banner.hidden = false;
     loginButton.hidden = false;
     loginButton.disabled = true;
@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Supabase 연결 준비(공개 키만 쓴다)
-  client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   // 로그인 상태에 맞춰 위쪽 로그인 영역을 바꾼다
   function applySession(session) {

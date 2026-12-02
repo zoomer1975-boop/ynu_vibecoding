@@ -49,12 +49,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const connectionStatus = document.getElementById("connection-status");
 
   // config.js가 자리표시 값이면 안내 띠만 보이고 연결하지 않는다. 할 일 목록(메모리)은 그대로 쓸 수 있다
-  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_ANON_KEY)) {
+  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)) {
     banner.hidden = false;
     connectionStatus.textContent = "Supabase 연결 전이에요.";
   } else {
     // 공개 키로 Supabase 연결을 준비한다. 만들기만 하고 아직 요청은 보내지 않는다
-    const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     connectionStatus.textContent = client ? "Supabase 연결 준비 완료!" : "Supabase 연결에 실패했어요.";
   }
 

@@ -12,7 +12,7 @@ const QUESTIONS = [
   { question: "글자 색, 배경, 배치처럼 웹 페이지의 겉모습을 꾸미는 언어는?", choices: ["HTML", "JavaScript", "CSS", "SQL"], answer: 2, explain: "CSS로 색·크기·배치를 정해요." },
   { question: "버튼을 눌렀을 때 점수가 올라가는 것 같은 '동작'을 만드는 언어는?", choices: ["JavaScript", "CSS", "HTML", "Markdown"], answer: 0, explain: "JavaScript가 클릭 같은 사건에 반응해 화면을 바꿔요." },
   { question: "바이브코딩에서 사람이 가장 많이 하는 일은?", choices: ["코드를 한 줄씩 외워서 친다", "컴퓨터 부품을 조립한다", "서버실 온도를 관리한다", "원하는 결과를 말로 설명하고, 나온 결과를 확인한다"], answer: 3, explain: "AI에게 의도를 설명하고, 결과가 맞는지 직접 확인하는 게 핵심이에요." },
-  { question: "Supabase 키 중에서 브라우저 코드(config.js)에 넣어도 되는 것은?", choices: ["공개 키(anon/publishable)", "service_role(비밀) 키", "둘 다 괜찮다", "둘 다 안 된다"], answer: 0, explain: "공개 키는 공개돼도 되고, 데이터는 RLS(자물쇠)가 지켜요. 비밀 키는 절대 넣지 않아요." },
+  { question: "Supabase 키 중에서 브라우저 코드(config.js)에 넣어도 되는 것은?", choices: ["Publishable key(공개 키)", "service_role(비밀) 키", "둘 다 괜찮다", "둘 다 안 된다"], answer: 0, explain: "공개 키는 공개돼도 되고, 데이터는 RLS(자물쇠)가 지켜요. 비밀 키는 절대 넣지 않아요." },
   { question: "테이블의 자물쇠(RLS)를 켜고 정책을 하나도 만들지 않으면?", choices: ["누구나 읽고 쓸 수 있다", "로그인한 사람만 쓸 수 있다", "아무도 읽거나 쓸 수 없다", "만든 사람만 지울 수 있다"], answer: 2, explain: "자물쇠를 잠그면 기본은 '아무도 못 함'이고, 정책으로 필요한 문만 열어요." },
   { question: "브라우저 개발자 도구에서 빨간 오류 메시지를 확인하는 탭은?", choices: ["Elements", "Console", "Application", "Sources"], answer: 1, explain: "Console 탭에 오류가 빨간 글씨로 나와요. F12로 열어요." },
   { question: "GitHub Pages가 해 주는 일은?", choices: ["코드를 대신 작성해 준다", "데이터를 저장해 준다", "Google 로그인을 만들어 준다", "내 웹 페이지를 인터넷 주소로 공개해 준다"], answer: 3, explain: "저장소의 파일을 https://아이디.github.io/저장소/ 주소로 공개해요." },
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
   render();
 
   // config.js가 자리표시 값이면 안내 띠만 보이고 Supabase에는 요청하지 않는다(퀴즈는 그대로 된다)
-  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_ANON_KEY)) {
+  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)) {
     banner.hidden = false;
     loginButton.hidden = false;
     loginButton.disabled = true;
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Supabase 연결 준비(공개 키만 쓴다)
-  client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   // 로그인 상태에 맞춰 위쪽 로그인 영역을 바꾼다
   function applySession(session) {

@@ -53,14 +53,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // config.js가 자리표시 값이면 안내 띠만 보이고 Supabase에는 요청하지 않는다
-  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_ANON_KEY)) {
+  if (isPlaceholderConfig(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)) {
     banner.hidden = false;
     loginSection.hidden = false;
     loginButton.disabled = true;
     return;
   }
 
-  const client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
   // 목록 배열을 보고 화면을 처음부터 다시 그린다
   function render() {
