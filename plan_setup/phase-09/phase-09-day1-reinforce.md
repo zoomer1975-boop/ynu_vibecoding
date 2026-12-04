@@ -10,4 +10,4 @@
 |---|---|---|---|
 | [phase-09-task-01](phase-09-tasks/phase-09-task-01.md) | 커리큘럼 시간·목표 + 가이드(홈 LLM 기초, 프롬프트 두 절, To-Do 1시간, 1일차 정리) | completed | - |
 | [phase-09-task-02](phase-09-tasks/phase-09-task-02.md) | day1 슬라이드(LLM + 두 습관 4장) 빌드·장 범위 | completed | phase-09-task-01 |
-| [phase-09-task-03](phase-09-tasks/phase-09-task-03.md) | TRD·강사 체크리스트·UNVERIFIED 정합성과 전체 게이트 | in_progress | phase-09-task-02 |
+| [phase-09-task-03](phase-09-tasks/phase-09-task-03.md) | TRD·강사 체크리스트·UNVERIFIED 정합성과 전체 게이트 | completed | phase-09-task-02 |

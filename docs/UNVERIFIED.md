@@ -1,9 +1,9 @@
 # 미검증·사람 확인 목록
 
-> 작성: 2026-12-02 (phase-07-task-02) · 갱신: 2026-12-02 (phase-08-task-06, PRD 추가 1 반영: #1·#6·#7 고침, #23~#28 추가) · 기준 커밋 c67285a + 이 태스크 변경 · 근거: [PRD](PRD.md) NFR-001·NFR-006·OQ-004·추가 1(NFR-009·NFR-010), [HARNESS 한계](../harness_setup/HARNESS.md), `harness_setup/evidence/*/validation.md`, `harness_setup/evidence/phase-08-task-02/supabase-facts.md`, `plan_setup/LOG.md`
+> 작성: 2026-12-02 (phase-07-task-02) · 갱신: 2026-12-02 (phase-08-task-06, PRD 추가 1 반영: #1·#6·#7 고침, #23~#28 추가), 2026-12-04 (phase-09-task-03, PRD 추가 2 반영: #29~#32 추가) · 기준 커밋 488761d + 이 태스크 변경 · 근거: [PRD](PRD.md) NFR-001·NFR-006·OQ-004·추가 1(NFR-009·NFR-010)·추가 2(FR-032·FR-033), [HARNESS 한계](../harness_setup/HARNESS.md), `harness_setup/evidence/*/validation.md`, `harness_setup/evidence/phase-08-task-02/supabase-facts.md`, `plan_setup/LOG.md`
 > 확인 방법의 정본은 [강사 체크리스트](../instructor/checklist.md)다. 아래 "체크리스트" 열의 절·항목 이름으로 찾는다. 확인을 마치면 체크리스트에 표시하고 맨 아래 "리허설 기록"에 결과를 적는다.
 
-자동 게이트(lint·unit·e2e·슬라이드 검사)는 모두 통과했다([gates.md](../harness_setup/evidence/phase-07-task-02/gates.md)). PRD 추가 1 반영 뒤 lint·unit 227건·슬라이드 검사·가이드 빌드 2종을 다시 통과했다([phase-08-task-06 handoff](../harness_setup/evidence/phase-08-task-06/handoff.md), e2e는 조정자가 따로 실행). 아래 항목은 자동 게이트로 판정할 수 없거나, 외부 계정이 없어 아직 판정하지 못한 것이다. 모두 **강사**가 확인한다.
+자동 게이트(lint·unit·e2e·슬라이드 검사)는 모두 통과했다([gates.md](../harness_setup/evidence/phase-07-task-02/gates.md)). PRD 추가 1 반영 뒤 lint·unit 227건·슬라이드 검사·가이드 빌드 2종을 다시 통과했다([phase-08-task-06 handoff](../harness_setup/evidence/phase-08-task-06/handoff.md), e2e는 조정자가 따로 실행). PRD 추가 2 반영 뒤에도 lint·unit 227건·슬라이드 검사·가이드 빌드 2종을 다시 통과했다([phase-09-task-03 handoff](../harness_setup/evidence/phase-09-task-03/handoff.md)). 아래 항목은 자동 게이트로 판정할 수 없거나, 외부 계정이 없어 아직 판정하지 못한 것이다. 모두 **강사**가 확인한다.
 
 ## 1. 외부 서비스 실연동 — 차단 상태 (phase-03-task-04 `blocked`)
 
@@ -66,6 +66,17 @@
 | 26 | Supabase **Connect** 대화상자에서 Project URL과 Publishable key가 한 화면에 보이는지 (`/day3/google-oauth` 준비 1, 3일차 슬라이드) | 공식 문서(api-keys)는 Connect 대화상자와 Settings → API Keys를 위치로 적지만, 한 화면에 둘 다 보이는지는 화면으로 확인하지 않았다 | 리허설. 새 프로젝트에서 Connect를 눌러 본다 | §8 "Connect 대화상자 확인" |
 | 27 | Security Advisor에 RLS 말고 다른 경고(예: 랭킹 뷰에 대한 경고, 함수 경고)가 뜰 때 수강생이 자물쇠 경고로 오해하지 않는지 | 가이드는 "Table publicly accessible"만 통과 기준으로 쓴다. AI가 만든 뷰·함수에 따라 다른 경고가 뜰 수 있는데, 실제 SQL을 실행해 보지 않았다 | #25와 같이. 뜬 경고 제목을 기록하고 3일차 안내 문장을 정한다 | §8 "Security Advisor의 다른 경고" |
 | 28 | 스킬 예시 `supabase-rls-guard` 새 버전(보안 3가지, 점검 SQL 없음)으로 스킬 실험을 다시 돌리지 않았다 (FR-020) | `examples/07-skill-sample/experiment/`는 2026-12-01 옛 버전(`pg_tables` 점검 SQL 지시) 결과다. 사용량을 아끼려고 08-04에서 다시 실행하지 않았고, README 머리에 옛 결과임을 밝혔다 | 리허설 때 `/skills/` 가이드대로 한 번. 새 결과를 새 날짜로 남긴다 | §8 "스킬 실험 다시 돌리기" |
+
+## 5-2. PRD 추가 2(1일차 LLM 기초·요청 쪼개기·컨텍스트 관리) 이후 확인할 것 — phase-09-task-03
+
+1일차 시간이 바뀌었다(프롬프트·AI 디버깅 0.5 → 1시간, To-Do 1.5 → 1시간, 합계 6시간 유지). 오리엔테이션에 LLM 작동 원리·역사(가이드 홈, day1 슬라이드 4~6장)가, 프롬프트 차시에 두 습관(`/prompting/` 3·4절, 슬라이드 22~25장)이 들어갔다. 자동 검사는 시간 숫자와 장 범위가 서로 맞는지만 본다.
+
+| # | 무엇을 | 왜 자동 확인 못 했나 | 언제·어떻게 | 체크리스트 |
+|---|---|---|---|---|
+| 29 | 1일차 프롬프트·AI 디버깅 1시간(`/prompting/` 3·4절 포함)과 To-Do 1시간(`/day1/todo` STEP 15분×4)이 실제로 맞는지 (PRD 추가 2, NFR-006) | 시간은 문서에서 나눴을 뿐 사람이 진행해 보지 않았다. To-Do는 1.5시간에서 줄였고 STEP 순서·기능 수용 기준은 그대로라 넘칠 수 있다 | 리허설. 가이드대로 진행하며 STEP마다 걸린 시간을 적는다. To-Do가 넘치면 STEP 4(디자인)를 줄인다 | §8 "1일차 오리엔테이션·프롬프트·To-Do 시간 리허설" |
+| 30 | 1일차 대화 끊기 선택 시연(`/prompting/` 4절 `::: details`, 슬라이드 25장 노트)이 5분 안에 끝나는지, 긴 대화에서 규칙을 어기는 모습이 실제로 나오는지 (FR-032 수용 기준 2·4) | Claude Code 실제 대화로 해 보지 않았다. 규칙을 잊는 시점은 대화 길이·모델에 따라 달라 확률적이다(가이드에 "안 나오면 말로 설명" 대안 있음) | 1일차 전 리허설. 타이머를 켜고 3단계를 그대로 한다 | §8 "1일차 대화 끊기 시연이 5분 안에 된다" |
+| 31 | `CLAUDE.md`에 적은 규칙이 `/clear`·새 세션 뒤 새 대화에서도 지켜지는지 (FR-032 수용 기준 2·4) | 공식 문서("매 세션 시작에 읽는다")로만 확인했다. 실제로 규칙을 지키는지는 모델 응답이라 실행해 봐야 안다 | 리허설. 빈 연습 폴더에서 규칙 한 줄을 적고 새 대화로 두 번 요청해 본다 | §8 "`CLAUDE.md` 규칙이 새 대화에서도 지켜진다" |
+| 32 | 오리엔테이션 0.5시간 안에 LLM 기초(작동 원리 + 연표, 슬라이드 3장)까지 소화되는지 (FR-033) | 사용자가 "시간에 구애받지 말고 충분히 넣으라"고 해서 시간 숫자는 0.5로 두고 내용을 늘렸다(PRD 추가 2). 넘칠 수 있는데 사람이 말해 봐야 잴 수 있다 | 리허설. 넘치면 연표를 말로 줄이거나 5·6장 중 하나를 건너뛸지 정한다 | §8 "1일차 오리엔테이션·프롬프트·To-Do 시간 리허설", §9 1일차 |
 
 ## 6. 자동 검사의 알려진 한계 (판정에는 영향 없음)
 
